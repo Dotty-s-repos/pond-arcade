@@ -1,0 +1,5 @@
+[
+ {"id":"single","title":"Single Sentry","paths":[[".","pA"],[".",".","gA","."]]},
+ {"id":"twin","title":"Twin Signals","paths":[[".",".","pA","pA",".",".","pB"],[".",".","gA",".",".",".","gB","."]]},
+ {"id":"braid","title":"Braided Relay","paths":[[".","pA","pA",".",".","pC","pC","pC","."],[".",".","gA",".","pB","pB",".","gC","."],[".",".",".",".","gB",".",".",".","."]]}
+]

@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Postcard Panorama</title>
+<style>
+:root{color-scheme:light;--ink:#24382c;--paper:#fff9e5;--green:#466847}*{box-sizing:border-box}body{margin:0;background:#f0e8cb;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:clamp(14px,3vw,34px)}header{background:#294d45;color:#fff9e5;padding:26px;border-radius:20px 20px 5px 5px;border-bottom:6px solid #d3a85e}h1{font:700 clamp(2rem,6vw,3.6rem)/1 Georgia,serif;margin:0 0 10px}h2{font:700 1.6rem Georgia,serif}header p{margin:0;max-width:64ch}nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}button,select{font:inherit;color:inherit;background:var(--paper);border:2px solid #63734c;border-radius:8px;padding:7px 12px}button[aria-pressed=true]{background:#486d50;color:white}button:disabled{opacity:.55}button:focus-visible,select:focus-visible{outline:3px solid #7c482b;outline-offset:3px}.panel{background:var(--paper);padding:18px;border:1px solid #d6c295;border-radius:12px;margin:14px 0}.photo-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.postcard{padding:12px;background:#fff;border:1px solid #ccb990;border-radius:5px;box-shadow:2px 3px #dfd0a9}.postcard h3{font:600 1.1rem Georgia,serif;margin:0 0 8px}.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:9px}.plant{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;font-size:.65rem;font-weight:700;line-height:1.1;white-space:nowrap;border-radius:3px;background:#e7eed8;color:#235e35}.plant.B{background:#e3e2f6;color:#4f3889}.plant.R{background:#fbded7;color:#8e3242}.symbol{font-size:1.6rem;line-height:1.2}.board-wrap{overflow-x:auto;padding:4px 2px 10px}.board{display:grid;grid-template-columns:70px repeat(var(--cols),minmax(55px,1fr));gap:3px;min-width:calc(70px + var(--cols)*58px)}.rowlabel{display:grid;place-items:center;font-weight:700;font-size:.8rem;color:#486044}.num{text-align:center;font-weight:750;border-bottom:2px solid #cdbd91}.cell{min-height:52px;border:1px dashed #d8ccb0;background:#f6efd8;border-radius:4px}.cell.photo{border:1px solid #a39269;box-shadow:0 2px #cbb98d}.cell.clash{border:2px solid #a12c23;background:#f8c6bc}.cell.blend{border:2px solid #bda775}.empty{display:grid;place-items:center;height:100%;font-size:1.5rem;font-weight:700;color:#6e614b}[data-anchor=true]{outline:2px solid #995f25;outline-offset:-2px}.clue{border-left:4px solid #a8783e;padding-left:10px}.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#status{font-weight:650}details{margin-top:12px}footer{font-size:.9rem;color:#4c5d4d}label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+</style><main><header><h1>Postcard Panorama</h1><p>The garden keeper took overlapping photographs of the same flowerbed. The labels fell off. Place the postcards from left to right to restore one continuous garden.</p></header><nav id="rounds" aria-label="Puzzle"></nav>
+<section class="panel"><h2 id="title"></h2><p>Each postcard shows four consecutive beds. Start beds must differ. Every bed must be covered, and overlapping flowers must match. Photos cannot be flipped.</p><p class="clue" id="clue"></p><div id="photos" class="photo-list"></div></section>
+<section class="panel"><h2>Garden reconstruction</h2><p>One row per postcard, then the combined image on the bottom. Scroll sideways on a small screen.</p><div class="board-wrap"><div class="board" id="bedgrid" aria-hidden="true"></div></div><p id="progress"></p><p id="status" role="status"></p><details><summary>Read the combined beds</summary><p id="world"></p></details><div class="tools"><button id="undo">Undo</button><button id="reset">Clear placements</button></div></section><footer>Original offline garden puzzle. No account, network, timer, sound, or saved state. Each puzzle keeps its own placements during this visit.</footer></main>
+<script>const Garden=(()=>{
+const names={F:"Fern",B:"Bellflower",R:"Rose"};
+function inspect(card,starts){
+ if(starts.length!==card.strips.length || starts.some(x=>x!==null&&(!Number.isInteger(x)||x<0||x>card.n-4)))throw Error("Invalid placement");
+ const cells=Array.from({length:card.n},()=>[]);
+ starts.forEach((s,i)=>{if(s!==null)Array.from(card.strips[i]).forEach((plant,j)=>cells[s+j].push({plant,strip:i}));});
+ const actual=cells.map(c=>[...new Set(c.map(x=>x.plant))].sort());
+ const duplicated=starts.some((s,i)=>s!==null&&starts.indexOf(s)!==i);
+ const conflict=actual.flatMap((a,i)=>a.length>1?[i]:[]);
+ const gaps=actual.flatMap((a,i)=>a.length===0?[i]:[]);
+ const anchorConflict=card.anchor&&actual[card.anchor[0]].length&&!actual[card.anchor[0]].includes(card.anchor[1]);
+ const complete=starts.every(x=>x!==null)&&!duplicated&&!conflict.length&&!gaps.length&&!anchorConflict;
+ return {cells,actual,duplicated,conflict,gaps,anchorConflict:!!anchorConflict,complete};
+}
+function initial(card){return {starts:card.strips.map(()=>null),history:[]}}
+function set(card,state,index,start){
+ if(!Number.isInteger(index)||index<0||index>=card.strips.length||start!==null&&(!Number.isInteger(start)||start<0||start>card.n-4))return state;
+ if(state.starts[index]===start)return state;
+ const starts=state.starts.slice();starts[index]=start;return {starts,history:[...state.history,state.starts]};
+}
+function reset(card,state){return state.starts.every(s=>s===null)?state:{starts:initial(card).starts,history:[...state.history,state.starts]}}
+function undo(state){return state.history.length?{starts:state.history.at(-1),history:state.history.slice(0,-1)}:state}
+return {names,inspect,initial,set,reset,undo};
+})();
+if(typeof module!=="undefined")module.exports=Garden;
+
+const CARDS=[{"n":8,"strips":["BBFF","BFFF","BRBB"],"anchor":null,"name":"Morning postcards"},{"n":10,"strips":["FRRR","BBBB","BBRF","FBBB"],"anchor":null,"name":"Rainy lane"},{"n":12,"strips":["RFBF","BFRF","FRFR","BRBR","RBRF"],"anchor":[2,"R"],"name":"The keeper’s clue"}];
+const $=id=>document.getElementById(id);
+let cardIndex=0,states=CARDS.map(Garden.initial);
+const plant=p=>'<span class="plant '+p+'"><span class="symbol" aria-hidden="true">'+({F:"❧",B:"✿",R:"✼"}[p])+'</span><span>'+Garden.names[p]+'</span></span>';
+function render(){
+ const c=CARDS[cardIndex],s=states[cardIndex],q=Garden.inspect(c,s.starts);
+ $('title').textContent=c.name;
+ $('rounds').querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===cardIndex));b.textContent=(i+1)+'. '+CARDS[i].name+(Garden.inspect(CARDS[i],states[i].starts).complete?' ✓':'');});
+ $('clue').textContent=c.anchor?'Keeper’s note: bed '+(c.anchor[0]+1)+' contains a '+Garden.names[c.anchor[1]]+'.':'No extra clue needed.';
+ $('bedgrid').style.setProperty('--cols',c.n);
+ const head='<div class="rowlabel">Bed</div>'+Array.from({length:c.n},(_,i)=>'<div class="num"'+(c.anchor&&c.anchor[0]===i?' data-anchor="true"':'')+'>'+(i+1)+'</div>').join('');
+ const rows=c.strips.map((str,i)=>'<div class="rowlabel">Photo '+String.fromCharCode(65+i)+'</div>'+Array.from({length:c.n},(_,j)=>{
+    const p=s.starts[i]!==null?str[j-s.starts[i]]:null;
+    return '<div class="cell '+(p?'photo':'')+(q.conflict.includes(j)&&p?' clash':'')+'">'+(p?plant(p):'')+'</div>';
+ }).join('')).join('');
+ const combined='<div class="rowlabel">Garden</div>'+q.actual.map((v,i)=>'<div class="cell blend '+(v.length>1?'clash':'')+'" '+(c.anchor&&c.anchor[0]===i?'data-anchor="true"':'')+'>'+(!v.length?'<span class="empty">?</span>':v.length===1?plant(v[0]):'<span class="empty" aria-label="Conflicting plants">×</span>')+'</div>').join('');
+ $('bedgrid').innerHTML=head+rows+combined;
+ $('world').textContent=q.actual.map((a,i)=>'Bed '+(i+1)+': '+(a.length?a.map(p=>Garden.names[p]).join(' / '):'uncovered')).join('; ');
+ $('progress').textContent=(s.starts.filter(x=>x!==null).length)+'/'+c.strips.length+' postcards placed · '+(c.n-q.gaps.length)+'/'+c.n+' beds covered';
+ const issues=[];
+ if(q.conflict.length)issues.push('Overlaps disagree at beds '+q.conflict.map(i=>i+1).join(', ')+'.');
+ if(q.duplicated)issues.push('Two photos start at the same bed.');
+ if(q.anchorConflict)issues.push('The keeper’s note disagrees with your plants.');
+ if(q.complete)issues.push('Panorama restored! Every bed covered, every overlap agrees.');
+ else if(!issues.length)issues.push('Keep lining up the photos until every bed is covered.');
+ $('status').textContent=issues.join(' ');
+ $('undo').disabled=!s.history.length;$('reset').disabled=s.starts.every(x=>x===null);
+ const form=$('photos');
+ // Keep native controls focused while placing or undoing.
+ if(form.dataset.card!==String(cardIndex)){
+   form.replaceChildren();form.dataset.card=String(cardIndex);
+   c.strips.forEach((str,i)=>{
+    const box=document.createElement('section');box.className='postcard';
+    box.innerHTML='<h3>Postcard '+String.fromCharCode(65+i)+'</h3><div class="strip">'+Array.from(str).map(plant).join('')+'</div><label>First bed <select id="start'+i+'" aria-label="Postcard '+String.fromCharCode(65+i)+' first bed"><option value="">Not placed</option>'+Array.from({length:c.n-3},(_,j)=>'<option value="'+j+'">'+(j+1)+'</option>').join('')+'</select></label>';
+    form.append(box);
+    box.querySelector('select').addEventListener('change',e=>{states[cardIndex]=Garden.set(c,states[cardIndex],i,e.target.value===''?null:Number(e.target.value));render();});
+   });
+ }
+ c.strips.forEach((_,i)=>{$('start'+i).value=s.starts[i]===null?'':String(s.starts[i]);});
+}
+CARDS.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.addEventListener('click',()=>{cardIndex=i;render()});$('rounds').append(b)});
+$('undo').onclick=()=>{states[cardIndex]=Garden.undo(states[cardIndex]);render();if($('undo').disabled)$('start0').focus()};
+$('reset').onclick=()=>{states[cardIndex]=Garden.reset(CARDS[cardIndex],states[cardIndex]);render();$('start0').focus()};
+render();
+</script></html>

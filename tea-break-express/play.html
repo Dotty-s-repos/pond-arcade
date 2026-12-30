@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tea Break Express</title>
+<style>
+:root{color-scheme:light;--ink:#233f42;--paper:#fff8e8;--border:#cfbea2;--leaf:#c5db9a}*{box-sizing:border-box}body{margin:0;background:#ecdfc4;color:var(--ink);font:16px/1.45 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:clamp(14px,3vw,32px)}h1{font:700 clamp(2rem,5vw,3.7rem)/1 Georgia,serif;margin:.2em 0 .45em;letter-spacing:-.04em}h2{font:700 1.3rem Georgia,serif;margin:.5rem 0}p{margin:.5rem 0}.kicker{text-transform:uppercase;letter-spacing:.15em;font-weight:800;font-size:.72rem}.panel{border:1px solid var(--border);border-radius:18px;background:var(--paper);padding:16px;box-shadow:0 6px 0 #d0c2a6}.layout{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:18px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}button{font:inherit;color:inherit;background:#fffcf3;border:1px solid #9eac8e;border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px}button:hover{background:#eaf0d5}button:focus-visible{outline:3px solid #b33946;outline-offset:3px}button[aria-pressed=true]{background:#274a3f;color:white}button:disabled{opacity:.55;cursor:default}#board{display:grid;gap:4px;margin:14px 0}.cell{aspect-ratio:1;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;min-height:34px;border-radius:8px;background:#e0eccc;border:1px solid #b3c4a2;color:#24483a;font-size:clamp(.65rem,2.1vw,.92rem);font-weight:750}.cell small{font-size:.68em;color:#254a3c}.cell.wall{background:#7c8a7c;border-color:#7c8a7c;color:white}.cell.hill{background:#dfc587}.cell.bench{background:#f6c8a2}.cell.parcel{background:#ffe589}.cell.exit{background:#c2deee}.cell.start{background:#e9efd0}.cell.current{outline:3px solid #9b3244;outline-offset:-3px}.frog{position:absolute;right:2px;top:0;font-size:clamp(.9rem,2vw,1.45rem);line-height:1}.stat{padding:8px 10px;border-radius:12px;background:#e6eacb;margin:.6rem 0}.stat strong{font-size:1.12rem}.energy{display:flex;gap:5px;margin-top:5px}.energy span{border:1px solid #56705a;background:#fef7e4;border-radius:3px;width:24px;height:14px}.energy span.full{background:#507b4f}.keys{display:grid;grid-template-columns:1fr 1fr;gap:8px}.keys button{text-align:left;padding:10px}.keys small{display:block;font-size:.73rem;font-weight:400;min-height:2.5rem}.keys .rest{grid-column:1/-1;background:#f9d6aa}.note{font-size:.87rem;color:#445b53}.status{min-height:3rem;border-left:4px solid #a8b781;padding-left:8px;font-weight:650}details pre{font:14px/1.5 ui-monospace,monospace;white-space:pre-wrap}footer{margin-top:24px;font-size:.8rem}a{color:#225a46}@media(max-width:730px){.layout{grid-template-columns:1fr}.cell{max-height:73px}.panel{padding:12px}}@media(max-width:480px){.cell small{display:none}.cell.current{outline-width:2px}.frog{font-size:.85rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><main><p class="kicker">Pond district · tiny deliveries</p><h1>Tea Break Express</h1><p>Deliver a parcel without running out of hop energy. A short road is not always the fastest route.</p><nav class="row" id="cards" aria-label="Pick a delivery"></nav><div class="layout" style="margin-top:18px"><section class="panel" aria-labelledby="title"><h2 id="title"></h2><p id="mission"></p><div id="board" aria-hidden="true"></div><p class="note">S Start · P Parcel · G Postbox · T Tea bench · H Hill (2) · · Path (1) · # Wall</p><details><summary>Text map and location</summary><pre id="map"></pre></details></section><section class="panel"><h2>Courier's satchel</h2><div class="stat"><strong id="stamina"></strong><div class="energy" id="energy" aria-hidden="true"></div></div><p id="parcel"></p><p id="steps"></p><div class="keys" id="actions"></div><div class="row" style="margin-top:10px"><button id="undo">Undo</button><button id="check">Can I finish?</button><button id="reset">Reset</button></div><p class="status" id="status" role="status" aria-live="polite"></p><p class="note">Arrow keys or WASD move; R drinks tea; Z undoes. Each action costs a turn; tea is unlimited at benches, only when stamina is not full. Walking into a wall or attempting a move you cannot afford costs nothing.</p></section></div><footer>Three original puzzles. Offline, no score upload, no timer. <a href="README.md">Rules and verification</a>.</footer></main><script>const M=(()=>{
+const actions=['N','E','S','W','R'],dirs={N:[0,-1],E:[1,0],S:[0,1],W:[-1,0]};
+const initial=c=>{let y=c.rows.findIndex(r=>r.includes('S'));return [c.rows[y].indexOf('S'),y,c.capacity,0]};
+const key=s=>s.join(',');
+const tile=(c,x,y)=>c.rows[y]?.[x]??'#';
+const won=(c,s)=>tile(c,s[0],s[1])==='G'&&s[3]===1;
+function move(c,s,a){
+ if(won(c,s))return {reason:'Delivered'};
+ let [x,y,e,p]=s;
+ if(a==='R'){
+  if(tile(c,x,y)!=='B')return {reason:'No tea bench here'};
+  if(e===c.capacity)return {reason:'Stamina already full'};
+  return {state:[x,y,c.capacity,p],reason:'Tea restores stamina'};
+ }
+ if(!dirs[a])return {reason:'Unknown action'};
+ let [dx,dy]=dirs[a];x+=dx;y+=dy;const t=tile(c,x,y),cost=t==='^'?2:1;
+ if(t==='#')return {reason:'Blocked path'};
+ if(e<cost)return {reason:'Needs '+cost+' stamina'};
+ return {state:[x,y,e-cost,p||Number(t==='P')],reason:t==='P'&&!p?'Parcel picked up':'Costs '+cost+' stamina'};
+}
+function distance(c,s){
+ const q=[[s,0]],seen=new Set([key(s)]);
+ for(let i=0;i<q.length;i++){const [u,d]=q[i];if(won(c,u))return d;
+ for(const a of actions){const v=move(c,u,a).state;if(v&&!seen.has(key(v))){seen.add(key(v));q.push([v,d+1])}}}
+ return null;
+}
+return {initial,key,tile,won,move,distance,actions}
+})();if(typeof module!=='undefined')module.exports=M;
+</script><script>const CARDS=[{"name":"First cup","capacity":4,"rows":["^.P^B","#SB#^",".##B.","^B^^G"]},{"name":"Across the hills","capacity":5,"rows":["^B##^S","B##.^.","#.#.^B",".P.#^^",".B^.GB"]},{"name":"Last delivery","capacity":5,"rows":[".^B^#B#","..B.P#^","^#^##B#",".B^.G#.",".B....^",".S#.B##"]}];const PARS=[9, 16, 19];</script><script>const $=id=>document.getElementById(id);
+const labels={N:'North ↑',E:'East →',S:'South ↓',W:'West ←',R:'Drink tea'};
+const icons={'.':'·','^':'H','#':'#','B':'T','P':'P','G':'G','S':'S'};
+const names={'.':'Path','^':'Hill','#':'Wall','B':'Tea','P':'Parcel','G':'Postbox','S':'Start'};
+const css={'.':'path','^':'hill','#':'wall','B':'bench','P':'parcel','G':'exit','S':'start'};
+const sessions=CARDS.map(c=>({s:M.initial(c),history:[],message:'Choose a direction.'}));
+let selected=0;
+function state(){return sessions[selected]}
+function card(){return CARDS[selected]}
+function el(tag,content,cls){const node=document.createElement(tag);if(content!==undefined)node.textContent=content;if(cls)node.className=cls;return node}
+const tabs=CARDS.map((c,i)=>{const b=el('button',c.name);b.onclick=()=>{selected=i;render()};$('cards').appendChild(b);return b});
+const buttons=M.actions.map(a=>{const b=el('button',undefined,a==='R'?'rest':'');b.appendChild(el('strong',labels[a]));const preview=el('small');b.appendChild(preview);b.onclick=()=>act(a);$('actions').appendChild(b);return {a,b,preview}});
+function render(){
+ const c=card(),{s,history,message}=state(),[x,y,energy,parcel]=s,done=M.won(c,s);
+ tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===selected));b.textContent=CARDS[i].name+(M.won(CARDS[i],sessions[i].s)?' ✓':'')});
+ $('title').textContent=c.name;$('mission').textContent='Par: '+PARS[selected]+' turns. Pick up the parcel, then reach the postbox.';
+ $('board').replaceChildren();$('board').style.gridTemplateColumns='repeat('+c.rows[0].length+',minmax(0,1fr))';
+ c.rows.forEach((row,j)=>[...row].forEach((t,i)=>{
+ const cell=el('div',undefined,'cell '+css[t]+(i===x&&j===y?' current':''));
+ cell.appendChild(el('span',t==='P'&&parcel?'✓':icons[t]));
+ if(t!=='#'&&t!=='.')cell.appendChild(el('small',t==='^'?'2 energy':t==='P'&&parcel?'Collected':names[t]));
+ if(i===x&&j===y)cell.appendChild(el('span','🐸','frog'));$('board').appendChild(cell);
+ }));
+ $('map').textContent=c.rows.map((row,j)=>[...row].map((t,i)=>i===x&&j===y?'@':t==='P'&&parcel?'✓':icons[t]).join(' ')).join('\n')+'\n@ Courier, row '+(y+1)+', column '+(x+1)+' on '+names[M.tile(c,x,y)]+'.';
+ $('stamina').textContent='Stamina: '+energy+' / '+c.capacity;$('energy').replaceChildren();for(let i=0;i<c.capacity;i++)$('energy').appendChild(el('span',undefined,i<energy?'full':''));
+ $('parcel').textContent=done?'Parcel delivered!':parcel?'Parcel collected · head for the postbox':'Parcel not yet collected';
+ $('steps').textContent='Turns: '+history.length+' · par '+PARS[selected];$('status').textContent=message;
+ for(const {a,b,preview} of buttons){
+ const m=M.move(c,s,a);preview.textContent=m.state?m.reason+' · '+m.state[2]+'/'+c.capacity+' left':m.reason;b.disabled=done;
+ }
+ $('undo').disabled=!history.length;
+}
+function act(a){const v=state(),m=M.move(card(),v.s,a);if(m.state){v.history.push(v.s);v.s=m.state;v.message=M.won(card(),v.s)?'Delivered in '+v.history.length+' turns!'+(v.history.length===PARS[selected]?' Perfect route.':''):m.reason;}else v.message=m.reason;render();if(M.won(card(),v.s))$('undo').focus()}
+$('undo').onclick=()=>{const v=state();if(v.history.length){v.s=v.history.pop();v.message='Undone.';render();if(!v.history.length)buttons[0].b.focus()}};
+$('reset').onclick=()=>{sessions[selected]={s:M.initial(card()),history:[],message:'Delivery restarted.'};render()};
+$('check').onclick=()=>{const v=state(),d=M.distance(card(),v.s);v.message=d===null?'No route from here. Undo or reset.':d===0?'Delivery complete.':d+' more turns at best. No directions revealed.';render()};
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;const a={ArrowUp:'N',w:'N',ArrowRight:'E',d:'E',ArrowDown:'S',s:'S',ArrowLeft:'W',a:'W',r:'R'}[e.key];if(a){e.preventDefault();if(!M.won(card(),state().s))act(a)}else if(e.key==='z'){e.preventDefault();$('undo').click()}});
+render();
+</script></body></html>

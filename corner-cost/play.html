@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Corner That Costs You</title><style>
+:root{font-family:system-ui,sans-serif;background:#f1e9d4;color:#2a2b28;line-height:1.45}*{box-sizing:border-box}body{margin:0}main{max-width:1000px;margin:auto;padding:30px 16px 45px}header{margin-bottom:20px}h1{font-family:Georgia,serif;font-size:clamp(2.25rem,6vw,3.65rem);line-height:1.05;margin:6px 0 10px;font-weight:400}h2{font-size:1.1rem;margin:0 0 12px}p{margin:8px 0}.sub{color:#5c5f55}.kicker{font-size:.8rem;letter-spacing:.18em;color:#526352;text-transform:uppercase}.layout{display:grid;grid-template-columns:minmax(270px,1fr) minmax(290px,1fr);gap:18px}.panel{background:#fffaf0;border:1px solid #b7b9a2;border-radius:18px;padding:18px}label{display:block;font-weight:600}select,button{font:inherit;padding:9px 12px;border-radius:9px;border:1px solid #798777;color:#28382d;background:#fffaf0;min-height:44px}select{width:100%;margin-top:5px}button:not(:disabled){cursor:pointer}button:not(:disabled):hover{background:#dfebd9}button:disabled{opacity:.5}button:focus-visible,select:focus-visible{outline:3px solid #bd5a31;outline-offset:3px}.boardgrid{display:grid;grid-template-columns:25px repeat(4,minmax(40px,1fr));gap:5px;max-width:385px;margin:12px auto}.axis{display:flex;align-items:center;justify-content:center;color:#505b4c;font-size:.82rem}.cell{min-width:0;aspect-ratio:1;font-size:clamp(1.2rem,5vw,2rem);padding:0;border:1px solid #557e66;background:#dae5d3;position:relative;display:grid;place-items:center;color:#294d38;font-weight:800}.cell[data-side=X]{background:#325b48;color:#fff4da}.cell[data-side=O]{background:#f4d5a2;color:#663b24}.cell[data-legal=true]{border:2px dashed #557b64}.cell[data-legal=false]{cursor:default}.cell[data-legal=false]:hover{background:inherit}.cell .num{font-size:.75rem;position:absolute;right:5px;bottom:3px}.cell .marker{font-size:.76rem;position:absolute;left:4px;top:2px}.buttons{display:flex;flex-wrap:wrap;gap:8px}.status{padding:11px 12px;border-radius:10px;background:#e8edde;min-height:3.8em;margin:12px 0}.metric{display:flex;gap:12px;justify-content:space-between;font-size:.9rem}.metric strong{font-size:1.25rem}.results{width:100%;border-collapse:collapse;margin:12px 0}.results th,.results td{text-align:left;padding:7px 6px;border-bottom:1px solid #c9cabc}.results th{font-size:.8rem;color:#526352}.results .best{font-weight:bold;color:#335f3e}.note{font-size:.88rem;color:#5c5f55}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.stats div{border:1px solid #b7b9a2;border-radius:12px;padding:12px;background:#fffaf0}.stats b{font-size:1.5rem;color:#325b48;display:block}#log{max-height:9em;overflow:auto;font-size:.9rem}#focus{min-height:1.5em;font-size:.85rem;color:#526352}@media(max-width:660px){.layout,.stats{grid-template-columns:1fr}}
+</style></head><body><main><header><div class="kicker">Field notebook · 4 × 4 disc game</div><h1>The Corner That Costs You</h1><p>Winning a corner can lose a game. Explore four reachable miniature Reversi endgames, then compare your choice to exact play.</p></header>
+<div class="layout"><section class="panel"><label>Position<select id="card"></select></label><p class="note" id="prompt"></p><div class="metric"><span>Green (X) <strong id="x"></strong></span><span>Gold (O) <strong id="o"></strong></span><span>Empty <strong id="empty"></strong></span></div>
+<div class="boardgrid" id="board" aria-label="4 by 4 board"></div><p id="focus" aria-live="polite"></p><p class="status" id="status" role="status" aria-live="polite"></p><div class="buttons"><button id="undo">Undo move</button><button id="reset">Restart card</button><button id="reply">Play exact best move</button></div></section>
+<section class="panel"><h2>Move notebook</h2><p>Dashed cells are legal, and their small numbers count immediate flips. Select any legal cell, or use arrow keys and Enter.</p><button id="reveal" aria-pressed="false">Reveal exact outcomes</button><table class="results"><thead><tr><th>Move</th><th>Flips</th><th id="resulthead">Final margin</th></tr></thead><tbody id="results"></tbody></table><p id="evaluation" class="note"></p><h2>Move history</h2><div id="log"></div><p class="note">The minimax margin is green discs minus gold at the end, with both sides maximizing their own margin. A side with no moves must pass; two consecutive sides without moves end the game.</p></section></div>
+<section class="stats"><div><b>3,368 / 11,624</b>reachable Green-to-move positions with 2–6 empties and ≥2 legal moves had no optimal maximum-flip move.</div><div><b>1,822 / 8,320</b>of those positions with any legal corner had no optimal corner move.</div></section><p class="note">Exhaustive 4×4 reachability from the standard four-disc start: 62,789 distinct board-and-turn states, not randomly sampled games or an estimate for 8×8 Reversi. Symmetries are distinct.</p></main>
+<script>(function(root){
+'use strict';
+const START='.....OX..XO.....',other=t=>t==='X'?'O':'X',coord=i=>'ABCD'[i%4]+(Math.floor(i/4)+1);
+function legal(board,t){
+  const a=[];
+  for(let i=0;i<16;i++){
+    if(board[i]!=='.')continue;
+    let flips=[];
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+      if(dx===0&&dy===0)continue;
+      let y=(i>>2)+dy,x=i%4+dx,line=[];
+      while(y>=0&&y<4&&x>=0&&x<4){
+        const j=4*y+x;
+        if(board[j]===other(t)){line.push(j);y+=dy;x+=dx;continue}
+        if(board[j]===t)flips.push(...line);
+        break;
+      }
+    }
+    if(flips.length)a.push({i,flips});
+  }
+  return a
+}
+function apply(b,t,m){let a=[...b];a[m.i]=t;for(const i of m.flips)a[i]=t;return a.join('')}
+const margin=b=>[...b].reduce((s,c)=>s+(c==='X'?1:c==='O'?-1:0),0);
+const memo=new Map();
+function value(b,t){
+  const key=b+t;if(memo.has(key))return memo.get(key);
+  const moves=legal(b,t);
+  let n;if(!moves.length)n=legal(b,other(t)).length?value(b,other(t)):margin(b);
+  else{const v=moves.map(m=>value(apply(b,t,m),other(t)));n=t==='X'?Math.max(...v):Math.min(...v)}
+  memo.set(key,n);return n
+}
+function scored(b,t){return legal(b,t).map(m=>({...m,value:value(apply(b,t,m),other(t))}))}
+function state(b,t){
+  if(legal(b,t).length)return {board:b,turn:t,pass:null,terminal:false};
+  if(legal(b,other(t)).length)return {board:b,turn:other(t),pass:t,terminal:false};
+  return {board:b,turn:t,pass:null,terminal:true}
+}
+function step(b,t,i){const m=legal(b,t).find(x=>x.i===i);if(!m)return null;return {...state(apply(b,t,m),other(t)),move:i,flips:m.flips.length,played:t}}
+const api={START,other,coord,legal,apply,margin,value,scored,state,step};
+if(typeof module!=='undefined')module.exports=api;else root.Reversi4=api;
+})(typeof globalThis!=='undefined'?globalThis:this)
+</script><script>const DATA={"stats":{"positions":62789,"forced_pass_positions":8988,"dark_branching_endgames":11624,"endgames_with_corner":8320,"all_available_corners_suboptimal":1822,"all_max_flip_moves_suboptimal":3368,"terminal_positions":6168},"cards":{"corner":{"board":["OOOX","XXO.",".XOO","...."],"history":[1,0,4,2,3,11],"moves":[[7,1,2],[15,1,-6]],"value":2},"greedy":{"board":["OOO.","XXOX",".XOO","...."],"history":[1,0,4,2,7,11],"moves":[[3,1,2],[13,1,-12],[15,2,-6]],"value":2},"two":{"board":["OX..","OXX.","OOO.",".XO."],"history":[1,0,4,8,13,14],"moves":[[7,1,-12],[12,1,2],[15,2,-6]],"value":2},"pass":{"board":["OXX.",".OXO",".OOX",".O.."],"history":[1,0,11,7,2,13],"moves":[[3,1,14],[4,1,-8],[8,3,-16],[12,1,-8],[14,1,-12]],"value":14}}};</script><script>
+(function(){
+const M=Reversi4,$=i=>document.getElementById(i);
+const names={corner:['The corner that costs you','Only one corner is legal; can the non-corner win?'],greedy:['The tempting flip','The largest flip is a trap; look beyond the immediate count.'],two:['Two corners','Both corners are legal, but they do not have equal value.'],pass:['Pass the turn','Find a move that leaves Gold unable to reply.']};
+const fresh=k=>({board:DATA.cards[k].board.join(''),turn:'X',pass:null,terminal:false,log:[],history:[],reveal:false,focus:0});
+const positions=Object.fromEntries(Object.keys(names).map(k=>[k,fresh(k)]));let card='corner';const state=()=>positions[card],cells=[];
+function el(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e}
+for(const [k,n] of Object.entries(names)){const o=el('option',n[0]);o.value=k;$('card').append(o)}
+$('board').append(el('span',''));for(const a of 'ABCD'){$('board').append(Object.assign(el('span',a),{className:'axis'}))}
+for(let y=0;y<4;y++){
+  $('board').append(Object.assign(el('span',String(y+1)),{className:'axis'}));
+  for(let x=0;x<4;x++){
+    const i=4*y+x,b=el('button');b.className='cell';b.type='button';
+    b.addEventListener('focus',()=>{state().focus=i;updateFocus();});
+    b.addEventListener('click',()=>{state().focus=i;play(i)});
+    b.addEventListener('keydown',e=>{let y=i>>2,x=i%4;let z={ArrowUp:[y-1,x],ArrowDown:[y+1,x],ArrowLeft:[y,x-1],ArrowRight:[y,x+1]}[e.key];if(z){e.preventDefault();if(z.every(a=>a>=0&&a<4))cells[4*z[0]+z[1]].focus()}});
+    cells.push(b);$('board').append(b)
+  }
+}
+function snapshot(s){return {board:s.board,turn:s.turn,pass:s.pass,terminal:s.terminal,log:s.log.slice(),focus:s.focus}}
+function play(i){
+  const s=state(),next=s.terminal?null:M.step(s.board,s.turn,i);
+  if(!next)return;
+  s.history.push(snapshot(s));s.log.push((next.played==='X'?'Green':'Gold')+' '+M.coord(i)+' · '+next.flips+' flipped'+(next.pass?' · '+(next.pass==='X'?'Green':'Gold')+' passes':''));
+  Object.assign(s,next);s.focus=i;render();
+}
+function updateFocus(){
+  const s=state(),i=s.focus,q=s.terminal?null:M.legal(s.board,s.turn).find(m=>m.i===i);
+  cells.forEach((b,j)=>b.tabIndex=j===i?0:-1);
+  $('focus').textContent=M.coord(i)+': '+(s.board[i]==='X'?'Green disc':s.board[i]==='O'?'Gold disc':q?'legal, flips '+q.flips.length:'empty, not legal');
+}
+function render(){
+  const s=state(),l=s.terminal?[]:M.scored(s.board,s.turn),current=s.board; $('card').value=card;$('prompt').textContent=names[card][1];
+  for(const [id,c] of [['x','X'],['o','O'],['empty','.']])$(id).textContent=String([...current].filter(x=>x===c).length);
+  for(let i=0;i<16;i++){
+    const b=cells[i],q=l.find(m=>m.i===i),c=current[i],side=c==='X'?'Green disc':c==='O'?'Gold disc':q?'legal, flips '+q.flips.length:'empty, not legal';
+    b.dataset.side=c;b.dataset.legal=String(!!q);b.setAttribute('aria-label',M.coord(i)+', '+side);b.setAttribute('aria-disabled',String(!q));
+    b.replaceChildren(el('span',c==='.'?(q?'○':'·'):c));if(q){const n=el('span',String(q.flips.length));n.className='num';n.setAttribute('aria-hidden','true');b.append(n)}
+  }
+  updateFocus();const signed=v=>v>0?'+'+v:String(v);const a=s.turn==='X'?'Green':'Gold',passed=s.pass?(s.pass==='X'?'Green':'Gold')+' passes. ':'';
+  $('status').textContent=s.terminal?'Game over: '+(M.margin(current)>0?'Green wins':M.margin(current)<0?'Gold wins':'Draw')+' ('+signed(M.margin(current))+').':passed+a+' to move; '+l.length+' legal choices.';
+  $('reveal').textContent=s.reveal?'Hide exact outcomes':'Reveal exact outcomes';$('reveal').setAttribute('aria-pressed',String(s.reveal));
+  $('results').replaceChildren();const v=M.value(current,s.turn);
+  for(const m of l){const tr=el('tr');if(s.reveal&&m.value===v)tr.className='best';for(const t of [M.coord(m.i),String(m.flips.length),s.reveal?signed(m.value):'—'])tr.append(el('td',t));$('results').append(tr)}
+  $('evaluation').textContent=s.reveal?'Best achievable Green margin from here: '+signed(v)+'.':s.terminal?'Final margin: '+signed(M.margin(current))+'.':'Reveal only when you want the complete comparison.';
+  $('log').replaceChildren(...(s.log.length?s.log:[ 'No moves yet.']).map(x=>el('p',x)));
+  $('undo').disabled=!s.history.length;$('reset').disabled=!s.history.length;$('reply').disabled=s.terminal;
+  if(document.activeElement?.disabled)cells[s.focus].focus();
+}
+$('card').addEventListener('change',()=>{card=$('card').value;render()});
+$('reveal').addEventListener('click',()=>{state().reveal=!state().reveal;render()});
+$('undo').addEventListener('click',()=>{const s=state(),p=s.history.pop();if(p)Object.assign(s,p);render()});
+$('reset').addEventListener('click',()=>{const show=state().reveal;positions[card]=fresh(card);state().reveal=show;render()});
+$('reply').addEventListener('click',()=>{const s=state(),m=M.scored(s.board,s.turn).find(m=>m.value===M.value(s.board,s.turn));if(m)play(m.i)});
+render();
+})();
+</script></body></html>

@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compass Post</title><style>
+*{box-sizing:border-box}body{margin:0;color:#20342f;background:#f6f1df;font:16px/1.55 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:clamp(14px,3vw,32px)}h1{font:800 clamp(38px,7vw,69px)/1.04 Georgia,serif;margin:.2em 0 .1em;color:#173f35;letter-spacing:-.05em}.eyebrow{font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:#966439;font-size:.75rem}.lead{max-width:64ch}button,select{font:inherit;color:inherit}button{border:1px solid #526e61;border-radius:9px;padding:10px 12px;background:#fffdf4;cursor:pointer;text-align:left}button:hover{background:#e4ebdc}button:focus-visible,summary:focus-visible{outline:3px solid #9b4b12;outline-offset:3px}button:disabled{opacity:.5;cursor:default}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tabs button[aria-pressed=true]{background:#245240;color:white}.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}.panel{border:1px solid #afba9e;background:#fffdf5;border-radius:18px;padding:16px;box-shadow:0 4px 0 #d9dec9}.panel h3{margin:0;font-size:1.2rem}.small{font-size:.9rem;color:#42594f}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:310px;margin:12px auto}.cell{aspect-ratio:1;position:relative;border-radius:8px;background:#dde9d3;display:grid;place-items:center;border:1px solid #95ac8a;font-size:clamp(19px,4vw,30px);font-weight:800}.wall{background:repeating-linear-gradient(135deg,#41574b 0 5px,#516b58 5px 10px);border-color:#41574b}.goal{background:#efd589;border:2px dashed #91631c}.arrow{border-radius:50%;padding:0 7px;background:#18473c;color:white;font-size:1.55rem;line-height:1.4}.pip .arrow{background:#6f3a63}.coord{position:absolute;left:3px;top:1px;font-size:10px;font-weight:600}.map-text{white-space:pre-line;font-size:.88rem;margin:8px 0}.commands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-bottom:1rem}.commands button{min-height:96px;display:flex;flex-direction:column;gap:3px}.commands span{font-size:.8rem;line-height:1.3}.blocked{color:#8b311d}.valid{color:#20513b}.actions{display:flex;gap:8px;flex-wrap:wrap}.status{margin:14px 0;background:#e5eedf;border-left:5px solid #327452;padding:12px;border-radius:5px}.trail{background:#fffdf4;border:1px dashed #829580;padding:12px;border-radius:8px;overflow-wrap:anywhere}h2{margin:1.3em 0 .4em}.tip{border-top:1px solid #c0c6af;padding-top:1rem}.badge{font-weight:700;color:#6b4226}.muted{color:#42594f}
+</style></head><body><main><div class="eyebrow">An offline pocket puzzle · spatial instructions</div><h1>Compass Post</h1><p class="lead">Two couriers share one instruction slip. A forward step follows each courier’s own facing; a compass step faces and walks in the same named direction on both maps. A turn stays in place. Reach both postboxes with the fewest instructions.</p><div id="tabs" class="tabs" role="group" aria-label="Choose delivery"></div><h2 id="title"></h2><p id="story"></p><p class="badge" id="score"></p><div id="maps" class="maps"></div><p class="small">North is always up. Rows 1–5 run north to south; columns A–E run west to east. Dark stripes are walls; golden dashed squares are postboxes. The text version is available under each map.</p><h2>Write the next instruction</h2><p class="small">Each button previews both couriers’ destination and facing. If either step hits a wall or leaves the map, neither moves or turns. You can inspect a blocked instruction without changing the route.</p><div id="commands" class="commands"></div><div id="status" class="status" role="status" aria-live="polite"></div><div class="actions"><button id="undo">Undo instruction</button><button id="reset">Reset this delivery</button><button id="check">Can I still deliver?</button></div><h2>Instruction slip</h2><div id="trail" class="trail"></div><p class="tip">Try walking forward while the couriers face different ways, then compare a compass step. The maps stay north-up even when the couriers turn. No timers, network, scores sent, or audio.</p></main><script>(function(root){
+'use strict';
+const dirs=['north','east','south','west'], delta=[[-1,0],[0,1],[1,0],[0,-1]];
+const commands={L:'Turn left',R:'Turn right',F:'Walk forward',n:'Walk north',e:'Walk east',s:'Walk south',w:'Walk west'};
+const keys=Object.keys(commands);
+function walk(map,state,cmd){
+ let [r,c,h]=state;
+ if(!keys.includes(cmd))throw Error('Unknown instruction');
+ if(cmd==='L'||cmd==='R')return {state:[r,c,(h+(cmd==='L'?3:1))%4],ok:true};
+ const heading=cmd==='F'?h:'nesw'.indexOf(cmd);
+ const [dr,dc]=delta[heading], nr=r+dr,nc=c+dc;
+ return map[nr]?.[nc]==='.'?{state:[nr,nc,heading],ok:true}:{state:[r,c,h],ok:false,blocked:[nr,nc],direction:heading};
+}
+function preview(card,state,cmd){
+ const moves=state.map((s,i)=>walk(card.maps[i],s,cmd)),ok=moves.every(m=>m.ok);
+ return {ok,moves,state:ok?moves.map(m=>m.state):state};
+}
+const key=s=>s.flat().join(',');
+function won(card,state){return state.every((s,i)=>s[0]===card.goal[i][0]&&s[1]===card.goal[i][1])}
+function graph(card,start){
+ let q=[start],dist=new Map([[key(start),0]]),counts=new Map([[key(start),1]]),end=Infinity,ways=0;
+ for(let i=0;i<q.length;i++){
+  const s=q[i],k=key(s),d=dist.get(k);
+  if(d>end)break;
+  if(won(card,s)){end=d;ways+=counts.get(k);continue;}
+  for(const a of keys){
+   const p=preview(card,s,a);if(!p.ok)continue;
+   const v=key(p.state);
+   if(!dist.has(v)){dist.set(v,d+1);counts.set(v,0);q.push(p.state)}
+   if(dist.get(v)===d+1)counts.set(v,counts.get(v)+counts.get(k))
+  }
+ }
+ return {distance:Number.isFinite(end)?end:null,ways};
+}
+function session(card){return {state:card.start.map(s=>s.slice()),history:[]}}
+function act(card,s,cmd){
+ if(won(card,s.state))return false;
+ const p=preview(card,s.state,cmd);
+ if(!p.ok)return false;
+ s.history.push({cmd,state:s.state});s.state=p.state;return true;
+}
+function undo(s){const prev=s.history.pop();if(!prev)return false;s.state=prev.state;return true;}
+const api={dirs,commands,keys,walk,preview,key,won,graph,session,act,undo};
+if(typeof module!=='undefined')module.exports=api;else root.Post=api;
+})(globalThis);
+</script><script>const cards=[{"name":"Morning letters","story":"Moss and Pip start facing opposite ways. Send both to their golden postboxes.","maps":[[".#.#.",".....","####.",".....","...#."],["...#.","....#","....#","#..#.",".#..#"]],"start":[[3,0,2],[3,1,0]],"goal":[[3,2],[1,1]],"par":5,"shortest":2},{"name":"After the rain","story":"Two narrower streets, two different starting headings. Every blocked step is refused for both.","maps":[["..##.","#....",".....","##...","#.#.."],["#....","#....",".....","#...#","#..##"]],"start":[[3,3,2],[4,2,3]],"goal":[[1,2],[1,4]],"par":8,"shortest":2},{"name":"The last collection","story":"The same wet streets, but farther postboxes. Can you reach both in ten commands?","maps":[["..##.","#....",".....","##...","#.#.."],["#....","#....",".....","#...#","#..##"]],"start":[[3,3,2],[4,2,3]],"goal":[[0,0],[1,3]],"par":10,"shortest":1}];</script><script>'use strict';
+const el=id=>document.getElementById(id),names=['Moss','Pip'], arrows=['↑','→','↓','←'];
+const nodes={};const sessions=cards.map(Post.session);let selected=0;
+const make=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
+const pos=s=>s[1]<0||s[1]>=5||s[0]<0||s[0]>=5?'outside map':String.fromCharCode(65+s[1])+(s[0]+1);
+const describe=s=>pos(s)+', facing '+Post.dirs[s[2]];
+function status(msg){el('status').textContent=msg}
+function render(){
+ const card=cards[selected],session=sessions[selected],s=session.state,done=Post.won(card,s);
+ el('title').textContent=card.name;
+ el('story').textContent=card.story;
+ el('score').textContent=session.history.length+' instructions · shortest possible from start: '+card.par+(done?' · Delivered!':'');
+ for(let i=0;i<cards.length;i++)nodes['tab'+i].setAttribute('aria-pressed',String(i===selected));
+ // Update the map text and grid only, preserving buttons and open details.
+ for(let i=0;i<2;i++){
+  nodes['at'+i].textContent=names[i]+' at '+describe(s[i])+'. Postbox at '+pos(card.goal[i])+'.'+(s[i][0]===card.goal[i][0]&&s[i][1]===card.goal[i][1]?' At postbox.':'');
+  let rows=[];
+  for(let r=0;r<5;r++){
+   let row=[];
+   for(let c=0;c<5;c++){
+    const wall=card.maps[i][r][c]==='#',here=s[i][0]===r&&s[i][1]===c,goal=card.goal[i][0]===r&&card.goal[i][1]===c,cell=nodes['cell'+i+r+c];
+    cell.className='cell'+(wall?' wall':'')+(goal?' goal':'');nodes['icon'+i+r+c].textContent=here?arrows[s[i][2]]:goal?'✉':'';
+    nodes['icon'+i+r+c].className=here?'arrow':'';
+    row.push(pos([r,c])+': '+(wall?'wall':here?(names[i]+' faces '+Post.dirs[s[i][2]]+(goal?' on postbox':'')):goal?'postbox':'street'));
+   }
+   rows.push(row.join('; '));
+  }
+  nodes['text'+i].textContent=rows.join('\n');
+ }
+ for(const k of Post.keys){
+  const p=Post.preview(card,s,k),b=nodes['cmd'+k];b.disabled=done;
+  for(let i=0;i<2;i++){
+   const m=p.moves[i];
+   nodes['pred'+k+i].textContent=names[i]+': '+(m.ok?describe(m.state):'blocked '+Post.dirs[m.direction]+' at '+pos(m.blocked));
+   nodes['pred'+k+i].className=m.ok?'valid':'blocked';
+  }
+  nodes['result'+k].textContent=p.ok?'Both can execute':'Refused for both';
+  nodes['result'+k].className=p.ok?'valid':'blocked';
+ }
+ el('undo').disabled=!session.history.length;
+ el('trail').textContent=session.history.length?session.history.map((v,i)=>(i+1)+'. '+Post.commands[v.cmd]).join(' → '):'Empty slip. No instructions yet.';
+}
+function perform(k){
+ const card=cards[selected],s=sessions[selected];
+ const p=Post.preview(card,s.state,k);
+ if(!Post.act(card,s,k)){status(Post.won(card,s.state)?'Both letters delivered. Undo or choose another delivery.':Post.commands[k]+' refused. '+names.filter((_,i)=>!p.moves[i].ok).join(' and ')+' blocked. Neither courier moved or turned.');return}
+ render();status(Post.won(card,s.state)?'Both letters delivered in '+s.history.length+' instructions!':Post.commands[k]+'. '+names.map((n,i)=>n+' '+describe(s.state[i])).join('; ')+'.');
+ if(Post.won(card,s.state))el('undo').focus();
+}
+cards.forEach((c,i)=>{const b=make('button',c.name);b.onclick=()=>{selected=i;render();status('Opened '+c.name+'. '+(Post.won(c,sessions[i].state)?'Already delivered.':'Ready.'));};nodes['tab'+i]=b;el('tabs').append(b)});
+for(let i=0;i<2;i++){
+ const panel=make('section',undefined,'panel'+(i?' pip':''));panel.append(make('h3',names[i]+'’s street'));
+ const at=make('p');nodes['at'+i]=at;panel.append(at);
+ const grid=make('div',undefined,'grid');grid.setAttribute('aria-hidden','true');
+ for(let r=0;r<5;r++)for(let c=0;c<5;c++){const cell=make('div',undefined,'cell'),label=make('span',pos([r,c]),'coord'),icon=make('span');cell.append(label,icon);grid.append(cell);nodes['cell'+i+r+c]=cell;nodes['icon'+i+r+c]=icon}
+ panel.append(grid);const d=make('details'),summary=make('summary','Text street map'),t=make('div',undefined,'map-text');nodes['text'+i]=t;d.append(summary,t);panel.append(d);el('maps').append(panel);
+}
+for(const k of Post.keys){
+ const b=make('button');b.append(make('strong',Post.commands[k]));for(let i=0;i<2;i++){const t=make('span');nodes['pred'+k+i]=t;b.append(t)}const result=make('span');nodes['result'+k]=result;b.append(result);b.onclick=()=>perform(k);nodes['cmd'+k]=b;el('commands').append(b)
+}
+el('undo').onclick=()=>{if(Post.undo(sessions[selected])){render();status('Last instruction undone.');if(el('undo').disabled)nodes.cmdF.focus()}};
+el('reset').onclick=()=>{sessions[selected]=Post.session(cards[selected]);render();status('This delivery reset; other deliveries unchanged.')};
+el('check').onclick=()=>{const x=Post.graph(cards[selected],sessions[selected].state);status(x.distance===null?'No common instruction route from here. Undo or reset; the slip is unchanged.':x.distance===0?'Both letters are delivered.':'A delivery is possible in '+x.distance+' more instructions. No instructions added.')};
+render();status('Ready to deliver.');
+</script></body></html>

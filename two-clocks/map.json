@@ -1,0 +1,19 @@
+{
+  "title": "Two Clocks at Camp",
+  "points": [
+    {"name":"Camp","xy":[5,5],"tag":"home"},
+    {"name":"Rope Marker","xy":[6,5],"tag":"ridge"},
+    {"name":"Water Marker","xy":[6,2],"tag":"reed"},
+    {"name":"Fern Post","xy":[4,5],"tag":"either"},
+    {"name":"Lost Lantern","xy":[2,3],"tag":"either"},
+    {"name":"Old Well","xy":[1,4],"tag":"either"},
+    {"name":"Quartz Cairn","xy":[8,2],"tag":"either"},
+    {"name":"Cloud Flag","xy":[3,8],"tag":"either"}
+  ],
+  "teams": [
+    {"name":"Ridge","tag":"ridge"},
+    {"name":"Reed","tag":"reed"}
+  ],
+  "minimum": 2,
+  "maximum": 5
+}

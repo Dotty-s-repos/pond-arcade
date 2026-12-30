@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tin Quay</title>
+<style>
+:root{color-scheme:dark;--sea:#152b34;--panel:#243d44;--edge:#5a7876;--cream:#fff0d3;--muted:#c4d4cf;--brass:#f7c682;--green:#a5e5c8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 0% 0%,#3f5256 0%,var(--sea) 60%);font:16px/1.5 system-ui,sans-serif;color:var(--cream);min-height:100vh}main{max-width:1060px;margin:auto;padding:clamp(14px,4vw,40px)}header{margin-bottom:20px}.eyebrow{font:700 12px/1.5 system-ui;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}h1{font:normal clamp(42px,7vw,78px)/1 Georgia,serif;margin:.1em 0}header p{max-width:50ch;margin:12px 0;color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(265px,1fr);gap:16px}.card{border:1px solid var(--edge);background:var(--panel);border-radius:12px;padding:clamp(14px,2vw,20px);min-width:0}.row,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row{justify-content:space-between}h2{font:normal 28px/1.2 Georgia,serif;margin:4px 0 14px}h3{font-size:15px;color:var(--brass);margin:18px 0 5px}p{margin:0 0 10px}svg{display:block;width:100%;height:auto;margin-bottom:13px}ul{padding-left:22px;margin:6px 0 12px;color:var(--muted)}.tag{padding:3px 9px;border:1px solid var(--edge);border-radius:20px;color:var(--muted);font-size:14px}.hint{border:1px solid #a98b64;background:#3f4d4a;border-radius:8px;padding:12px 14px;min-height:100px}.event{border-left:3px solid var(--brass);padding:0 12px;margin-top:16px;min-height:75px}.event p{margin:0;color:var(--cream)}label{display:block;font-weight:700;margin:18px 0 8px}select,button{border:1px solid #80978f;border-radius:8px;font:inherit;color:var(--cream);min-height:44px;background:#324e52;padding:9px 12px}select{width:100%;margin:0 0 12px}button{cursor:pointer}button:not(:disabled):hover{background:#456b69}button:disabled{cursor:default;opacity:.43}button.primary{background:#f1c17d;color:#202e32;border-color:#ffdd9e;font-weight:700}button.primary:not(:disabled):hover{background:#ffe2a9}button:focus-visible,select:focus-visible{outline:3px solid #a9f4df;outline-offset:3px}#route[data-arrived="yes"]{color:var(--green);border-color:#76c5a9}.small{font-size:14px;color:var(--muted)}footer{margin-top:18px;color:var(--muted);font-size:13px}@media(max-width:740px){.grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><main>
+<header><div class="eyebrow">One small harbour story</div><h1>Tin Quay</h1><p>Call the evening ferry, then read the ticket. There is no timer, no wrong ending and no need to hurry.</p></header>
+<div class="grid"><section class="card" aria-labelledby="room">
+<div class="row"><h2 id="room"></h2><span class="tag" id="tide"></span></div>
+<svg id="picture" viewBox="0 0 640 320" aria-hidden="true"></svg>
+<p id="description"></p><h3>What is here</h3><ul id="objects"></ul>
+<h3>In your pocket</h3><p id="inventory"></p><span id="route" class="tag"></span>
+</section>
+<section class="card" aria-labelledby="task-heading">
+<h2 id="task-heading">Your next move</h2>
+<div class="hint"><h3 style="margin:0 0 4px">Current objective</h3><p id="hint"></p></div>
+<label for="choice">Choose an action</label>
+<select id="choice"></select><p id="selection" class="small">Nothing selected.</p>
+<div class="actions"><button id="confirm" class="primary">Confirm action</button><button id="cancel">Cancel</button></div>
+<div class="event"><h3 style="margin:0 0 4px">Last event</h3><p role="status" aria-atomic="true" id="message"></p></div>
+<div class="actions" style="margin-top:18px"><button id="undo">Undo</button><button id="reset">New visit</button></div>
+<p class="small" style="margin-top:14px">Select a choice, then confirm. Making a selection alone never changes the room. Undo restores the previous decision.</p>
+</section></div>
+<footer>Three hand-drawn vector rooms · Two ferry routes · Silent and offline · No account, storage or score</footer></main>
+<script>
+const M=(()=>{const module={exports:{}};/*MODEL*/;return module.exports})();
+const A=(()=>{const module={exports:{}};/*ART*/;return module.exports})();
+ /*UI*/
+</script></body></html>

@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moon Barge Post</title><style>
+:root{font-family:system-ui,sans-serif;background:#101f30;color:#f1ead9;line-height:1.4;--pale:#bfcbd1;--gold:#f9c987}*{box-sizing:border-box}body{margin:0}main{max-width:1000px;margin:auto;padding:25px 15px 50px}h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.5rem,6vw,4rem);line-height:1.04;color:var(--gold);margin:4px 0 10px}h2{font-size:1.12rem;margin:0 0 8px}p{margin:8px 0}.kicker{color:#b0c5d0;letter-spacing:.15em;font-size:.82rem;text-transform:uppercase}.layout{display:grid;grid-template-columns:minmax(300px,1fr) minmax(280px,1fr);gap:18px;margin-top:20px}.panel{background:#172d43;border:1px solid #526e80;border-radius:18px;padding:16px}.meta{color:#bfcbd1;font-size:.88rem}.board{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;margin:10px auto}.board th{color:#c2d3db;font-size:.75rem;font-weight:normal}.board td{height:clamp(40px,8vw,56px);border-radius:8px;border:1px solid #385d79;background:#144862;text-align:center;font-size:.9rem;position:relative;overflow:hidden}.board td[data-kind=dock]{background:#5a6257;border-color:#87928b}.board td[data-kind=closed]{background:#263d48;border-color:#38535d;color:#8b9b9f}.board td[data-kind=barge]{background:#c4935b;color:#172b3a;border-color:#e8c18c}.board td[data-player=true]{outline:3px solid var(--gold);outline-offset:-3px}.board td .glyph{display:block;font-size:1.2rem;font-weight:bold}.board td .sub{font-size:.73rem;display:block}.board th:first-child{width:34px}.board td[data-next=true]::after{content:'';position:absolute;bottom:2px;right:3px;width:8px;height:8px;border:1px solid #f3e4cf;border-radius:50%}.controls{display:grid;grid-template-columns:repeat(3,minmax(75px,1fr));gap:8px;margin-top:14px}.controls .spacer{pointer-events:none}.controls button{min-height:55px}.controls b{display:block}.controls small{font-size:.74rem;color:#b7d2dd}button,select{font:inherit;color:#f5e9cf;background:#1a3a50;border:1px solid #7596a5;border-radius:9px;padding:9px 10px;min-height:44px}button{cursor:pointer}button:hover:not(:disabled){background:#2c5367}button:disabled{opacity:.47;cursor:default}button[aria-disabled=true]{border-color:#607583;background:#223345}button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}label{display:block;font-size:.85rem;color:var(--pale)}select{width:100%;margin:4px 0 8px}.status{border-radius:10px;background:#253f4e;min-height:3.4rem;padding:10px 12px}.phase{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.phase span{padding:3px 9px;border-radius:20px;border:1px solid #78929e;color:var(--pale);font-size:.8rem}.phase [aria-current=true]{background:var(--gold);color:#1e2b30;border-color:var(--gold)}.forecast{list-style:none;padding:0;margin:10px 0}.forecast li{padding:6px 0;border-bottom:1px solid #3a5565;font-size:.88rem}.ok{color:#c8e0b6}.no{color:#e8bbb3}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.note{margin-top:14px;color:var(--pale);font-size:.88rem}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.75rem;color:var(--pale)}#log{max-height:6rem;overflow:auto;color:var(--pale);font-size:.85rem}@media(max-width:690px){.layout{grid-template-columns:1fr}.panel{padding:13px}}
+</style></head><body><main><header><div class="kicker">The little midnight postal service</div><h1>Moon Barge Post</h1><p>Deliver a letter across three moving canals. You decide when the bell rings, so there is no reaction timer.</p></header><div class="layout"><section class="panel"><label>Delivery route<select id="card"></select></label><p class="meta" id="goal"></p><div class="phase" id="phase"></div><table class="board" id="board" aria-label="Canal map with current landing and next barge positions"></table><div class="legend"><span>■ dock</span><span>× closed</span><span>→/← barge drift</span><span>○ next barge</span><span>✉ courier</span><span>★ goal</span></div><p class="status" id="status" role="status" aria-live="polite"></p></section>
+<section class="panel"><h2>Ring the next bell</h2><p class="meta">A move lands first, then the barges drift one column at the bell. If you land on a barge, you are carried with it. Every valid move, including Wait, advances one beat. Unsafe moves stay put and cost no beat.</p><div class="controls">
+<span class="spacer"></span><button type="button" id="a0">North</button><span class="spacer"></span>
+<button type="button" id="a3">West</button><button type="button" id="a4">Wait</button><button type="button" id="a1">East</button>
+<span class="spacer"></span><button type="button" id="a2">South</button><span class="spacer"></span>
+</div><div class="buttons"><button id="undo">Undo bell</button><button id="reset">Restart route</button><button id="distance" aria-pressed="false">Show shortest distance</button></div><p id="distanceText" class="meta"></p><h2>Move forecast</h2><ul id="forecast" class="forecast"></ul><h2>Courier notebook</h2><div id="log"></div></section></div><p class="note">Three finite original routes with unique shortest deliveries (verified by independent search). New barges enter from the opposite edge; a courier on a barge leaving the canal cannot wrap around. Stamps are collected when you finish a turn on a stamp dock. No audio, timers, external assets or score submissions.</p></main><script>/*MODEL*/</script><script>const CARDS=/*CARDS*/;</script><script>
+(function(){
+'use strict';const M=MoonBarge,$=id=>document.getElementById(id),names=['First delivery','A stamp on the way','Across the whole district'],directions=['North','East','South','West','Wait'],coord=(y,x)=>'ABCDE'[x]+(y+1),pos=s=>coord(s[0],s[1]);
+const analyses=CARDS.map(c=>M.analyze(c.cfg)),fresh=i=>({s:[...CARDS[i].cfg.start],history:[],log:[],show:false,notice:''}),rooms=CARDS.map((c,i)=>fresh(i));let ix=0;const room=()=>rooms[ix],cfg=()=>CARDS[ix].cfg;
+function el(tag,text){let e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e}
+names.forEach((n,i)=>{let o=el('option',n);o.value=String(i);$('card').append(o)});
+const cells=[],body=el('tbody'),head=el('tr');head.append(el('th','Row'));for(const a of 'ABCDE')head.append(el('th',a));body.append(head);
+for(let y=0;y<7;y++){let tr=el('tr');tr.append(el('th',String(y+1)));for(let x=0;x<5;x++){let td=el('td');tr.append(td);cells.push(td)}body.append(tr)}$('board').append(body);
+function act(i){
+ const r=room(),p=M.inspect(cfg(),r.s,i);if(!p.ok){r.notice=directions[i]+': '+p.why;render();return}
+ r.history.push([...r.s]);r.s=p.next;r.log.push(directions[i]+' → '+pos(p.next)+(p.drift?' (drift '+(p.drift>0?'east':'west')+')':''));r.notice='';render()
+}
+function render(){
+ const r=room(),c=cfg(),s=r.s,w=M.win(c,s),[y,x,t,mask]=s; $('card').value=String(ix);
+ $('goal').textContent='Deliver to '+coord(...c.goal)+' · stamps '+mask.toString(2).replace(/0/g,'').length+'/'+c.stamps.length+' · '+r.history.length+' bells.';
+ $('phase').replaceChildren(...Array.from({length:5},(_,i)=>{let a=el('span','Beat '+(i+1));a.setAttribute('aria-current',String(i===t));return a}));
+ for(let Y=0;Y<7;Y++)for(let X=0;X<5;X++){
+  const a=c.rows[Y],td=cells[Y*5+X],present=M.barge(a,X,t),next=M.barge(a,X,t+1),dock=a.type==='dock'&&a.open.includes(X),here=y===Y&&x===X,goal=Y===c.goal[0]&&X===c.goal[1],stamp=c.stamps.findIndex(([sy,sx])=>sy===Y&&sx===X);
+  let k=dock?'dock':a.type==='dock'?'closed':present?'barge':'water',txt=dock?'■':k==='closed'?'×':present?(a.dir>0?'→':'←'):'~',description=k==='barge'?'barge drifting '+(a.dir>0?'east':'west'):k;
+  td.dataset.kind=k;td.dataset.player=String(here);td.dataset.next=String(next);const denoted=here?'✉':goal?'★':stamp>=0?(mask&(1<<stamp)?'✓':'◆'):txt;
+  const  g=el('span',denoted);g.className='glyph';td.replaceChildren(g);
+  if(here||goal||stamp>=0){let q=el('span',here?txt:stamp>=0?'stamp':txt);q.className='sub';td.append(q)}
+  td.setAttribute('aria-label',coord(Y,X)+', '+description+(next?', barge there next beat':'')+(here?', courier here':'')+(goal?', delivery goal':'')+(stamp>=0?(mask&(1<<stamp)?', stamp collected':', stamp available'):''));
+ }
+ $('status').textContent=r.notice|| (w?'Delivered at '+pos(s)+' in '+r.history.length+' bells!':'Courier at '+pos(s)+'. Beat '+(t+1)+' of 5.');
+ const items=[];for(let i=0;i<5;i++){const p=M.inspect(c,s,i),b=$('a'+i);
+  b.disabled=w;b.setAttribute('aria-disabled',String(!p.ok));b.replaceChildren(el('b',directions[i]),el('small',p.ok?pos(p.next):'—'));
+  let li=el('li',directions[i]+' · '+(p.ok?'land '+pos(p.next)+(p.drift?' after '+(p.drift>0?'east':'west')+' drift':''):p.why));li.className=p.ok?'ok':'no';items.push(li)
+ }
+ $('forecast').replaceChildren(...items);
+ $('undo').disabled=!r.history.length;$('reset').disabled=!r.history.length;
+ $('distance').setAttribute('aria-pressed',String(r.show));$('distance').textContent=r.show?'Hide shortest distance':'Show shortest distance';
+ $('distanceText').textContent=r.show?'Fewest bells remaining: '+(analyses[ix].d.get(M.key(s))??'unreachable')+'.':'Distance display gives only a count, not a route.';
+ $('log').replaceChildren(...(r.log.length?r.log.slice(-5):['No bells yet.']).map(t=>el('p',t)));
+ if(document.activeElement?.disabled)$('card').focus()
+}
+for(let i=0;i<5;i++)$('a'+i).addEventListener('click',()=>act(i));
+$('card').addEventListener('change',()=>{ix=Number($('card').value);render()});
+$('distance').addEventListener('click',()=>{room().show=!room().show;render()});
+$('undo').addEventListener('click',()=>{let r=room();if(r.history.length){r.s=r.history.pop();r.log.pop();r.notice='';render()}});
+$('reset').addEventListener('click',()=>{const show=room().show;rooms[ix]=fresh(ix);room().show=show;render()});
+render()
+})();
+</script></body></html>

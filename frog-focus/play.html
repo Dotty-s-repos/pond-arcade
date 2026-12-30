@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frog Badge / Pond Courier</title>
+<style>
+*{box-sizing:border-box}body{background:#e8ede4;color:#1b3931;font:16px/1.45 system-ui,sans-serif;margin:0}main{max-width:1100px;margin:auto;padding:clamp(12px,4vw,34px)}h1{margin:.1em 0;font-size:clamp(2rem,5vw,3.4rem);font-family:Georgia,serif;line-height:1.06}h2{font-size:1.2em;margin:.2em 0}.kicker{color:#805921;font-size:.78em;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.layout{display:grid;grid-template-columns:1fr 1fr;gap:15px}.panel{min-width:0;border:1px solid #c2d1bd;border-radius:15px;background:#fffdf5;padding:clamp(12px,3vw,22px);box-shadow:0 6px 14px #20383010}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}button{font:inherit;background:#f9f7ec;color:inherit;border:1px solid #90a58d;border-radius:8px;min-height:42px;padding:.45em .65em;cursor:pointer}button:not(:disabled):hover{background:#eddfb8}button:disabled{opacity:.55;cursor:default}button:focus-visible,#board:focus-visible{outline:3px solid #a85c15;outline-offset:3px;z-index:2}button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #1b3c33;font-weight:bold}.swatch{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.11em;border:1px solid #62756b;background:var(--ink);margin-right:5px}.transparent{background:repeating-conic-gradient(#e0e5da 0 25%,#fffdf5 0 50%) 50%/12px 12px}.editor{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:#8a9b8f;border:3px solid #8a9b8f;border-radius:8px;max-width:380px;margin:auto}.pixel{border:0;border-radius:0;padding:0;aspect-ratio:1;min-height:0;background:var(--ink)}.pixel:hover:not(:disabled){outline:2px solid #a65c1c;outline-offset:-2px;background:var(--ink)}.pixel[data-empty="true"]{background:repeating-conic-gradient(#d2dacf 0 25%,#fffdf5 0 50%) 50%/14px 14px}.map{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:8px;border-radius:15px;background:#8dc9d6;max-width:420px;margin:12px auto}.tile{aspect-ratio:1;position:relative;display:grid;place-content:center;min-width:0;border-radius:12px;background:#b3cc83;color:#1b3931;font-weight:bold}.water{background:#6cadc6}.goal{background:#efd89a}.stamp{background:#f4e5a4}.sprite{width:90%;height:90%;position:absolute;left:5%;top:5%;image-rendering:pixelated}.readout{background:#e6efe0;padding:10px;border-radius:9px;margin:10px 0;min-height:3em}.small{font-size:.91em;color:#476257}.directions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:270px;margin:auto}.directions button{min-height:44px}.directions button:first-child{grid-column:2}.directions button:nth-child(2){grid-column:1}.directions button:nth-child(3){grid-column:2}.directions button:nth-child(4){grid-column:3}.keylog{font:inherit;background:#203b33;color:#fffdf0;border-radius:10px;padding:12px;margin:14px 0}.keylog strong{color:#f6d48a}kbd{border:1px solid #b8c5b4;border-radius:4px;padding:.05em .25em;color:#1b3931;background:#eef2e7}@media(max-width:740px){.layout{grid-template-columns:1fr}}
+</style>
+<main><div class="kicker">Pond workshop · A tiny control experiment</div><h1>Frog Badge / Pond Courier</h1><p>Give a frog its own colors, then hop across the pond to collect three stamps. Painting never moves the courier; moving never edits a pixel.</p>
+<div class="layout"><section class="panel"><h2>1. Make your badge</h2><p class="small">Tab into the grid. Arrows select a pixel. <kbd>Space</kbd> or <kbd>Enter</kbd> paints it with the selected brush. Or tap any pixel.</p>
+<div class="toolbar" id="palette" aria-label="Paint brushes"></div><div class="editor" id="pixels" role="group" aria-label="8 by 8 editable frog sprite"></div><p id="pixelStatus" class="small" aria-live="polite"></p>
+<div class="toolbar"><button id="original">Leaf preset</button><button id="night">Pond preset</button><button id="sun">Sun preset</button><button id="paintUndo">Undo painting</button></div><p class="small">An entire preset change is one undoable paint edit.</p></section>
+<section class="panel"><h2>2. Deliver the stamps</h2><p class="small">Focus the pond board to use arrows, or use the four movement buttons. Enter and Space on other buttons keep their normal meaning.</p><div id="board" tabindex="0" role="group" aria-label="Pond board. Arrow keys move courier"></div><div id="gameStatus" class="readout" role="status"></div>
+<div class="directions"><button data-move="ArrowUp">↑ Up</button><button data-move="ArrowLeft">← Left</button><button data-move="ArrowDown">↓ Down</button><button data-move="ArrowRight">→ Right</button></div><div class="toolbar"><button id="gameUndo">Undo move</button><button id="restart">Restart route</button></div><details><summary>Text map</summary><pre id="textMap" aria-label="Text map of pond"></pre><p class="small">F frog · # water · * uncollected stamp · G goal · . stepping stone</p></details></section></div>
+<p class="keylog"><strong>Last action:</strong> <span id="receipt" role="status">Ready. No edits or moves yet.</span></p><p class="small">This is a local offline toy: no score submission, timers, audio, or saved state. Reopening it restores both starting views.</p></main>
+<script>(function(root){
+"use strict";
+const MAP=["S..#..",".#.*#.","...#..",".#...*","*..#.G"];
+const DIR={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+const BASE=["........","..g..g..",".gggggg.","gkggggkg","gggggggg","gpgkkgpg",".gggggg.","..g..g.."].join("");
+const NIGHT=BASE.replaceAll("g","t").replaceAll("p","y");
+const SUN=BASE.replaceAll("g","y").replaceAll("p","t");
+const PALETTE={".":"Transparent",g:"Leaf green",t:"Pond teal",k:"Ink",p:"Blush",y:"Sun gold"};
+const COLOR={".":"transparent",g:"#6abf80",t:"#27a0a9",k:"#203137",p:"#ed9e93",y:"#f0c04e"};
+let stamps=[];for(let y=0;y<MAP.length;y++)for(let x=0;x<MAP[y].length;x++)if(MAP[y][x]==="*")stamps.push([x,y]);
+const full=(1<<stamps.length)-1;
+const start=()=>({x:0,y:0,mask:0,steps:0});
+function won(s){return MAP[s.y][s.x]==="G"&&s.mask===full}
+function step(s,key){if(!Object.hasOwn(DIR,key)||won(s))return s;const [dx,dy]=DIR[key],x=s.x+dx,y=s.y+dy;if(!MAP[y]||!MAP[y][x]||MAP[y][x]==="#")return s;const i=stamps.findIndex(([a,b])=>a===x&&b===y);return{x,y,mask:s.mask|(i<0?0:1<<i),steps:s.steps+1}}
+function paint(s,i,c){if(!Number.isInteger(i)||i<0||i>=64||!Object.hasOwn(PALETTE,c)||s[i]===c)return s;return s.slice(0,i)+c+s.slice(i+1)}
+function cursor(i,key){const [dx,dy]=Object.hasOwn(DIR,key)?DIR[key]:[0,0];return Math.max(0,Math.min(7,(i%8)+dx))+8*Math.max(0,Math.min(7,Math.floor(i/8)+dy))}
+function route(scope,key,mod){if(mod)return null;if(scope==="pixel"&&Object.hasOwn(DIR,key))return "cursor";if(scope==="board"&&Object.hasOwn(DIR,key))return "move";return null}
+const api={MAP,DIR,BASE,NIGHT,SUN,PALETTE,COLOR,stamps,full,start,won,step,paint,cursor,route};
+if(typeof module!=="undefined")module.exports=api;else root.FrogFocus=api;
+})(globalThis);
+</script><script>"use strict";
+const F=FrogFocus,$=id=>document.getElementById(id);
+let sprite=F.BASE,brush="g",cursor=0,game=F.start(),paintHistory=[],gameHistory=[];
+const say=t=>$("receipt").textContent=t;
+function svg(s){return '<svg class="sprite" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges">'+[...s].map((c,i)=>c==="."?"":'<rect x="'+i%8+'" y="'+Math.floor(i/8)+'" width="1" height="1" fill="'+F.COLOR[c]+'"/>').join("")+'</svg>'}
+function renderPaint(){
+ for(const c in F.PALETTE)$("brush"+c).setAttribute("aria-pressed",String(c===brush));
+ for(let i=0;i<64;i++){const b=$("pixel"+i),c=sprite[i];b.style.setProperty("--ink",F.COLOR[c]);b.dataset.empty=String(c===".");b.tabIndex=i===cursor?0:-1;b.setAttribute("aria-label","Row "+(Math.floor(i/8)+1)+", column "+(i%8+1)+": "+F.PALETTE[c]);}
+ $("pixelStatus").textContent="Brush: "+F.PALETTE[brush]+" · Row "+(Math.floor(cursor/8)+1)+", column "+(cursor%8+1)+" · "+F.PALETTE[sprite[cursor]];
+ $("paintUndo").disabled=!paintHistory.length;
+}
+function renderGame(){
+ const rows=F.MAP.map((r,y)=>[...r].map((c,x)=>{const i=F.stamps.findIndex(([a,b])=>a===x&&b===y);return c==="*"&&(game.mask&(1<<i))?".":c;}));
+ $("board").innerHTML='<div class="map" aria-hidden="true">'+rows.flatMap((r,y)=>r.map((c,x)=>'<div class="tile '+(c==="#"?"water":c==="G"?"goal":c==="*"?"stamp":"")+'">'+(game.x===x&&game.y===y?svg(sprite):c==="*"?"✦":c==="G"?"G":"")+'</div>')).join("")+'</div>';
+ $("textMap").textContent=rows.map((r,y)=>r.map((c,x)=>game.x===x&&game.y===y?"F":c==="S"?".":c).join(" ")).join("\n");
+ const count=F.stamps.filter((_,i)=>game.mask&(1<<i)).length;
+ $("gameStatus").textContent=(F.won(game)?"Delivered! ":"")+"Row "+(game.y+1)+", column "+(game.x+1)+" · "+count+"/3 stamps · "+game.steps+" steps"+(!F.won(game)&&F.MAP[game.y][game.x]==="G"?" · Collect the remaining stamps first.":"");
+ $("gameUndo").disabled=!gameHistory.length;
+}
+function edit(next,label){if(next===sprite){say("Painting: no change.");return;}paintHistory.push(sprite);sprite=next;renderPaint();renderGame();say("Painting: "+label+". Route unchanged.")}
+function move(key){const next=F.step(game,key);if(next===game){say("Courier: "+(F.won(game)?"delivery complete":"blocked by water or edge")+". Painting unchanged.");return;}gameHistory.push(game);game=next;renderGame();say("Courier: "+key.replace("Arrow","").toLowerCase()+". Painting unchanged.")}
+function direction(e,scope){const mode=F.route(scope,e.key,e.altKey||e.ctrlKey||e.metaKey||e.shiftKey);if(mode===null)return;e.preventDefault();if(mode==="move")move(e.key);else {cursor=F.cursor(cursor,e.key);renderPaint();$("pixel"+cursor).focus();say("Pixel selection only; no paint or movement.");}}
+for(const c in F.PALETTE){const b=document.createElement("button");b.type="button";b.id="brush"+c;b.innerHTML='<span class="swatch '+(c==="."?"transparent":"")+'" style="--ink:'+F.COLOR[c]+'"></span>'+F.PALETTE[c];b.setAttribute("aria-label","Brush: "+F.PALETTE[c]);b.onclick=()=>{brush=c;renderPaint();say("Brush selected. No pixel or route changed.")};$("palette").append(b);}
+for(let i=0;i<64;i++){const b=document.createElement("button");b.type="button";b.id="pixel"+i;b.className="pixel";b.onfocus=()=>{cursor=i;renderPaint()};b.onclick=()=>{cursor=i;edit(F.paint(sprite,i,brush),"row "+(Math.floor(i/8)+1)+", column "+(i%8+1));renderPaint();};b.onkeydown=e=>direction(e,"pixel");$("pixels").append(b);}
+$("board").onkeydown=e=>{if(e.target===$("board"))direction(e,"board")};
+$("board").onclick=()=>$("board").focus();
+for(const b of document.querySelectorAll("[data-move]"))b.onclick=()=>move(b.dataset.move);
+$("original").onclick=()=>edit(F.BASE,"Leaf preset");$("night").onclick=()=>edit(F.NIGHT,"Pond preset");$("sun").onclick=()=>edit(F.SUN,"Sun preset");
+$("paintUndo").onclick=()=>{if(!paintHistory.length)return;sprite=paintHistory.pop();renderPaint();renderGame();say("Painting undone. Route unchanged.")};
+$("gameUndo").onclick=()=>{if(!gameHistory.length)return;game=gameHistory.pop();renderGame();say("Move undone. Painting unchanged.")};
+$("restart").onclick=()=>{game=F.start();gameHistory=[];renderGame();say("Route restarted. Painting unchanged.")};
+renderPaint();renderGame();
+</script></html>

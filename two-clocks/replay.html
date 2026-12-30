@@ -1,0 +1,341 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two Clocks — replay desk</title>
+<style>
+:root{--paper:#f7f1df;--ink:#26382e;--muted:#536252;--panel:#fff9ee;--rule:#a7aa8f;--ridge:#963b23;--reed:#17636f;--leaf:#cadaae;color-scheme:light}
+*{box-sizing:border-box}body{background:var(--paper);font:1rem/1.45 system-ui,sans-serif;color:var(--ink);margin:0}main{max-width:1060px;margin:auto;padding:clamp(12px,3vw,30px)}h1,h2,p{margin:.15em 0 .5em}h1{font:700 clamp(2rem,5vw,3.1rem)/1.05 Georgia,serif}h2{font:700 1.4rem Georgia,serif}header{border-bottom:2px solid var(--ink);margin-bottom:16px;padding-bottom:12px}.kicker{text-transform:uppercase;letter-spacing:.18em;font-weight:800;font-size:.76rem;color:var(--muted)}.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px}.card svg{width:100%;height:auto;display:block}.note{color:var(--muted);font-size:.9rem}.actions{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}button,select,input[type=text]{font:inherit;color:inherit;background:#fffaf0;border:1px solid #768064;border-radius:7px;padding:9px;min-height:44px}button{font-weight:650;cursor:pointer}button:disabled{cursor:default;background:#e7e6dc;color:#576256}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #175d88;outline-offset:2px}label{display:block;font-weight:650}input[type=text],select{width:100%;margin:.25em 0 .65em}input[type=range]{width:100%;min-height:44px;accent-color:var(--reed)}.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.tile{background:var(--leaf);padding:8px;border-radius:8px;font-size:.82rem}.tile strong{display:block;font:700 1.9rem Georgia,serif}.ridge{color:var(--ridge);border-left:4px solid currentColor;padding-left:8px}.reed{color:var(--reed);border-left:4px dashed currentColor;padding-left:8px}.info{background:#efe6cd;padding:9px;border-radius:7px;margin:6px 0;font-size:.9rem}details{border-top:1px solid var(--rule);margin-top:10px;padding-top:8px}summary{font-weight:700;cursor:pointer}#examples{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}ul{padding-left:1.25em}a{color:var(--reed)}@media(max-width:700px){.layout{grid-template-columns:1fr}svg{max-height:45vh}}
+</style></head><body><main><header><div class="kicker">Field desk • route study</div><h1>Two clocks, one timeline</h1><p>Every crew starts together. Watch one wait at camp while the other keeps walking, and explore the exact counts behind the three dispatch seals.</p><a href="play.html">Return to the spoiler-free dispatch board</a></header>
+<div class="layout"><section><h2>Outcome chart</h2><div class="card"><svg id="plot" viewBox="0 0 420 315" role="img" aria-label="Scatterplot of all 73 attainable cost pairs. Lower left is better. Three undominated pairs highlighted."></svg><p class="note">Dot area follows route multiplicity approximately; the outlined points form the undominated frontier. Each dot is a different cost pair, not a unique route.</p>
+<label for="outcome">Inspect a cost pair</label><select id="outcome"></select><p id="count" class="info" role="status"></p></div>
+<details><summary>How to interpret this</summary><p>Lower is better on either axis. The highlighted corner points cannot be improved on one clock without worsening the other. Counts include route orders and reversals, for both named teams; they are not probabilities.</p></details>
+<h2>Load a route</h2><p class="note">Enter the marker numbers (1–7) in visit order. Each crew needs 2–5 unique stops; #1 must be Ridge, #2 Reed.</p>
+<label for="ridge-input">Ridge route</label><input type="text" id="ridge-input" placeholder="e.g. marker numbers separated by spaces" autocomplete="off">
+<label for="reed-input">Reed route</label><input type="text" id="reed-input" placeholder="e.g. marker numbers separated by spaces" autocomplete="off">
+<div class="actions"><button id="load">Replay my dispatch</button></div><p id="message" class="info" role="status">No route loaded yet.</p>
+<details id="spoilers"><summary>Show example solutions (spoilers)</summary><p>These are one valid route for each seal, not all solutions.</p><div id="examples"></div></details></section>
+<section><h2>Simultaneous return</h2><div class="card"><svg id="map" viewBox="0 0 400 400" role="img" aria-label="Map of camp and markers; current crew positions described below"></svg>
+<div class="readout"><div class="tile">Time <strong id="tick">—</strong></div><div class="tile">Steps so far<strong id="steps">—</strong></div><div class="tile">Collected<strong id="collected">—</strong></div></div>
+<p class="ridge" id="ridge-state">Ridge: no plan</p><p class="reed" id="reed-state">Reed: no plan</p><label for="seek">Replay tick</label><input id="seek" type="range" min="0" max="0" value="0" disabled>
+<div class="actions"><button id="prev" disabled>Previous</button><button id="play" disabled>Play</button><button id="next" disabled>Next</button><button id="rewind" disabled>Rewind</button></div>
+<p id="target" class="note">Both crews are standing at camp.</p></div></section></div></main>
+<script>const CONFIG={
+  "title": "Two Clocks at Camp",
+  "points": [
+    {"name":"Camp","xy":[5,5],"tag":"home"},
+    {"name":"Rope Marker","xy":[6,5],"tag":"ridge"},
+    {"name":"Water Marker","xy":[6,2],"tag":"reed"},
+    {"name":"Fern Post","xy":[4,5],"tag":"either"},
+    {"name":"Lost Lantern","xy":[2,3],"tag":"either"},
+    {"name":"Old Well","xy":[1,4],"tag":"either"},
+    {"name":"Quartz Cairn","xy":[8,2],"tag":"either"},
+    {"name":"Cloud Flag","xy":[3,8],"tag":"either"}
+  ],
+  "teams": [
+    {"name":"Ridge","tag":"ridge"},
+    {"name":"Reed","tag":"reed"}
+  ],
+  "minimum": 2,
+  "maximum": 5
+}
+; const REPORT={
+  "full_routes": 5280,
+  "assignments": 30,
+  "distinct_cost_pairs": 73,
+  "histogram": {
+    "18,36": 48,
+    "20,32": 56,
+    "20,34": 40,
+    "20,38": 108,
+    "20,40": 44,
+    "22,34": 68,
+    "22,36": 80,
+    "22,38": 44,
+    "22,40": 172,
+    "22,42": 176,
+    "22,44": 172,
+    "24,36": 108,
+    "24,38": 64,
+    "24,40": 32,
+    "24,42": 140,
+    "24,44": 104,
+    "24,46": 216,
+    "24,48": 56,
+    "26,30": 8,
+    "26,36": 4,
+    "26,38": 184,
+    "26,40": 64,
+    "26,42": 52,
+    "26,44": 116,
+    "26,46": 56,
+    "26,48": 112,
+    "26,50": 24,
+    "26,52": 4,
+    "28,32": 8,
+    "28,38": 8,
+    "28,40": 304,
+    "28,42": 144,
+    "28,44": 104,
+    "28,46": 168,
+    "28,48": 20,
+    "28,50": 52,
+    "30,34": 32,
+    "30,40": 36,
+    "30,42": 204,
+    "30,44": 128,
+    "30,46": 108,
+    "30,48": 124,
+    "30,50": 16,
+    "30,52": 32,
+    "32,36": 32,
+    "32,42": 32,
+    "32,44": 164,
+    "32,46": 160,
+    "32,48": 84,
+    "32,50": 68,
+    "32,52": 4,
+    "32,54": 16,
+    "34,38": 16,
+    "34,44": 60,
+    "34,46": 120,
+    "34,48": 56,
+    "34,50": 36,
+    "34,52": 28,
+    "36,40": 48,
+    "36,46": 40,
+    "36,48": 152,
+    "36,50": 24,
+    "36,52": 8,
+    "38,42": 24,
+    "38,48": 36,
+    "38,50": 96,
+    "38,52": 8,
+    "40,44": 48,
+    "40,50": 16,
+    "40,52": 32,
+    "42,46": 16,
+    "42,52": 8,
+    "44,48": 8
+  },
+  "frontier": [
+    {
+      "finish": 18,
+      "travel": 36,
+      "count": 48,
+      "witness": [
+        [
+          1,
+          3,
+          5,
+          7
+        ],
+        [
+          2,
+          6,
+          4
+        ]
+      ]
+    },
+    {
+      "finish": 20,
+      "travel": 32,
+      "count": 56,
+      "witness": [
+        [
+          1,
+          3,
+          4,
+          5,
+          7
+        ],
+        [
+          2,
+          6
+        ]
+      ]
+    },
+    {
+      "finish": 26,
+      "travel": 30,
+      "count": 8,
+      "witness": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          6,
+          4,
+          5,
+          7
+        ]
+      ]
+    }
+  ]
+}
+;</script><script>"use strict";
+(function(root){
+  function create(config) {
+    const N=config.points.length;
+    const max=config.maximum, min=config.minimum;
+    const empty=()=>[[],[]];
+    const possible=(team,id)=>Number.isInteger(team)&&team>=0&&team<2&&Number.isInteger(id)&&id>0&&id<N&&
+      (config.points[id].tag==='either'||config.points[id].tag===config.teams[team].tag);
+    const valid=routes=>Array.isArray(routes)&&routes.length===2&&routes.every((r,t)=>Array.isArray(r)&&r.length<=max&&r.every(id=>possible(t,id)))&&
+      new Set(routes.flat()).size===routes.flat().length;
+    function add(routes,t,id){
+      if(!valid(routes)||!possible(t,id)||routes[t].length>=max||routes.flat().includes(id))return null;
+      return routes.map((r,i)=>i===t?[...r,id]:[...r]);
+    }
+    function remove(routes,t){
+      if(!valid(routes)||!Number.isInteger(t)||t<0||t>=2||!routes[t].length)return null;
+      return routes.map((r,i)=>i===t?r.slice(0,-1):[...r]);
+    }
+    function path(route){
+      const cells=[[...config.points[0].xy]];
+      for(const id of [...route,0]){
+        let [x,y]=cells[cells.length-1];
+        const [tx,ty]=config.points[id].xy;
+        while(x!==tx){x+=Math.sign(tx-x);cells.push([x,y]);}
+        while(y!==ty){y+=Math.sign(ty-y);cells.push([x,y]);}
+      }
+      return cells;
+    }
+    function metrics(routes){
+      if(!valid(routes))return null;
+      const times=routes.map(r=>path(r).length-1);
+      return {times,finish:Math.max(...times),travel:times[0]+times[1],
+        complete:routes.flat().length===N-1&&routes.every(r=>r.length>=min)};
+    }
+    return {valid,possible,add,remove,path,metrics,empty};
+  }
+  if(typeof module!=='undefined')module.exports={create};
+  else root.Expedition={create};
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script><script>"use strict";
+(function(root){
+function create(config,Expedition){
+ const e=Expedition.create(config);
+ const points=config.points;
+ function parse(text){
+  const s=text.trim();
+  if(!/^[1-7](?:[\s,]+[1-7])*$/.test(s))return null;
+  return s.split(/[\s,]+/).map(Number);
+ }
+ function build(routes){
+  const metrics=e.metrics(routes);
+  if(!metrics?.complete)return null;
+  const crews=routes.map((r,t)=>{
+   const path=e.path(r);
+   let prev=0,clock=0;
+   const arrival=r.map(id=>{
+    const a=points[prev].xy,b=points[id].xy;
+    clock+=Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]);
+    prev=id;return {id,tick:clock};
+   });
+   return {path,arrival,finish:metrics.times[t]};
+  });
+  function at(tick){
+   if(!Number.isInteger(tick)||tick<0||tick>metrics.finish)return null;
+   const teams=crews.map(c=>{
+    const elapsed=Math.min(tick,c.finish);
+    return {xy:c.path[elapsed],elapsed,home:tick>=c.finish,
+     collected:c.arrival.filter(a=>a.tick<=tick).map(a=>a.id),
+     path:c.path.slice(0,elapsed+1)};
+   });
+   return {tick,teams,steps:teams.reduce((n,t)=>n+t.elapsed,0),
+    collected:teams.flatMap(t=>t.collected).length,home:teams.filter(t=>t.home).length};
+  }
+  return {metrics,crews,at};
+ }
+ return {parse,build};
+}
+if(typeof module!=="undefined")module.exports={create};
+else root.Replay={create};
+})(typeof globalThis!=="undefined"?globalThis:this);
+</script><script>"use strict";
+(function(){
+ const $=id=>document.getElementById(id),R=Replay.create(CONFIG,Expedition);
+ const entries=Object.entries(REPORT.histogram).map(([key,count])=>{const [finish,travel]=key.split(",").map(Number);return {key,finish,travel,count};});
+ const frontier=new Set(REPORT.frontier.map(f=>f.finish+","+f.travel));
+ const names=["First home","Balanced dispatch","Fewest footsteps"];
+ let model=null,t=0,timer=null,selection=entries[0].key;
+ const x0=48,y0=270,w=350,h=240;
+ const xmax=Math.max(...entries.map(e=>e.finish))+2,xmin=Math.min(...entries.map(e=>e.finish))-2;
+ const ymax=Math.max(...entries.map(e=>e.travel))+2,ymin=Math.min(...entries.map(e=>e.travel))-2;
+ const X=v=>x0+(v-xmin)/(xmax-xmin)*w,Y=v=>y0-(v-ymin)/(ymax-ymin)*h;
+ function plot(){
+  let s='<rect width="420" height="315" rx="9" fill="#e8edda"/>';
+  for(let v=xmin;v<=xmax;v+=4)s+='<path d="M'+X(v)+' 30 V270" stroke="#c4cbb4"/><text x="'+X(v)+'" y="286" font-size="11" text-anchor="middle">'+v+'</text>';
+  for(let v=ymin;v<=ymax;v+=4)s+='<path d="M48 '+Y(v)+' H398" stroke="#c4cbb4"/><text x="42" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end">'+v+'</text>';
+  s+='<path d="M48 30V270H398" fill="none" stroke="#26382e"/><text x="220" y="307" font-size="12" text-anchor="middle">Everyone home (ticks)</text><text transform="translate(12 148) rotate(-90)" font-size="12" text-anchor="middle">Combined travel (steps)</text>';
+  for(const e of entries){
+   const front=frontier.has(e.key);
+   s+='<circle cx="'+X(e.finish)+'" cy="'+Y(e.travel)+'" r="'+(2+Math.sqrt(e.count)/5)+'" fill="'+(front?'#963b23':'#17636f')+'" opacity=".85" '+(front?'stroke="#26382e" stroke-width="2"':'')+'/>';
+  }
+  const e=entries.find(e=>e.key===selection);
+  s+='<circle cx="'+X(e.finish)+'" cy="'+Y(e.travel)+'" r="10" fill="none" stroke="#26382e" stroke-width="2" stroke-dasharray="3 2"/>';
+  $("plot").innerHTML=s;
+  $("count").textContent=e.finish+" ticks, "+e.travel+" steps: "+e.count+" of "+REPORT.full_routes+" route pairs."+(frontier.has(e.key)?" Undominated.":" Dominated by at least one other pair.");
+ }
+ for(const e of entries){const o=document.createElement("option");o.value=e.key;o.textContent=e.finish+" ticks / "+e.travel+" steps"+(frontier.has(e.key)?" • frontier":"");$("outcome").appendChild(o);}
+ $("outcome").value=selection;$("outcome").addEventListener("change",()=>{selection=$("outcome").value;plot();});
+ const xy=p=>p.map(v=>20+40*v);
+ function draw(snap){
+  let s='<rect width="400" height="400" rx="9" fill="#e8edda"/>';
+  for(let i=0;i<=9;i++){const p=20+40*i;s+='<path d="M'+p+' 20V380 M20 '+p+'H380" stroke="#c0c9ae"/>';}
+  const colors=["#963b23","#17636f"];
+  if(snap)for(let t=0;t<2;t++){
+   const p=snap.teams[t].path.map(v=>xy(v).map(n=>n+(t?2:-2)).join(",")).join(" ");
+   s+='<polyline points="'+p+'" fill="none" stroke="'+colors[t]+'" stroke-width="5" '+(t?'stroke-dasharray="8 5"':'')+'/>';
+  }
+  for(let i=0;i<CONFIG.points.length;i++){
+   const [x,y]=xy(CONFIG.points[i].xy),owner=snap?snap.teams.findIndex(a=>a.collected.includes(i)):-1;
+   const fill=i===0?'#26382e':owner<0?'#fff9ee':colors[owner];
+   s+='<circle cx="'+x+'" cy="'+y+'" r="13" stroke="#26382e" fill="'+fill+'"/><text x="'+x+'" y="'+(y+5)+'" font-size="14" text-anchor="middle" font-weight="bold" fill="'+(i===0||owner>=0?'white':'#26382e')+'">'+(i===0?'C':i)+'</text>';
+  }
+  if(snap)for(let i=0;i<2;i++){
+   const [x,y]=xy(snap.teams[i].xy);
+   s+='<circle cx="'+(x+(i?10:-10))+'" cy="'+(y-18)+'" r="10" fill="'+colors[i]+'" stroke="white" stroke-width="2"/><text x="'+(x+(i?10:-10))+'" y="'+(y-14)+'" text-anchor="middle" font-size="11" font-weight="bold" fill="white">'+(i?'B':'A')+'</text>';
+  }
+  $("map").innerHTML=s;
+ }
+ function stop(){if(timer!==null){clearInterval(timer);timer=null;}$("play").textContent="Play";}
+ function render(){
+  const s=model?.at(t);
+  draw(s);
+  for(const id of ["seek","prev","play","next","rewind"])$(id).disabled=!s;
+  if(!s)return;
+  $("seek").max=String(model.metrics.finish);$("seek").value=String(t);
+  $("tick").textContent=t;$("steps").textContent=s.steps;$("collected").textContent=s.collected+"/7";
+  $("prev").disabled=t===0;$("next").disabled=t===model.metrics.finish;
+  for(let i=0;i<2;i++){
+   const team=s.teams[i];const name=CONFIG.teams[i].name+(i?' (B)':' (A)');
+   $(i?"reed-state":"ridge-state").textContent=name+": ("+team.xy.join(", ")+"), "+(team.home?"home":"walking")+", "+team.elapsed+" steps; markers "+(team.collected.join(", ")||"none");
+  }
+  $("target").textContent="Final dispatch: "+model.metrics.finish+" ticks, "+model.metrics.travel+" steps. "+s.home+" of 2 crews home.";
+ }
+ function load(routes){
+  const next=R.build(routes);
+  if(!next){$("message").textContent="Invalid dispatch. Use all seven unique markers, 2–5 per crew and the two exclusive markers. Existing replay unchanged.";return false;}
+  stop();model=next;t=0;selection=next.metrics.finish+","+next.metrics.travel;$("outcome").value=selection;
+  plot();render();$("message").textContent="Dispatch loaded. Use Play, Next or the slider.";return true;
+ }
+ $("load").addEventListener("click",()=>{
+  const a=R.parse($("ridge-input").value),b=R.parse($("reed-input").value);
+  if(a&&b)load([a,b]);else $("message").textContent="Use marker numbers 1–7 separated by whitespace or commas. Existing replay unchanged.";
+ });
+ for(const [i,f] of REPORT.frontier.entries()){
+  const b=document.createElement("button");b.textContent=names[i];b.addEventListener("click",()=>{
+   if(!$("spoilers").open)return;
+   $("ridge-input").value=f.witness[0].join(" ");$("reed-input").value=f.witness[1].join(" ");load(f.witness);
+  });$("examples").appendChild(b);
+ }
+ function seek(n){if(!model)return;stop();t=Math.max(0,Math.min(model.metrics.finish,n));render();}
+ $("seek").addEventListener("input",()=>seek(Number($("seek").value)));
+ $("prev").addEventListener("click",()=>seek(t-1));$("next").addEventListener("click",()=>seek(t+1));$("rewind").addEventListener("click",()=>seek(0));
+ $("play").addEventListener("click",()=>{
+  if(!model)return;if(timer!==null){stop();return;}if(t===model.metrics.finish)t=0;
+  $("play").textContent="Pause";render();timer=setInterval(()=>{t++;if(t>=model.metrics.finish){t=model.metrics.finish;stop();}render();},500);
+ });
+ plot();render();
+})();
+</script></body></html>

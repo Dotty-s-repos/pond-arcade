@@ -1,0 +1,5 @@
+[
+  {"id":"first-delivery","title":"First Delivery","rows":["S.*.","##.#","##*E"],"sample":"2{F} R 2{F} L F"},
+  {"id":"stair-post","title":"Stair Post","rows":["S**.####","###.####","###.**.#","######.#","######.E"],"sample":"2{3{F} R 2{F} L} F"},
+  {"id":"round-the-pond","title":"Round the Pond","rows":["S.*...E",".#####.","*#####*",".#####.","..*.*.."],"sample":"2{F} 2{R} 2{F} L 4{F} L 6{F} L 4{F}"}
+]

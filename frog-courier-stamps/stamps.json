@@ -1,0 +1,23 @@
+[
+  {
+    "id": "first",
+    "title": "FIRST DELIVERY",
+    "actions": 7,
+    "alt": "A small frog carries an envelope across a lily pad toward the red postbox.",
+    "layers": 6
+  },
+  {
+    "id": "stair",
+    "title": "STAIR POST",
+    "actions": 15,
+    "alt": "A frog climbs three terraced levels of ochre stone past a red postal flag.",
+    "layers": 6
+  },
+  {
+    "id": "round",
+    "title": "ROUND THE POND",
+    "actions": 23,
+    "alt": "A frog beside the nighttime pond looks toward the lantern-lit postbox and reflected moon.",
+    "layers": 6
+  }
+]

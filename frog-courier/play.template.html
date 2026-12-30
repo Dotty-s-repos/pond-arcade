@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frog Courier · Pond Post</title>
+<style>
+:root{color-scheme:light;--ink:#183b36;--paper:#fdf9ea;--deep:#244e4d;--pond:#234c56;--mint:#cce9b9;--rust:#a94a32}
+*{box-sizing:border-box}body{background:#e6eddb;color:var(--ink);font:16px/1.5 system-ui,sans-serif;margin:0}main{max-width:1000px;margin:auto;padding:clamp(12px,3vw,32px)}
+header{border-bottom:2px dashed #a4b797;margin-bottom:18px}h1,h2,p{margin:0 0 10px}h1{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.2rem);line-height:1.1}small{font-size:.9rem}
+.kicker{text-transform:uppercase;letter-spacing:.18em;font-size:.77em;font-weight:700}
+.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:20px;align-items:start}.panel{border:1px solid #a4b797;background:var(--paper);padding:16px;border-radius:18px;box-shadow:0 4px 0 #a4b797}
+.board{display:grid;gap:4px;margin:14px 0;background:var(--pond);padding:8px;border-radius:12px;max-width:520px}
+.cell{min-width:0;aspect-ratio:1;display:grid;place-items:center;position:relative;background:#dae8bc;border-radius:24%;font-size:clamp(.66rem,3vw,1.2rem);font-weight:800;color:var(--deep)}.wall{background:#326573;border:1px solid #4c7f87}.stamp{background:#f8db89}.picked{background:#b9ddb2}.post{background:#f0b8a2}.frog{outline:3px solid #173b32;outline-offset:-2px;background:#9cce7a;z-index:1;color:#173b32}
+.legend{font-size:.85rem}.caption{min-height:3em;font-weight:600}.status{background:#dcebd5;border-left:4px solid var(--deep);padding:8px 12px;min-height:3.5em;border-radius:4px}
+label{font-weight:700;display:block;margin-bottom:5px}textarea,select,button{font:inherit;color:inherit}select,textarea{background:#fffef6;border:1px solid #718f78;border-radius:8px;width:100%;padding:9px}textarea{font-family:ui-monospace,SFMono-Regular,monospace;font-size:1.05rem;min-height:132px;resize:vertical;line-height:1.6;letter-spacing:.015em}button{border:1px solid var(--deep);border-radius:9px;background:#edf3d9;min-height:44px;min-width:44px;padding:8px 13px;cursor:pointer;font-weight:700}button.primary{background:var(--deep);color:white}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a94a32;outline-offset:3px}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.metrics{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.9rem;margin:10px 0}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;background:#f0f0de;padding:10px;border-radius:8px;margin:8px 0}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.panel{padding:12px}.board{margin:10px auto;max-width:440px}}
+</style>
+<main><header><p class="kicker">Pond Post · training desk</p><h1>Frog Courier</h1><p>Deliver the mail. Collect every yellow stamp and finish on the postbox. Your frog always starts facing east.</p></header>
+<div class="layout">
+<section class="panel" aria-labelledby="map-heading"><h2 id="map-heading">The delivery route</h2><label for="board-select">Choose route</label><select id="board-select"></select>
+<div id="board" class="board" aria-hidden="true"></div>
+<p class="legend">→ frog & facing · S start · ✉ postbox · ● stamp · ✓ collected · blue water = blocked</p>
+<p id="position" class="caption" aria-live="polite"></p>
+<details><summary>Text map</summary><pre id="text-map" aria-label="Map as text"></pre></details>
+</section>
+<section class="panel" aria-labelledby="program-heading"><h2 id="program-heading">Write a delivery program</h2>
+<p><strong>F</strong> hop forward · <strong>L</strong> left · <strong>R</strong> right.<br><code>2{FL}</code> repeats two commands twice.</p>
+<label for="program">Program</label><textarea id="program" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="2048" placeholder="Example syntax: 2{F} R F"></textarea>
+<div class="buttons" aria-label="Insert commands"><button data-insert="F">F</button><button data-insert="L">L</button><button data-insert="R">R</button><button data-insert="2{F}">2{F}</button><button data-insert=" ">Space</button></div>
+<div class="buttons"><button class="primary" id="run">Run to end</button><button id="step">Step</button><button id="back">Back</button><button id="reset">Reset replay</button><button id="clear">Clear code</button></div>
+<p class="metrics"><span id="actions"></span><span id="blocks"></span><span id="best"></span></p>
+<p class="status" id="status" role="status"></p><p id="source-offset"></p>
+<details><summary>Rules &amp; scoring</summary><p>Repeat counts 2–9. Up to six nested repeats and 256 expanded commands. A blocked hop stops the run before entering water. Pick up all stamps and end on the postbox; passing it early is fine. Each command and repeat counts as one source block, even if a repeat expands into many moves. The shortest action count includes turns. It does not claim the smallest possible source program.</p></details>
+</section>
+</div>
+</main>
+<script>/*ENGINE*/</script>
+<script>const CARDS=/*CARDS*/;</script>
+<script>/*UI*/</script>
+</html>

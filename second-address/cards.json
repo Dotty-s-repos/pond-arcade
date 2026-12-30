@@ -1,0 +1,163 @@
+[
+  {
+    "name": "Four-way Loop",
+    "rows": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "clues": [
+      {
+        "a": 0,
+        "b": 3,
+        "op": "before"
+      }
+    ],
+    "beforeClues": 2,
+    "afterClues": 1,
+    "withoutEachClue": [
+      2
+    ],
+    "solution": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "name": "Three Pairs",
+    "rows": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "clues": [
+      {
+        "a": 0,
+        "b": 1,
+        "op": "before"
+      },
+      {
+        "a": 0,
+        "b": 2,
+        "op": "sameParity"
+      },
+      {
+        "a": 2,
+        "b": 4,
+        "op": "sameParity"
+      }
+    ],
+    "beforeClues": 8,
+    "afterClues": 1,
+    "withoutEachClue": [
+      2,
+      2,
+      2
+    ],
+    "solution": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "Five Desks",
+    "rows": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        2,
+        3,
+        4
+      ],
+      [
+        3,
+        4,
+        0
+      ],
+      [
+        4,
+        0,
+        1
+      ]
+    ],
+    "clues": [
+      {
+        "a": 0,
+        "b": 1,
+        "op": "before"
+      },
+      {
+        "a": 4,
+        "b": 0,
+        "op": "before"
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "op": "sameParity"
+      }
+    ],
+    "beforeClues": 13,
+    "afterClues": 1,
+    "withoutEachClue": [
+      2,
+      4,
+      4
+    ],
+    "solution": [
+      1,
+      2,
+      3,
+      4,
+      0
+    ]
+  }
+]

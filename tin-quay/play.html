@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tin Quay</title>
+<style>
+:root{color-scheme:dark;--sea:#152b34;--panel:#243d44;--edge:#5a7876;--cream:#fff0d3;--muted:#c4d4cf;--brass:#f7c682;--green:#a5e5c8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 0% 0%,#3f5256 0%,var(--sea) 60%);font:16px/1.5 system-ui,sans-serif;color:var(--cream);min-height:100vh}main{max-width:1060px;margin:auto;padding:clamp(14px,4vw,40px)}header{margin-bottom:20px}.eyebrow{font:700 12px/1.5 system-ui;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}h1{font:normal clamp(42px,7vw,78px)/1 Georgia,serif;margin:.1em 0}header p{max-width:50ch;margin:12px 0;color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(265px,1fr);gap:16px}.card{border:1px solid var(--edge);background:var(--panel);border-radius:12px;padding:clamp(14px,2vw,20px);min-width:0}.row,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row{justify-content:space-between}h2{font:normal 28px/1.2 Georgia,serif;margin:4px 0 14px}h3{font-size:15px;color:var(--brass);margin:18px 0 5px}p{margin:0 0 10px}svg{display:block;width:100%;height:auto;margin-bottom:13px}ul{padding-left:22px;margin:6px 0 12px;color:var(--muted)}.tag{padding:3px 9px;border:1px solid var(--edge);border-radius:20px;color:var(--muted);font-size:14px}.hint{border:1px solid #a98b64;background:#3f4d4a;border-radius:8px;padding:12px 14px;min-height:100px}.event{border-left:3px solid var(--brass);padding:0 12px;margin-top:16px;min-height:75px}.event p{margin:0;color:var(--cream)}label{display:block;font-weight:700;margin:18px 0 8px}select,button{border:1px solid #80978f;border-radius:8px;font:inherit;color:var(--cream);min-height:44px;background:#324e52;padding:9px 12px}select{width:100%;margin:0 0 12px}button{cursor:pointer}button:not(:disabled):hover{background:#456b69}button:disabled{cursor:default;opacity:.43}button.primary{background:#f1c17d;color:#202e32;border-color:#ffdd9e;font-weight:700}button.primary:not(:disabled):hover{background:#ffe2a9}button:focus-visible,select:focus-visible{outline:3px solid #a9f4df;outline-offset:3px}#route[data-arrived="yes"]{color:var(--green);border-color:#76c5a9}.small{font-size:14px;color:var(--muted)}footer{margin-top:18px;color:var(--muted);font-size:13px}@media(max-width:740px){.grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><main>
+<header><div class="eyebrow">One small harbour story</div><h1>Tin Quay</h1><p>Call the evening ferry, then read the ticket. There is no timer, no wrong ending and no need to hurry.</p></header>
+<div class="grid"><section class="card" aria-labelledby="room">
+<div class="row"><h2 id="room"></h2><span class="tag" id="tide"></span></div>
+<svg id="picture" viewBox="0 0 640 320" aria-hidden="true"></svg>
+<p id="description"></p><h3>What is here</h3><ul id="objects"></ul>
+<h3>In your pocket</h3><p id="inventory"></p><span id="route" class="tag"></span>
+</section>
+<section class="card" aria-labelledby="task-heading">
+<h2 id="task-heading">Your next move</h2>
+<div class="hint"><h3 style="margin:0 0 4px">Current objective</h3><p id="hint"></p></div>
+<label for="choice">Choose an action</label>
+<select id="choice"></select><p id="selection" class="small">Nothing selected.</p>
+<div class="actions"><button id="confirm" class="primary">Confirm action</button><button id="cancel">Cancel</button></div>
+<div class="event"><h3 style="margin:0 0 4px">Last event</h3><p role="status" aria-atomic="true" id="message"></p></div>
+<div class="actions" style="margin-top:18px"><button id="undo">Undo</button><button id="reset">New visit</button></div>
+<p class="small" style="margin-top:14px">Select a choice, then confirm. Making a selection alone never changes the room. Undo restores the previous decision.</p>
+</section></div>
+<footer>Three hand-drawn vector rooms · Two ferry routes · Silent and offline · No account, storage or score</footer></main>
+<script>
+const M=(()=>{const module={exports:{}};'use strict';
+const places=['yard','workshop','pier'];
+const actions=['workshop','yard','pier','key','striker','lamp','wait','bell','signal','read'];
+const names={workshop:'Walk to the workshop',yard:'Walk to the yard',pier:'Walk to the pier',key:'Take the brass key',striker:'Open cabinet and take the striker',lamp:'Take the shutter lantern',wait:'Wait for the other tide',bell:'Ring the quay bell',signal:'Open the lantern shutter',read:'Read the ferry ticket'};
+const initial=()=>({place:'yard',tide:'high',key:false,striker:false,lamp:false,arrival:null,read:false});
+const descriptions={
+ yard:'A cobbled yard with a rain-dark bench. The workshop is to the east.',
+ workshop:'A narrow room with a locked cabinet and a shutter lantern. The yard is west, the pier east.',
+ pier:'Two old signals face the river: a bell and a lantern hook. The workshop is west.'
+};
+function available(s){
+  const out={yard:['workshop'],workshop:['yard','pier'],pier:['workshop']}[s.place].slice();
+  if(s.arrival===null){
+    if(s.place==='yard'&&!s.key) out.push('key');
+    if(s.place==='workshop'){
+      if(s.key&&!s.striker)out.push('striker');
+      if(!s.lamp)out.push('lamp');
+    }
+    if(s.place==='pier'){
+      out.push('wait');
+      if(s.striker&&s.tide==='low')out.push('bell');
+      if(s.lamp&&s.tide==='high')out.push('signal');
+    }
+  }else if(s.place==='pier'&&!s.read)out.push('read');
+  return out;
+}
+function hint(s){
+  if(s.arrival!==null){
+    if(s.read)return 'The ticket has been read. The quay is quiet; you may wander.';
+    return s.place==='pier'?'The ferry has arrived. Read its ticket on the pier.':'The ferry has arrived. Return to the pier to read its ticket.';
+  }
+  if(s.place==='yard') return s.key?'The key is in your pocket. Head to the workshop.':'A brass key rests on the bench.';
+  if(s.place==='workshop'){
+    if(s.key&&!s.striker)return 'The brass key opens the cabinet. You can take the bell striker.';
+    if(!s.lamp)return 'You can take the shutter lantern.';
+    if(!s.striker&&!s.key)return 'The cabinet is locked; the lantern works without it. You may collect the yard key or head to the pier.';
+    return 'You can carry the signals to the pier.';
+  }
+  if(s.tide==='low'&&s.striker)return 'At low tide, the bell can be heard across the river.';
+  if(s.tide==='high'&&s.lamp)return 'At high tide, the shutter lantern can be seen across the river.';
+  if(s.lamp||s.striker)return 'Your signal works at the other tide. Wait here to change the tide.';
+  return 'Neither signal is ready. Return to the workshop for a striker or lantern.';
+}
+function scene(s){
+ return {place:s.place,tide:s.tide,description:descriptions[s.place],
+   objects:s.place==='yard'?[s.key?'Empty bench':s.arrival?'Brass key on bench (no longer needed)':'Brass key on bench']:
+     s.place==='workshop'?[s.striker?'Open cabinet, empty':s.arrival?'Locked cabinet (no longer needed)':s.key?'Cabinet ready to unlock':'Locked cabinet',s.lamp?'Empty lantern hook':s.arrival?'Shutter lantern on hook (no longer needed)':'Shutter lantern on hook']:
+     [s.arrival?'Ferry at the pier':s.tide==='high'?'High-water marker':'Low-water marker',s.arrival?(s.read?'Read ticket':'Ticket on landing'):'Bell and lantern hook'],
+   inventory:[s.key?'Brass key':null,s.striker?'Bell striker':null,s.lamp?'Shutter lantern':null].filter(Boolean),
+   arrival:s.arrival,read:s.read,hint:hint(s),actions:available(s).map(id=>({id,label:names[id]}))};
+}
+const messages={key:'A little brass key, cold from the rain.',striker:'The cabinet opens. Inside is a wooden bell striker.',lamp:'You unhook the lantern. Its shutter moves freely.',wait:'The tide changes while you wait on the pier.',bell:'One clear note crosses the exposed mudflats. A ferry rounds the bend.',signal:'The shutter opens; a warm square of light crosses the high-water river. A ferry rounds the bend.',read:'The ticket reads: Tin Quay — one passenger, one dry seat. Welcome aboard.'};
+function step(s,a){
+ if(!available(s).includes(a))return {state:s,accepted:false,message:'That action is no longer available.'};
+ const n={...s};let message=messages[a];
+ if(places.includes(a)){n.place=a;message='You walk to the '+a+'.'}
+ else if(a==='key')n.key=true;else if(a==='striker')n.striker=true;else if(a==='lamp')n.lamp=true;
+ else if(a==='wait')n.tide=n.tide==='high'?'low':'high';
+ else if(a==='bell'||a==='signal')n.arrival=a;
+ else if(a==='read')n.read=true;
+ return {state:n,accepted:true,message};
+}
+// Action previews are ephemeral. An accepted action always clears pending choice,
+// so a second confirm can never trigger a new action in a changed context.
+function session(s=initial()){
+ let state={...s},selected=null,revision=0,history=[];
+ return {snapshot:()=>({state:{...state},selected:selected?.id??null,revision,view:scene(state),history:history.length}),
+ select(id){if(!available(state).includes(id)){selected=null;return false}selected={id,revision};return true},
+ confirm(){if(!selected||selected.revision!==revision)return {accepted:false,message:'Choose an available action first.'};
+  const id=selected.id;selected=null;const result=step(state,id);
+  if(result.accepted){history.push(state);state=result.state;revision++}return result},
+ cancel(){selected=null},
+ undo(){selected=null;if(!history.length)return false;state=history.pop();revision++;return true},
+ reset(){state=initial();selected=null;history=[];revision++}
+ };
+}
+const signature=s=>JSON.stringify([s.place,s.tide,+s.key,+s.striker,+s.lamp,s.arrival,+s.read]);
+if(typeof module!=='undefined')module.exports={initial,places,actions,names,available,scene,hint,step,session,signature};
+;return module.exports})();
+const A=(()=>{const module={exports:{}};'use strict';
+// The drawing is derived only from the readable room snapshot.
+const start='<defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#385468"/><stop offset="1" stop-color="#e1b99e"/></linearGradient><pattern id="cobble" width="44" height="22" patternUnits="userSpaceOnUse"><path d="M0 0 H44 M0 22 H44 M22 0 V11 M0 11 H44 M0 11 V22" stroke="#263d45" stroke-width="1" opacity=".42" fill="none"/></pattern><pattern id="plank" width="82" height="24" patternUnits="userSpaceOnUse"><path d="M0 0 H82 M41 0 V24" stroke="#3c3938" stroke-width="1.4" opacity=".45" fill="none"/></pattern></defs>';
+const rect=(x,y,w,h,fill,extra='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" '+extra+'/>';
+const line=(d,stroke,width=2)=>'<path d="'+d+'" stroke="'+stroke+'" stroke-width="'+width+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+const poly=(points,fill,extra='')=>'<polygon points="'+points+'" fill="'+fill+'" '+extra+'/>';
+const label=(x,y,s,fill='#f9e5c0')=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="1">'+s+'</text>';
+const circle=(cx,cy,r,fill)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'"/>';
+function key(x,y){return '<g transform="translate('+x+' '+y+')">'+circle(0,0,7,'#ecc176')+circle(0,0,3,'#694e44')+line('M5 0 h18 v6 m-7 -6 v4','#ecc176',3)+'</g>'}
+function lantern(x,y){return '<g transform="translate('+x+' '+y+')">'+line('M-9 -15 Q0 -29 9 -15','#d6a571',3)+rect(-14,-15,28,34,'#674c46','rx="3" stroke="#e7c484" stroke-width="2"')+rect(-8,-9,16,22,'#ffd997')+line('M0 -9 v22','#aa7f5c',2)+poly('-17,-15 0,-25 17,-15','#b88e62')+'</g>'}
+function striker(x,y){return '<g transform="translate('+x+' '+y+') rotate(-25)">'+rect(-4,-4,8,33,'#c99c73','rx="3"')+rect(-16,-12,32,14,'#d1b095','rx="5"')+'</g>'}
+function boat(){return '<g>'+poly('315,208 499,208 477,233 343,233','#8c564c','stroke="#dfaf82" stroke-width="2"')+rect(373,170,78,38,'#e7c690','rx="3"')+poly('365,170 412,148 459,170','#784b46')+rect(386,180,18,19,'#31505e')+rect(419,180,18,19,'#31505e')+line('M341 239 q40 5 79 0 t78 0','#afc4be',2)+'</g>'}
+function draw(v){
+ let s=start+rect(0,0,640,320,'#314752');
+ if(v.place==='yard'){
+   s+=rect(0,0,640,176,'url(#sky)')+circle(472,70,32,'#f1d7b1')+poly('0,83 110,47 217,82 280,46 412,97 553,44 640,80 640,180 0,180','#597083')+rect(0,165,640,155,'#6e8180')+rect(0,165,640,155,'url(#cobble)');
+   s+=rect(408,85,232,132,'#766957')+poly('392,87 514,18 640,87','#3e4b51')+rect(487,123,45,94,'#35434b','stroke="#ac8a69" stroke-width="4"')+rect(552,112,51,46,'#efc98f','stroke="#4b4c4b" stroke-width="5"')+line('M577 114 v42 M554 135 h46','#775b4b',3);
+   s+=rect(117,165,184,15,'#94715b','rx="4"')+rect(126,181,165,18,'#775747')+rect(135,198,9,48,'#4e4342')+rect(272,198,9,48,'#4e4342')+rect(121,227,174,8,'#4e4342');
+   if(!v.objects[0].startsWith('Empty'))s+=key(197,174);
+   s+=label(206,270,v.objects[0].startsWith('Empty')?'EMPTY BENCH':'BRASS KEY ON BENCH')+label(511,245,'WORKSHOP →');
+ }else if(v.place==='workshop'){
+   s+=rect(0,0,640,227,'#756453')+rect(0,227,640,93,'#827363')+rect(0,227,640,93,'url(#plank)')+rect(0,0,640,14,'#3d4445')+rect(0,91,640,9,'#655040')+rect(0,221,640,9,'#574b42');
+   s+=rect(430,29,120,99,'#524c45','stroke="#c5996e" stroke-width="5"')+rect(440,38,100,80,'#e6bc8e')+line('M490 40 v78 M441 78 h98','#6d5e54',4)+poly('440,119 540,119 592,227 390,227','#bc9b69','opacity=".3"');
+   s+=rect(102,67,165,153,'#624c3b','rx="4" stroke="#c19c73" stroke-width="4"');
+   let open=v.objects[0].startsWith('Open');
+   if(open){s+=rect(113,79,145,129,'#3d3b35')+line('M114 138 h144','#a08466',4)+poly('103,72 61,93 61,218 103,217','#957454','stroke="#bfa17e" stroke-width="2"')}
+   else{s+=rect(114,80,141,125,'#956d4c','rx="2"')+line('M182 83 v119','#6c513f',3)+circle(174,145,4,'#d3ae75')+circle(194,145,4,'#d3ae75')}
+   s+=line('M359 83 v27 q0 12 10 12 q11 0 11 -12','#e5b57f',4);
+   if(!v.objects[1].startsWith('Empty'))s+=lantern(369,144);
+   s+=label(182,249,open?'CABINET OPEN':'LOCKED CABINET')+label(369,195,v.objects[1].startsWith('Empty')?'EMPTY HOOK':'SHUTTER LANTERN')+label(54,296,'← YARD')+label(575,296,'PIER →');
+ }else{
+   s+=rect(0,0,640,182,'url(#sky)')+circle(504,62,30,'#f6d5a9')+poly('0,132 105,91 193,119 305,91 395,128 520,99 640,119 640,190 0,190','#617889');
+   s+=rect(0,154,640,166,'#496f7a');for(let i=0;i<12;i++)s+=line('M'+(18+(i*83)%580)+' '+(173+i*11)+' h'+(24+(i%3)*29),'#9cb8b5',1.5);
+   if(v.tide==='low')s+=poly('0,237 80,215 156,227 193,258 253,270 311,320 0,320','#9a8970');
+   s+=poly('0,234 277,234 311,320 0,320','#826a55')+poly('0,234 277,234 311,320 0,320','url(#plank)');
+   s+=rect(63,122,12,112,'#5a4c44')+rect(181,122,10,112,'#5a4c44')+line('M63 125 h128','#b08e69',8);
+   s+=line('M126 123 v27','#d6b183',3)+poly('109,151 143,151 151,180 160,187 92,187 101,180','#d1a26a','stroke="#ebc590" stroke-width="2"')+circle(126,191,4,'#eccc92')+line('M219 156 V232 M219 157 q34 -25 34 0','#b59770',5);
+   if(v.arrival){s+=boat();if(!v.read)s+=rect(232,251,35,19,'#f1d7ac','rx="2"')+line('M239 258 h22 M239 264 h15','#8b6054',1);s+=label(246,286,v.read?'TICKET READ':'TICKET')}
+   else{s+=label(125,214,'BELL')+label(241,193,'LANTERN HOOK')}
+   s+=label(532,296,v.tide==='high'?'HIGH WATER':'LOW WATER');
+ }
+ s+='<rect x="1.5" y="1.5" width="637" height="317" fill="none" stroke="#e0bf95" stroke-width="3" rx="6"/>';
+ return s;
+}
+if(typeof module!=='undefined')module.exports={draw};
+;return module.exports})();
+ const game=M.session();
+const $=id=>document.getElementById(id);
+let message='The evening ferry has not arrived.';
+let listKey='';
+const choice=$('choice');
+function render(){
+ const snap=game.snapshot(),v=snap.view;
+ $('room').textContent={yard:'Rain-dark yard',workshop:'The workshop',pier:'Tin pier'}[v.place];
+ $('tide').textContent=v.tide==='high'?'High tide':'Low tide';
+ $('picture').innerHTML=A.draw(v);
+ $('description').textContent=v.description;
+ const li=v.objects.map(x=>{const e=document.createElement('li');e.textContent=x;return e});
+ $('objects').replaceChildren(...li);
+ $('inventory').textContent=v.inventory.join(' · ')||'Empty';
+ $('route').textContent=v.arrival?(v.read?'Ticket read · visit complete':'Ferry arrived · '+(v.arrival==='bell'?'Bell route':'Lantern route')):'Ferry not yet called';
+ $('route').dataset.arrived=v.arrival?'yes':'no';
+ $('hint').textContent=v.hint;
+ const key=v.actions.map(x=>x.id).join('|');
+ if(listKey!==key){
+   const opts=[{id:'',label:'Choose a move…'},...v.actions].map(x=>{const e=document.createElement('option');e.value=x.id;e.textContent=x.label;return e});
+   choice.replaceChildren(...opts);listKey=key;
+ }
+ choice.value=snap.selected??'';
+ $('selection').textContent=snap.selected?'Ready: '+M.names[snap.selected]:'Nothing selected.';
+ $('confirm').disabled=!snap.selected;
+ $('cancel').disabled=!snap.selected;
+ $('undo').disabled=snap.history===0;
+ if($('message').textContent!==message)$('message').textContent=message;
+}
+choice.addEventListener('change',()=>{if(choice.value)game.select(choice.value);else game.cancel();render()});
+$('confirm').addEventListener('click',()=>{const x=game.confirm();message=x.message;render();choice.focus()});
+$('cancel').addEventListener('click',()=>{game.cancel();render();choice.focus()});
+$('undo').addEventListener('click',()=>{if(game.undo())message='The previous decision has been undone.';render();choice.focus()});
+$('reset').addEventListener('click',()=>{game.reset();message='A new visit begins in the rain-dark yard.';render();choice.focus()});
+render();
+
+</script></body></html>

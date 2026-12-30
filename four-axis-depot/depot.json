@@ -1,0 +1,16 @@
+{
+  "title": "Four-Axis Depot",
+  "axes": ["Column", "Row", "Shelf", "Day"],
+  "min": -2,
+  "max": 2,
+  "origin": [0,0,0,0],
+  "blockers": [[1,0,0,0],[1,1,0,0],[0,0,-1,1],[2,2,2,2],[-1,-1,-1,0],[0,0,0,-2],[1,-1,1,-1],[-2,0,2,0]],
+  "modes": [
+    {"id":"axis","label":"One-axis slide","support":1},
+    {"id":"pair","label":"Two-axis slide","support":2},
+    {"id":"triple","label":"Three-axis slide","support":3},
+    {"id":"four","label":"Four-axis slide","support":4},
+    {"id":"any","label":"Any diagonal or axis","support":0},
+    {"id":"jump","label":"2 + 1 jump","support":-1}
+  ]
+}

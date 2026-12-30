@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Pebble Nursery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101f26;color:#f0f3e4;font:16px/1.6 system-ui,sans-serif}header,main{max-width:1050px;margin:auto;padding:16px 20px}header{padding-top:30px}h1,h2,h3,p{margin:0}h1{font:clamp(2.4rem,6vw,4rem)/1.08 Georgia,serif;letter-spacing:-.04em}h2{font-size:1.2rem}h3{font-size:1rem}small,.muted{color:#b9cec9}button{font:inherit;background:#28444b;color:#fff;border:1px solid #66878a;border-radius:12px;padding:.65rem .8rem;min-height:44px;cursor:pointer;touch-action:manipulation}button:hover{background:#395a60}button:focus-visible{outline:3px solid #ffe39f;outline-offset:3px}button[aria-pressed=true]{background:#aecdb6;color:#132a2b;border-color:#f9d68c}button:disabled{opacity:.5;cursor:not-allowed}main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}.panel{padding:16px;background:#192f37;border:1px solid #42616a;border-radius:18px}.tabs,.tools,.flaps{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#art{display:block;width:100%;height:auto;max-height:380px;background:#152a32;border-radius:14px}#stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.meter{background:#12262e;padding:8px;border-radius:9px}.dots{display:flex;gap:4px}.dot{height:9px;flex:1;background:#3a4b54;border-radius:5px}.wet{background:#73b8db}.sunny{background:#e9c279}#forms{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}.form{flex:1;min-width:70px;font-size:.77rem;text-align:center;padding:5px 0;border-bottom:3px solid #4b6369;color:#c2d3d3}.form.past{border-color:#7de2ae}.form.now{border-color:#ffdb8c;color:#fff;font-weight:700}.actionGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.action{text-align:left;min-height:92px;display:flex;flex-direction:column;justify-content:center;line-height:1.35}.action small{margin-top:5px}.action:last-child{grid-column:1/-1;min-height:68px}.goal{padding:12px;background:#123d3b;border-radius:10px;margin-top:12px;color:#e4f9e4}.note{margin-top:8px;background:#11262e;padding:10px;border-radius:10px;min-height:72px}.flaps button{font-size:.9rem}.status{padding:10px 0;min-height:50px}.turn{font-variant-numeric:tabular-nums;color:#b9cec9}.tiny{font-size:.85rem}footer{padding:24px;text-align:center;color:#b9cec9;font-size:.85rem}@media(max-width:720px){main{display:block}.panel{margin-bottom:16px}header,main{padding-left:12px;padding-right:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body>
+<header><p class="muted">A tiny imaginary habitat, with all the time in the world.</p><h1>The Pebble Nursery</h1><p>Raise a lantern friend by tending water and light. Nothing fades while you read, and no creature can be harmed.</p></header>
+<main><section class="panel" aria-labelledby="choose"><h2 id="choose">Choose a pebble</h2><div class="tabs" id="profileButtons"></div>
+<svg id="art" viewBox="0 0 440 350" role="img" aria-label="A little pebble in an imaginary nursery"></svg>
+<div id="forms" aria-label="Growth stages"></div><div id="stats"></div><div class="status" id="status" role="status" aria-live="polite">Choose a care action.</div>
+<h3>Field journal · inspect any part</h3><p class="tiny muted">These are fictional organ features. Reading does not use a turn.</p><div class="flaps" id="inspectButtons"></div><div class="note" id="note" aria-live="polite"></div></section>
+<section class="panel" aria-labelledby="care"><h2 id="care">Tend the habitat</h2><div class="goal" id="goal"></div><p class="turn" id="turn"></p><div class="actionGrid" id="actions"></div><div class="tools"><button id="undo">Undo last turn</button><button id="reset">Reset this pebble</button><button id="check">Can I still grow?</button></div><p id="checkResult" class="note" role="status"></p><p class="tiny muted">Every care action advances one turn. Two consecutive turns inside that stage's preferred ranges unlock the next form. A turn outside the range resets only that stage's streak; growth never goes backward. Each button previews its next habitat. Your three habitats keep separate turn histories until you close the page.</p></section></main>
+<footer>Original imaginary pet &amp; reversible habitat toy · Offline · No storage, sound or real animal care advice.</footer>
+<script>'use strict';
+const actions=[
+ {id:'mist',name:'Mist',delta:[2,-1]}, {id:'sun',name:'Sun lamp',delta:[-1,2]},
+ {id:'shade',name:'Shade',delta:[1,-2]}, {id:'drain',name:'Drain',delta:[-2,1]},
+ {id:'rest',name:'Let a turn pass',delta:[0,0]}
+];
+const forms=['Pebble','Sprout','Pondling','Lantern friend'];
+const profiles=[
+ {name:'Dewcap',start:[0,2],colors:['#83c6ae','#216b67','#ffdd85'],goals:[[2,3,0,1],[1,2,3,4],[3,4,2,3]]},
+ {name:'Suncurl',start:[4,0],colors:['#efaa72','#a65c43','#ffdf89'],goals:[[1,2,3,4],[3,4,2,3],[2,3,0,1]]},
+ {name:'Moonroot',start:[1,4],colors:['#b7a5e8','#60528e','#c7e6fe'],goals:[[3,4,2,3],[2,3,0,1],[1,2,3,4]]}
+];
+const initial=i=>[...profiles[i].start,0,0];
+const clamp=n=>Math.max(0,Math.min(4,n));
+function fits(i,s){if(s[2]===3)return true;const [wl,wh,ll,lh]=profiles[i].goals[s[2]];return s[0]>=wl&&s[0]<=wh&&s[1]>=ll&&s[1]<=lh}
+function move(i,s,a){
+ if(s[2]===3)return s.slice();
+ let t=[clamp(s[0]+actions[a].delta[0]),clamp(s[1]+actions[a].delta[1]),s[2],s[3]];
+ if(fits(i,t)){t[3]++;if(t[3]===2){t[2]++;t[3]=0}}else t[3]=0;
+ return t;
+}
+const key=s=>s.join(',');
+function distance(i,start) {
+ const q=[[start,0]],seen=new Set([key(start)]);
+ for(let h=0;h<q.length;h++){const [s,n]=q[h];if(s[2]===3)return n;
+  for(let a=0;a<actions.length;a++){const t=move(i,s,a),k=key(t);if(!seen.has(k)){seen.add(k);q.push([t,n+1])}}
+ } return Infinity;
+}
+const API={actions,profiles,forms,initial,fits,move,distance,key};
+if(typeof module!=='undefined')module.exports=API;
+</script><script>'use strict';
+const $=id=>document.getElementById(id);
+const el=(tag,text)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;return x};
+let selected=0;
+const keep=profiles.map((_,i)=>({state:initial(i),history:[],part:0,message:'Choose a care action.',result:''}));
+const parts=['Shell','Leaf','Feet','Lantern'];
+const journal=[
+ ['A round, sleepy pebble. Its painted ring is a tiny tide gauge.','A curled seed seam peeks out. The ring does not move when you inspect it.','The shell folds into a little padded coat.','The first shell is now a ring around the lantern friend’s belly.'],
+ ['A leaf is still folded inside the seed.','Two green leaves unfold; a pale stripe traces the light.','The leaf becomes a cap above the pondling’s eyes.','A small leaf canopy shades the new lantern.'],
+ ['No feet yet; the nursery pebble can stay still.','Two tiny roots are just beginning.','The roots become two rounded slippers for puddle walks.','Three little toe markings show that it can set its lantern down.'],
+ ['Only a small gold fleck is visible.','A gold bud appears beneath the leaves.','The bud grows into a tiny unlit lamp.','The lantern is open. Its glow is decorative, not another meter.']
+];
+function choice(label,fn){const button=el('button',label);button.type='button';button.addEventListener('click',fn);return button}
+const profileButtons=profiles.map((pr,i)=>{const b=choice(pr.name,()=>{selected=i;render()});$('profileButtons').append(b);return b});
+const partButtons=parts.map((part,i)=>{const b=choice(part,()=>{const k=keep[selected];k.part=i;render()});$('inspectButtons').append(b);return b});
+const actionButtons=actions.map((a,i)=>{const b=choice('',()=>act(i));b.className='action';const strong=el('strong',a.name),small=el('small');b.append(strong,small);$('actions').append(b);return [b,small]});
+function act(a){const k=keep[selected],s=k.state;if(s[2]===3)return;const t=move(selected,s,a);k.history.push(s.slice());k.state=t;const hadFocus=document.activeElement===actionButtons[a][0];k.result='';k.message=t[2]>s[2]?'New form: '+forms[t[2]]+'!':fits(selected,t)?'Comfort streak '+t[3]+' of 2.':'A little outside the preferred range. The pebble is safe.';render();if(t[2]===3&&hadFocus)$('check').focus()}
+function undo(){const k=keep[selected];if(!k.history.length)return;k.state=k.history.pop();k.message='Previous turn restored.';k.result='';render()}
+function reset(){const k=keep[selected];k.state=initial(selected);k.history=[];k.part=0;k.message='Fresh nursery for '+profiles[selected].name+'.';k.result='';render()}
+$('undo').addEventListener('click',undo);$('reset').addEventListener('click',reset);
+$('check').addEventListener('click',()=>{const k=keep[selected];const d=distance(selected,k.state);k.result=d===0?'Your lantern friend is fully grown.':'Yes. At least '+d+' further '+(d===1?'turn':'turns')+' are needed. Any care choice is reversible.';render()});
+function visual(s,pr){
+ const [w,l,g]=s,[body,edge,glow]=pr.colors;
+ const y=252-w*12, bg=['#203845','#29434a','#355355','#46605b','#596e56'][l];
+ const leaf=g>=1?'<path d="M221 160Q172 113 133 128Q148 175 220 181Q272 107 311 137Q284 181 221 181" fill="'+body+'" stroke="'+edge+'" stroke-width="4"/><path d="M221 177L151 140M221 177L298 145" stroke="'+edge+'" stroke-width="3" fill="none"/>':'';
+ const feet=g>=2?'<ellipse cx="181" cy="250" rx="31" ry="16" fill="'+edge+'"/><ellipse cx="259" cy="250" rx="31" ry="16" fill="'+edge+'"/><path d="M169 251v7m12-8v8m12-8v7m54-7v7m12-8v8m12-8v7" stroke="'+body+'" stroke-width="2" stroke-linecap="round"/>':'';
+ const lamp=g===3?'<circle cx="220" cy="205" r="44" fill="'+glow+'" opacity=".18"/><circle cx="220" cy="205" r="25" fill="'+glow+'" stroke="'+edge+'" stroke-width="2"/><path d="M220 188L225 200L238 205L225 210L220 222L215 210L202 205L215 200Z" fill="#fff6d4"/>':g>0?'<circle cx="220" cy="218" r="11" fill="'+glow+'"/>':'<circle cx="220" cy="220" r="7" fill="'+glow+'"/>';
+ return '<title>'+pr.name+' · '+forms[g]+'</title><rect width="440" height="350" rx="18" fill="'+bg+'"/><circle cx="355" cy="60" r="25" fill="#ffe29b" opacity="'+(.15+l*.19)+'"/><path d="M35 268Q73 220 118 255Q172 288 220 261T338 251Q374 237 418 268V350H35Z" fill="#1f514f"/><ellipse cx="220" cy="263" rx="161" ry="53" fill="#0e333d"/><ellipse cx="220" cy="263" rx="148" ry="43" fill="#355963"/><path d="M70 '+y+'Q220 '+(y+17)+' 370 '+y+'V269Q220 307 70 269Z" fill="#75bec9" opacity=".32"/><ellipse cx="220" cy="265" rx="88" ry="18" fill="#17282f" opacity=".55"/>'+feet+'<path d="M137 220Q136 157 220 157Q303 157 303 220Q301 261 220 262Q139 260 137 220Z" fill="'+body+'" stroke="'+edge+'" stroke-width="5"/><ellipse cx="220" cy="218" rx="63" ry="31" fill="none" stroke="'+edge+'" stroke-width="2" opacity=".6"/>'+lamp+leaf+(g>=2?'<circle cx="183" cy="194" r="9" fill="#17282f"/><circle cx="257" cy="194" r="9" fill="#17282f"/><circle cx="181" cy="191" r="3" fill="white"/><circle cx="255" cy="191" r="3" fill="white"/><path d="M211 229Q220 236 229 229" stroke="'+edge+'" stroke-width="3" fill="none" stroke-linecap="round"/>':'<path d="M188 199Q196 207 204 199M236 199Q244 207 252 199" stroke="'+edge+'" stroke-width="3" fill="none" stroke-linecap="round"/>')+'<g stroke="#a7d8d4" fill="none" opacity=".65"><path d="M96 270Q111 274 126 270M318 270Q333 274 348 270M138 289Q153 292 168 289"/></g><text x="20" y="330" fill="#ebf2e7" font-size="14">'+pr.name+' · '+forms[g]+'</text>';
+}
+function render(){
+ const k=keep[selected],s=k.state,pr=profiles[selected],finished=s[2]===3;
+ profileButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
+ partButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k.part)));
+ $('art').innerHTML=visual(s,pr);$('art').setAttribute('aria-label',pr.name+', '+forms[s[2]]+', water '+s[0]+' of 4, light '+s[1]+' of 4.');
+ $('forms').replaceChildren(...forms.map((x,i)=>{const t=el('span',x);t.className='form'+(i===s[2]?' now':i<s[2]?' past':'');if(i===s[2])t.setAttribute('aria-current','step');return t}));
+ $('stats').replaceChildren(...['Water','Light'].map((name,i)=>{const m=el('div');m.className='meter';m.append(el('strong',name+' '+s[i]+'/4'));const d=el('div');d.className='dots';d.setAttribute('aria-hidden','true');for(let j=0;j<4;j++){const dot=el('span');dot.className='dot'+(j<s[i]?' '+(i===0?'wet':'sunny'):'');d.append(dot)}m.append(d);return m}));
+ $('status').textContent=k.message;$('note').textContent=parts[k.part]+' — '+journal[k.part][s[2]];$('turn').textContent='Turn '+k.history.length;$('checkResult').textContent=k.result||'The nursery can always be cared for at your own pace.';
+ if(finished)$('goal').textContent='Lantern friend grown! Your little habitat is complete. Keep inspecting, undo a turn, or try another pebble.';
+ else {const [a,b,c,d]=pr.goals[s[2]];$('goal').textContent='Next: '+forms[s[2]+1]+'. Water '+a+'–'+b+' · light '+c+'–'+d+' · comfort '+s[3]+'/2 consecutive turns.'}
+ actionButtons.forEach(([b,small],i)=>{const t=move(selected,s,i);b.disabled=finished;small.textContent=finished?'Fully grown':('Water '+t[0]+' · light '+t[1]+' · '+(t[2]>s[2]?'grow to '+forms[t[2]]:'comfort '+t[3]+'/2'));});
+ $('undo').disabled=k.history.length===0;
+}
+render();
+</script></body></html>

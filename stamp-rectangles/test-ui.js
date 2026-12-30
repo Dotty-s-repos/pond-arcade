@@ -1,0 +1,13 @@
+const M=require('./model'),fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');let n=0,focused=null;const eq=(a,b)=>{assert.deepEqual(a,b);n++};
+function e(){return{value:'',textContent:'',className:'',style:{setProperty(){}},attrs:{},children:[],events:{},appendChild(x){this.children.push(x)},replaceChildren(){this.children=[]},addEventListener(k,f){this.events[k]=f},setAttribute(k,v){this.attrs[k]=v},focus(){focused=this}}}
+const ids='card grid goal progress status cancel undo reset advice used hint largest'.split(' '),els=Object.fromEntries(ids.map(k=>[k,e()]));
+vm.runInNewContext(fs.readFileSync('ui.js','utf8'),{StampModel:M,document:{getElementById:k=>els[k],createElement:e}});
+const run=(id,key='click',value)=>{if(value!==undefined)els[id].value=String(value);els[id].events[key]()};const tiles=els.grid.children,click=i=>tiles[i].events.click();
+function corners(m){let a=0,b=15;while(!(m&(1<<a)))a++;while(!(m&(1<<b)))b--;return [a,b]}
+for(let k=0;k<3;k++){let c=M.cards[k],r=c.mask;run('card','change',k);eq(els.progress.textContent,'0 stamps placed; '+M.pop[r]+' uncovered cells.');run('largest');eq(els.advice.textContent.includes('largest-first needs at least '+M.greedy(r)),true);let max=Math.max(...M.rects.filter(m=>(m&r)===m).map(m=>M.pop[m]));eq(tiles.filter(t=>t.className.includes('largest')).length,max);
+ let greedy=M.rects.find(m=>(m&r)===m&&M.pop[m]===max);for(let i of corners(greedy))click(i);run('hint');eq(els.advice.textContent.startsWith('Not from this state'),true);run('undo');eq(els.used.children.length,0);
+ let valid=corners(r)[0],bad=Array.from({length:16},(_,i)=>i).find(i=>!(r&(1<<i)));click(valid);click(bad);eq(els.status.textContent.includes('First corner retained'),true);eq(tiles[valid].attrs['aria-pressed'],'true');run('cancel');eq(tiles[valid].attrs['aria-pressed'],'false');
+ for(let j=0;j<16;j++){tiles[j].events.keydown({key:'ArrowRight',preventDefault(){}});eq(focused,tiles[j%4===3?j:j+1]);tiles[j].events.keydown({key:'ArrowDown',preventDefault(){}});eq(focused,tiles[j>=12?j:j+4])}
+ let placed=0;while(r){let m=M.rects.find(a=>(a&r)===a&&M.optimal(r^a).min===M.optimal(r).min-1);for(let i of corners(m))click(i);r^=m;placed++;eq(els.used.children.length,placed);eq(tiles.filter(t=>t.className.includes('filled')).length,M.pop[c.mask]-M.pop[r]);run('hint');eq(els.advice.textContent.startsWith('Still possible'),true)}
+ eq(els.status.textContent.startsWith('Perfect cover!'),true);eq(placed,M.optimal(c.mask).min);eq(els.largest.disabled,true);run('undo');eq(els.used.children.length,placed-1);run('reset');eq(els.used.children.length,0)}
+console.log(n+' mocked UI checks')

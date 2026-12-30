@@ -1,0 +1,45 @@
+[
+  {
+    "capacity": 2,
+    "tokens": "ABCD",
+    "states": 144,
+    "components": 12,
+    "component_sizes": {
+      "12": 12
+    },
+    "directed_edges": 288
+  },
+  {
+    "capacity": 3,
+    "tokens": "ABCDEF",
+    "states": 7200,
+    "components": 30,
+    "component_sizes": {
+      "240": 30
+    },
+    "directed_edges": 17280
+  },
+  {
+    "capacity": 3,
+    "tokens": "PCCTLP",
+    "states": 1800,
+    "components": 14,
+    "component_sizes": {
+      "60": 2,
+      "120": 10,
+      "240": 2
+    },
+    "directed_edges": 4320
+  },
+  {
+    "capacity": 4,
+    "tokens": "PCTLCLPT",
+    "states": 37800,
+    "components": 16,
+    "component_sizes": {
+      "1350": 4,
+      "2700": 12
+    },
+    "directed_edges": 100800
+  }
+]

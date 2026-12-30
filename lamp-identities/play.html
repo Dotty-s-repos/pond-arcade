@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Lamp Ledger</title>
+<style>
+:root{color-scheme:dark;--bg:#18211f;--p:#263630;--text:#f1f1d7;--muted:#c5d0bc;--edge:#5c7767;--gold:#f5c778;--green:#8ae0b1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:24px 16px 48px}h1{font-size:clamp(2.6rem,6vw,4.5rem);letter-spacing:-.045em;line-height:1;margin:10px 0}h2{margin:0 0 10px;font-size:1.3rem}h3{margin:0;font-size:1.08rem}.eyebrow{font-size:.85rem;color:var(--gold);letter-spacing:.15em;font-weight:750;text-transform:uppercase}.intro{max-width:68ch;color:var(--muted)}.panel{background:var(--p);border:1px solid var(--edge);border-radius:16px;padding:16px;margin:18px 0}.split{display:grid;grid-template-columns:1fr minmax(260px,.8fr);gap:18px}.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}button{font:inherit;border:1px solid var(--edge);border-radius:9px;padding:9px 12px;background:var(--bg);color:var(--text);cursor:pointer;min-height:44px}button[aria-pressed=true]{background:var(--gold);color:#17211d}button:hover:not(:disabled){border-color:var(--gold)}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.5;cursor:default}.neutral{width:76px;height:54px;border:3px solid #d4d4a7;border-radius:6px;background:#808080;box-shadow:3px 4px #101a14}.sample{display:flex;align-items:center;gap:12px;margin:12px 0}.sample small{display:block;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:9px}.card{text-align:left;display:grid;gap:5px;min-height:100px;border:1px solid var(--edge);padding:10px;border-radius:10px;background:#263630}.eliminated{opacity:.46}.card[aria-pressed=true]{background:#28372d;color:var(--text);border:3px solid var(--gold);padding:8px}.card[aria-pressed=true] .name{color:var(--gold)}.spectrum{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;height:27px;align-items:end}.band{display:block;background:var(--band);min-height:3px;border-radius:2px}.name{font-weight:750}.code{font:13px ui-monospace,monospace;color:var(--muted)}.reading{display:grid;gap:6px;margin:10px 0}.measurement{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--edge);padding:5px 0}.chip{display:inline-block;width:28px;height:28px;border:1px solid #eee;border-radius:5px;flex:none}.hint{color:var(--gold)}.result{font-weight:700;color:var(--green)}details summary{cursor:pointer}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--edge);padding:5px;text-align:left}small{color:var(--muted)}@media(max-width:680px){.split{grid-template-columns:1fr}}
+</style><main><div class="eyebrow">Museum of impossible twins · case ledger</div><h1>The Lamp Ledger</h1><p class="intro">A drawer full of samples appears exactly the same under the ordinary museum lamp. One has lost its label. Test it under different lamps, cross out impossible identities, and identify it with as little evidence as possible.</p>
+<section class="panel"><h2>Choose a case</h2><div id="cases" class="row"></div><div id="caseNote"></div></section>
+<div class="split"><section class="panel"><h2>Unlabelled fragment</h2><div class="sample"><span class="neutral" aria-hidden="true"></span><div><strong>Ordinary lamp: 3 / 3 / 3</strong><small>Every candidate matches this reading.</small></div></div><p>Choose a lamp. Each reveals a different pair of spectral bands.</p><div id="lamps" class="row"></div><div id="observations" class="reading"></div><p id="status" tabindex="-1" role="status" aria-live="polite"></p><div class="row"><button id="undo">Undo</button><button id="reset">Reset sample</button><button id="next">Next sample</button></div><details><summary>Strategy notebook (optional)</summary><p id="bound" class="hint"></p><table><thead><tr><th>Lamp</th><th>Worst-case total from here</th></tr></thead><tbody id="strategy"></tbody></table><p><small>Counts include the chosen lamp and use optimal adaptive choices afterward. The notebook does not inspect the hidden sample.</small></p></details></section>
+<section class="panel"><h2>Identify the fragment</h2><p>Choose a letter, then verify. The ledger insists on evidence, not lucky guesses.</p><div id="selection"></div><div class="row"><button id="check">Verify label</button></div><p id="result" tabindex="-1" class="result" role="status"></p><details><summary>How the toy sensor works</summary><p>Each card lists six values in pairs: R₁/R₂, G₁/G₂, B₁/B₂. Every pair adds to 3. The ordinary lamp reads both equally. Red probe doubles R₁ and ignores R₂ while leaving the other pairs alone; Green and Blue do the analogous thing. Exact integer readings, 0–6. Swatch colours are illustrative display encodings only. This is a discrete metamerism toy, not physical pigment/CIE measurement.</p></details></section></div>
+<section class="panel"><h2>Candidate catalogue</h2><div id="catalogue" class="cards"></div></section>
+<section class="panel"><h2>Why a plan matters</h2><p>In the parcel cabinet, no fixed pair of lamps distinguishes all twelve fragments. But you can guarantee identification in just two tests: one first lamp can divide the samples so that the answer to that test tells you which lamp to use next. The optional strategy notebook computes the worst-case remaining number, not the actual sample's clue.</p></section></main>
+<script>(function(root){
+"use strict";
+const CASES=[
+ {name:"The ticket drawer",short:"Four near-identical scraps",vectors:[[2,0,3],[0,0,1],[3,0,1],[1,0,3]],start:2},
+ {name:"The parcel cabinet",short:"One useful first lamp, adaptive second",vectors:[[1,3,2],[3,0,3],[0,2,1],[2,1,2],[1,0,0],[0,3,0],[2,3,1],[1,2,3],[3,0,1],[1,1,3],[2,1,0],[1,3,1]],start:5},
+ {name:"The museum vault",short:"Twelve samples, a three-lamp guarantee",vectors:[[2,0,3],[0,3,0],[3,3,0],[2,2,0],[1,0,3],[3,0,2],[2,0,0],[0,2,0],[2,3,1],[1,2,3],[3,0,0],[2,0,2]],start:7}
+];
+const LAMPS=["Red probe","Green probe","Blue probe"];
+const label=i=>String.fromCharCode(65+i);
+function response(v,j){return v.map((x,i)=>i===j?2*x:3);}
+function full(c){return (1<<c.vectors.length)-1;}
+function ids(c,mask){return c.vectors.map((_,i)=>i).filter(i=>mask&(1<<i));}
+function partition(c,mask,j){let g=[0,0,0,0];for(let i of ids(c,mask))g[c.vectors[i][j]]|=1<<i;return g.filter(Boolean);}
+const tables=CASES.map(c=>{
+ const m=new Map([[0,0]]);function solve(mask){if(m.has(mask))return m.get(mask);if((mask&(mask-1))===0){m.set(mask,0);return 0;}let best=Infinity;for(let j=0;j<3;j++){let g=partition(c,mask,j);if(g.length>1)best=Math.min(best,1+Math.max(...g.map(solve)));}m.set(mask,best);return best;}for(let mask=1;mask<=full(c);mask++)solve(mask);return m;
+});
+function depth(k,mask){return tables[k].get(mask);}
+function worst(k,mask,j){if(depth(k,mask)===0)return 0;const g=partition(CASES[k],mask,j);return g.length===1?Infinity:1+Math.max(...g.map(x=>depth(k,x)));}
+function fresh(k,round=0){let c=CASES[k];return {k,round,hidden:(c.start+round)%c.vectors.length,history:[],solved:false};}
+function candidates(s){const c=CASES[s.k];return ids(c,full(c)).filter(i=>s.history.every(j=>c.vectors[i][j]===c.vectors[s.hidden][j]));}
+function mask(s){return candidates(s).reduce((x,i)=>x|(1<<i),0);}
+function measure(s,j){if(s.solved||!Number.isInteger(j)||j<0||j>2||s.history.includes(j))return s;return {...s,history:s.history.concat(j)};}
+function undo(s){if(s.solved)return {...s,solved:false};if(!s.history.length)return s;return {...s,history:s.history.slice(0,-1)};}
+function submit(s,i){const left=candidates(s);return !s.solved&&left.length===1&&left[0]===i?{...s,solved:true}:s;}
+function fixedCount(k,mask){const c=CASES[k],left=ids(c,mask);for(let n=0;n<4;n++)for(let bits=0;bits<8;bits++){const js=[0,1,2].filter(j=>bits&(1<<j));if(js.length!==n)continue;if(new Set(left.map(i=>js.map(j=>c.vectors[i][j]).join(","))).size===left.length)return n;}}
+const api={CASES,LAMPS,label,response,full,ids,partition,depth,worst,fresh,candidates,mask,measure,undo,submit,fixedCount};if(typeof module!=="undefined")module.exports=api;else root.LampIdentity=api;
+})(globalThis);
+</script><script>"use strict";const $=id=>document.getElementById(id),M=LampIdentity, colors=["#e37867","#f2b998","#79c887","#b8e07b","#76a9ef","#c4a2f4"];
+let k=0,state=M.fresh(0),selected=null,notice="";
+function rgb(r){return "rgb("+r.map(v=>Math.round(v*255/6)).join(",")+")";}
+function spectrum(v){let six=v.flatMap(x=>[x,3-x]);return '<div class="spectrum" aria-hidden="true">'+six.map((x,i)=>'<span class="band" style="--band:'+colors[i]+';height:'+(3+x*8)+'px"></span>').join("")+'</div><span class="code">'+six.map((x,i)=>x+(i%2===0?"/":i<5?" · ":"")).join("")+'</span>';}
+function render(){
+ const focus=document.activeElement;
+ const key=["data-case","data-lamp","data-sample"].find(a=>focus?.hasAttribute(a));
+ const old=key?focus.getAttribute(key):null;
+ const c=M.CASES[k],left=M.candidates(state),mask=M.mask(state);
+ $("cases").innerHTML=M.CASES.map((c,i)=>'<button data-case="'+i+'" aria-pressed="'+(i===k)+'">'+c.name+'</button>').join("");
+ $("caseNote").textContent=c.short+" · "+c.vectors.length+" candidates · guaranteed within "+M.depth(k,M.full(c))+" probes.";
+ $("lamps").innerHTML=M.LAMPS.map((x,j)=>'<button data-lamp="'+j+'" '+(state.history.includes(j)||state.solved?'disabled':'')+'>'+x+'</button>').join("");
+ $("observations").innerHTML=state.history.map(j=>{let r=M.response(c.vectors[state.hidden],j);return '<div class="measurement"><span class="chip" style="background:'+rgb(r)+'" aria-hidden="true"></span><span>'+M.LAMPS[j]+': '+r.join(" / ")+'</span></div>';}).join("");
+ $("status").textContent=state.history.length+" probes used. "+left.length+" compatible sample"+(left.length===1?"":"s")+".";
+ $("undo").disabled=!state.solved&&!state.history.length;
+ $("check").disabled=selected===null||state.solved;
+ $("catalogue").innerHTML=c.vectors.map((v,i)=>'<button class="card'+(!left.includes(i)?' eliminated':'')+'" data-sample="'+i+'" aria-pressed="'+(selected===i)+'" aria-label="Sample '+M.label(i)+', R '+v[0]+'/'+(3-v[0])+', G '+v[1]+'/'+(3-v[1])+', B '+v[2]+'/'+(3-v[2])+', '+(left.includes(i)?'compatible':'excluded')+'" '+(state.solved?'disabled':'')+'><span class="name">Sample '+M.label(i)+' · '+(left.includes(i)?"Possible":"Excluded")+'</span>'+spectrum(v)+'</button>').join("");
+ $("selection").textContent=selected===null?"No label selected.":"Selected sample "+M.label(selected)+".";
+ $("result").textContent=state.solved?"Verified: sample "+M.label(state.hidden)+" in "+state.history.length+" probes.":notice;
+ $("bound").textContent="Minimum guaranteed further probes: "+M.depth(k,mask)+". Fixed lamps needed: "+M.fixedCount(k,mask)+".";
+ $("strategy").innerHTML=M.LAMPS.map((x,j)=>{let d=M.worst(k,mask,j);return '<tr><td>'+x+'</td><td>'+(state.history.includes(j)?"Used":Number.isFinite(d)?d:"No distinction")+'</td></tr>';}).join("");
+ if(key){const replacement=document.querySelector("button["+key+"=\""+old+"\"]");if(replacement&&!replacement.disabled)replacement.focus();else $("status").focus();}
+ else if(focus?.id==="check"&&$("check").disabled)$("result").focus();
+}
+function restart(advance=false){state=M.fresh(k,state.round+(advance?1:0));selected=null;notice="";render();}
+function handle(id,key,fn){$(id).addEventListener("click",e=>{let b=e.target.closest("button["+key+"]");if(!b||b.disabled)return;fn(Number(b.getAttribute(key)));});}
+handle("cases","data-case",i=>{k=i;state=M.fresh(k);selected=null;notice="";render();});
+handle("lamps","data-lamp",j=>{state=M.measure(state,j);notice="";render();});
+handle("catalogue","data-sample",i=>{selected=i;notice="";render();});
+$("undo").addEventListener("click",()=>{state=M.undo(state);notice="";render();});
+$("reset").addEventListener("click",()=>restart());
+$("next").addEventListener("click",()=>restart(true));
+$("check").addEventListener("click",()=>{let old=state;state=M.submit(state,selected);if(old===state){notice=M.candidates(state).includes(selected)?"Still possible, not yet proven.":"That label contradicts a recorded measurement.";};render();});
+render();
+</script></html>

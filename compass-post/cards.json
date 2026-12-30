@@ -1,0 +1,5 @@
+[
+ {"name":"Morning letters","story":"Moss and Pip start facing opposite ways. Send both to their golden postboxes.","maps":[[".#.#.",".....","####.",".....","...#."],["...#.","....#","....#","#..#.",".#..#"]],"start":[[3,0,2],[3,1,0]],"goal":[[3,2],[1,1]],"par":5,"shortest":2},
+ {"name":"After the rain","story":"Two narrower streets, two different starting headings. Every blocked step is refused for both.","maps":[["..##.","#....",".....","##...","#.#.."],["#....","#....",".....","#...#","#..##"]],"start":[[3,3,2],[4,2,3]],"goal":[[1,2],[1,4]],"par":8,"shortest":2},
+ {"name":"The last collection","story":"The same wet streets, but farther postboxes. Can you reach both in ten commands?","maps":[["..##.","#....",".....","##...","#.#.."],["#....","#....",".....","#...#","#..##"]],"start":[[3,3,2],[4,2,3]],"goal":[[0,0],[1,3]],"par":10,"shortest":1}
+]

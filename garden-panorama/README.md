@@ -1,0 +1,7 @@
+# Postcard Panorama
+
+The garden keeper took overlapping photographs of a continuous line of plants. Can you restore their first-bed positions? Each postcard shows four consecutive beds and cannot be flipped. Distinct starting positions, matching overlaps, full coverage, and the last card's keeper note are the only rules. Three rounds use 8, 10, and 12 beds. The last has six reconstructions without its note and exactly one with it.
+
+Open `play.html` directly. Native select menus set each postcard's position. The board shows one row per photo and a combined row; the textual combined-bed ledger, flower-name labels and status expose the same information without relying on color. Different rounds keep independent temporary placements. Undo and clear are reversible; reloading clears all progress. No network, audio, external libraries or login.
+
+Verification: `python derive.py > cards.json && node test.js && python build.py && node mock.js`. The independent Python derivation enumerates every distinct ordered start assignment. The JS tests independently compare pairwise overlap letters and a coverage union against the model across all partial and complete assignments. Every round has exactly one solution; the third's note is essential. The actual inline script's mock DOM exercises real native-control handler logic, conflicts, solving, undo, reset, focus and independent rounds. This is not a desktop Chrome, phone or screen-reader test. Exact local browser preview was unavailable in this environment; browser test is pending publication.

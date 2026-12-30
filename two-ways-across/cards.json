@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Open channel",
+    "description": "One stone already has a winning destination. Mark every first move that guarantees the crossing within two blue turns, including instant wins.",
+    "board": ".ABAB.A.AB.A..A.B.B...B.."
+  },
+  {
+    "name": "Twin routes",
+    "description": "One first move makes two possible finishes. The opponent has a turn in between.",
+    "board": "AA...A...B.....BBBBA.ABA."
+  },
+  {
+    "name": "The only breakwater",
+    "description": "Amber is close to crossing west to east. Block that and preserve both finishing choices.",
+    "board": "B..BA.A....A.AAABBA.BB.B."
+  },
+  {
+    "name": "Two ways across",
+    "description": "There may be more than one safe first move. Mark every guarantee.",
+    "board": "AA.B.AB..B.B..BAAAB.AB..."
+  },
+  {
+    "name": "A longer crossing",
+    "description": "The horizon is strict: there may be no guarantee within two blue moves. That is a valid answer.",
+    "board": "A....ABAB..BB.B....B.A.AA"
+  }
+]

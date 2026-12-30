@@ -1,0 +1,11 @@
+# Tin Quay
+
+A calm three-room text adventure about calling a ferry. No battle, score, audio or real-world simulation. Walk from the rain-dark yard through the workshop to the pier. At high tide, open the lantern shutter; at low tide, ring the bell. The bell striker is locked in a cabinet and requires the bench key. Once the ferry has arrived, read the ticket. You can still wander, but irrelevant pre-arrival actions disappear and the hint describes the actual current objective.
+
+Every action is explicit: choose a named action, then confirm it. Confirm always clears the selection; pressing it twice never accidentally executes another action. Undo or reset also clears any pending choice. The model returns a snapshot with current room, objects, inventory, available named actions, and hint, independent from transient response messages. The intent is to make the adventure as readable as its visual depiction, instead of keeping important information only in a canvas.
+
+Independent Python enumeration found 66 reachable states, 124 legal directed transitions, all states can finish in at most six further actions from their current position (the initial state's shortest route is five). The shortest complete lantern route is uniquely five decisions; the shortest bell route uniquely seven. Undo is outside the graph. Run `python3 audit.py && node check.cjs` to verify the complete model including every available and unavailable action, selection, second confirmation, undo, cancellation and reset. Generated oracle.json can be rebuilt; report.json is the compact checked result.
+
+The original code-native vector art in art.js turns the readable state snapshot into a room drawing, including the key, empty bench, cabinet, lantern, tide, arriving ferry and ticket. Four representative scenes rendered and visually inspected in Inkscape; run `node art-check.cjs` for all states. It is not a live browser test.
+
+Next: make an illustrated, standalone browser edition with the exact room snapshot, actual visible status and dialogue, clearly labeled selectable actions, separate Confirm, and native controls. Test the full routes and stale-selection behavior in UI; label live Chrome pending if a supported local preview is unavailable.

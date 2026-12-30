@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Three Stamp Queue</title><style>
+*{box-sizing:border-box}body{margin:0;background:#e9efdf;color:#203a34;font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:1rem}.panel,header{background:#fffdf4;border:1px solid #a2b5a5;border-radius:14px;padding:1rem;margin:0 0 1rem}header{background:#dce9d6}h1,h2{font-family:Georgia,serif;line-height:1.1}h1{font-size:clamp(2rem,7vw,3.4rem);margin:.3rem 0}h2{font-size:1.5rem;margin:.1rem 0 .8rem}p{margin:.55em 0}.kicker{letter-spacing:.14em;font-size:.8rem;font-weight:750}.buttons{display:flex;gap:.45rem;flex-wrap:wrap}button{font:inherit;font-weight:650;padding:.5rem .74rem;border-radius:8px;border:1px solid #55786b;background:#e7eddb;color:#203a34;cursor:pointer}button[aria-pressed=true]{background:#28594e;color:white}button:focus-visible,summary:focus-visible{outline:3px solid #8f431e;outline-offset:3px}button:disabled{opacity:.6;cursor:default}.line{display:flex;gap:4px;flex-wrap:wrap;align-items:center;padding:.75rem 0}.stamp{border:2px solid currentColor;border-radius:5px;padding:.5rem;min-width:82px;background:white;display:flex;flex-direction:column;align-items:center;font-weight:700}.reed{color:#1c6651;background:#e8f4dc}.plum{color:#79365e;background:#f9e4ef}.gold{color:#784d0b;background:#fff0c2}.blank{color:#5e6963;background:#f2f2ed}.stamp small{font-weight:500}.merge{min-width:44px;font-size:.86rem;padding:.45rem .3rem;max-width:95px}.goal{font-size:1.3rem;font-weight:700}.notice{background:#f4ead3;border-left:4px solid #a46e30;padding:.65rem}.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem}.results div{border:1px solid #b3c0ae;padding:.5rem;border-radius:6px}.meta{font-size:.9rem;color:#496158}footer{font-size:.88rem}
+</style></head><body><main><header><div class="kicker">THE POND POST · CLOSING SHIFT</div><h1>Three Stamp Queue</h1><p>Only neighboring piles may meet. Same ink adds; different inks cancel one-for-one. The survivors depend on which piles you merge first.</p></header><section class="panel"><h2>Choose a docket</h2><div class="buttons" id="cases"></div><p id="objective" class="goal"></p><p class="meta">Blank counts as a pile until merged onward. Never reorder or remove a pile by itself.</p></section><section class="panel"><h2>Sorting desk</h2><div id="queue" class="line" aria-label="Current queue"></div><p id="status" role="status" class="notice"></p><div class="buttons"><button id="undo">Undo</button><button id="reset">Reset docket</button><button id="check">Can I still finish?</button><button id="impossible">Declare impossible</button></div><p id="hint" role="status"></p><details><summary>Merge history</summary><ol id="history"></ol></details></section><section class="panel"><h2>Order changes the result</h2><button id="mapBtn" aria-expanded="false" aria-controls="map">Reveal possible final piles</button><div id="map" hidden><p id="total"></p><div id="outcomes" class="results"></div><p class="meta">Counts are full binary parenthesizations of the remaining ordered piles, not the chronological orders in which independent merges happen. Two separate merges can be performed in either order without changing their tree.</p></div></section><footer>Original offline puzzle; based on the mathematical three-ray cancellation operation. No network or sound.</footer></main><script>'use strict';
+const names=['Reed','Plum','Gold'];
+const blank=[0,0];
+function merge(a,b){
+  const [i,x]=a,[j,y]=b;
+  if(!x)return b.slice();if(!y)return a.slice();
+  if(i===j)return [i,x+y];
+  return x===y?blank.slice():x>y?[i,x-y]:[j,y-x];
+}
+const key=v=>v.join(',');
+const label=v=>v[1]?names[v[0]]+' '+v[1]:'Blank 0';
+function outcomes(q){
+  if(!Array.isArray(q)||!q.length||q.length>10)throw Error('Queue must contain 1–10 stacks');
+  const memo=new Map();
+  function solve(lo,hi){
+    const k=lo+':'+hi;
+    if(memo.has(k))return memo.get(k);
+    const result=new Map();
+    if(hi-lo===1)result.set(key(q[lo]),1);
+    else for(let split=lo+1;split<hi;split++){
+      for(const [a,n] of solve(lo,split))for(const [b,m] of solve(split,hi)){
+        const out=key(merge(a.split(',').map(Number),b.split(',').map(Number)));
+        result.set(out,(result.get(out)||0)+n*m);
+      }
+    }
+    memo.set(k,result);return result;
+  }
+  return solve(0,q.length);
+}
+const cards=[
+{name:'Three stamps',q:[[0,1],[1,1],[2,1]],goal:[0,1]},
+{name:'The quiet counter',q:[[0,3],[1,2],[2,2],[0,1]],goal:[0,2]},
+{name:'Reed at closing',q:[[2,3],[0,2],[1,3],[2,1],[0,2]],goal:[0,1]},
+{name:'No ink left',q:[[0,1],[1,3],[2,2],[0,2],[1,1],[2,1]],goal:[0,0]},
+{name:'One more envelope',q:[[2,2],[1,1],[0,3],[2,1],[1,2],[0,1],[2,2]],goal:[0,2]},
+{name:'Impossible invoice',q:[[2,2],[1,1],[0,3],[2,1],[1,2],[0,1],[2,2]],goal:[1,6]},
+];
+if(typeof module!=='undefined')module.exports={merge,key,label,outcomes,cards};
+</script><script>'use strict';
+const $=id=>document.getElementById(id);
+let selected=0,mapOpen=false;
+const states=cards.map(c=>({q:c.q.map(v=>v.slice()),past:[],history:[],hint:''}));
+let buttons=[];
+function setText(id,value){$(id).textContent=value}
+function draw(){
+ const card=cards[selected],state=states[selected],q=state.q;
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
+ setText('objective','Deliver: '+label(card.goal));
+ $('queue').replaceChildren();
+ for(const [i,v] of q.entries()){
+   const stamp=document.createElement('div');
+   stamp.className='stamp '+(!v[1]?'blank':['reed','plum','gold'][v[0]]);
+   stamp.textContent=label(v);$('queue').append(stamp);
+   if(i<q.length-1){
+     const b=document.createElement('button');b.className='merge';b.textContent='Merge → '+label(merge(v,q[i+1]));
+     b.setAttribute('aria-label','Merge piles '+(i+1)+' and '+(i+2)+': '+label(v)+' with '+label(q[i+1])+' to '+label(merge(v,q[i+1])));
+     b.addEventListener('click',()=>doMerge(i));$('queue').append(b);
+   }
+ }
+ const done=q.length===1,win=done&&key(q[0])===key(card.goal);
+ setText('status',done?(win?'Delivered! '+label(q[0])+' matches the docket.':'Finished with '+label(q[0])+'. Undo or reset to try a different grouping.'):(q.length+' neighboring piles remain.'));
+ $('undo').disabled=!state.past.length;setText('hint',state.hint);
+ $('history').replaceChildren();
+ for(const h of state.history){const li=document.createElement('li');li.textContent=h;$('history').append(li)}
+ $('mapBtn').setAttribute('aria-expanded',String(mapOpen));$('map').hidden=!mapOpen;
+ if(mapOpen){
+   const m=outcomes(q);setText('total',[...m.values()].reduce((a,b)=>a+b,0)+' bracketings, '+m.size+' distinct final '+(m.size===1?'pile':'piles')+'.');
+   $('outcomes').replaceChildren();
+   for(const [k,n] of [...m].sort()){const v=document.createElement('div');v.textContent=label(k.split(',').map(Number))+': '+n; $('outcomes').append(v)}
+ }
+}
+function doMerge(i){
+ const s=states[selected],q=s.q;
+ if(i<0||i>=q.length-1)return;
+ const a=q[i],b=q[i+1],c=merge(a,b);
+ s.past.push(q.map(v=>v.slice()));
+ s.history.push(label(a)+' + '+label(b)+' → '+label(c));s.q=q.slice(0,i).concat([c],q.slice(i+2));s.hint='';draw();
+ const next=[...$('queue').querySelectorAll('button')];(next[Math.min(i,next.length-1)]||$('undo')).focus();
+}
+cards.forEach((c,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+c.name;b.addEventListener('click',()=>{selected=i;mapOpen=false;draw()});$('cases').append(b);buttons.push(b)});
+$('undo').addEventListener('click',()=>{const s=states[selected];if(!s.past.length)return;s.q=s.past.pop();s.history.pop();s.hint='';draw();if($('undo').disabled)$('queue').querySelectorAll('button')[0]?.focus()});
+$('reset').addEventListener('click',()=>{states[selected]={q:cards[selected].q.map(v=>v.slice()),past:[],history:[],hint:''};draw()});
+$('check').addEventListener('click',()=>{const s=states[selected],m=outcomes(s.q);s.hint=m.has(key(cards[selected].goal))?'Yes. At least one grouping of the remaining piles still reaches this docket.':'No. This remainder cannot reach the docket. Undo, reset or check the original docket.';draw()});
+$('impossible').addEventListener('click',()=>{const s=states[selected],m=outcomes(cards[selected].q);s.hint=m.has(key(cards[selected].goal))?'The original docket is possible, even if this particular draft is stuck.':'Correct: no parenthesization of the original docket reaches its target.';draw()});
+$('mapBtn').addEventListener('click',()=>{mapOpen=!mapOpen;draw()});draw();
+</script></body></html>

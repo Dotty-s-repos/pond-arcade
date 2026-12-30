@@ -1,0 +1,124 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Tea Break Dispatch</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#263e38;background:#e9dfc2;font:16px/1.45 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:clamp(12px,3vw,28px)}h1{font:700 clamp(2rem,6vw,3.5rem)/1.02 Georgia,serif;margin:.15em 0 .4em}h2{font:700 1.4rem Georgia,serif;margin:.2em 0 .6em}.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:.73rem;font-weight:800}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}.box{background:#fff7e5;border:1px solid #b9b499;border-radius:16px;padding:14px;box-shadow:0 5px 0 #cfc3a4}p{margin:.5rem 0}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #8b9e82;border-radius:8px;background:#fffcf6;min-height:44px;padding:8px 12px}button{cursor:pointer}button:hover{background:#e4edcd}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #a23544;outline-offset:2px}button[aria-pressed=true]{background:#345344;color:#fff}button:disabled{opacity:.55;cursor:default}.grid{display:grid;gap:4px;margin:12px 0}.tile{border-radius:7px;min-height:32px;min-width:0;padding:1px;aspect-ratio:1;display:grid;place-content:center;position:relative;text-align:center;font-weight:800;border:1px solid #92ad84;background:#d5e6bc;color:#284a3a}.tile[data-tile="#"]{background:#6d7d70;color:white}.tile[data-tile="^"]{background:#e4c68b}.tile[data-tile="B"]{background:#f5c69c}.tile[data-tile="P"]{background:#ffe68a}.tile[data-tile="G"]{background:#c5e0ef}.tile[data-current=true]{outline:3px solid #9d3247;outline-offset:-4px}.tile span{position:absolute;top:0;right:1px;font-size:1rem}label{font-weight:650}textarea{width:100%;min-height:110px;resize:vertical;font:13px/1.4 ui-monospace,monospace}input{max-width:100%}output,.status{display:block;padding:10px;border-left:4px solid #88a77a;background:#eef0d7;min-height:3rem;margin:.65rem 0}.note{font-size:.88rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.stat{background:#eadfc3;border-radius:10px;padding:8px;text-align:center;font-size:.82rem}.stat strong{display:block;font:700 1.35rem Georgia,serif;overflow-wrap:anywhere}.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.actions small{display:block;font-size:.73rem}pre{white-space:pre-wrap}a{color:#1a563d}[hidden]{display:none!important}@media(max-width:700px){.layout{grid-template-columns:1fr}}@media(max-width:390px){.tile{min-height:30px}.box{padding:10px}.row button{padding:7px}}
+</style><main><p class=kicker>Pond district · map workshop</p><h1>Tea Break Dispatch</h1><p>Make a route for a frog courier. A tile can be close to the postbox yet too far from a tea bench.</p>
+<section id=editor><div class=layout><div class=box><h2>Design the map</h2><div class=row><label for=preset>Load board</label><select id=preset><option value="0">First cup</option><option value="1">Across the hills</option><option value="2">Last delivery</option><option value="blank">Blank 5×5</option></select><button id=load>Load</button></div><p class=row><label for=name>Title</label><input id=name maxlength=64><label for=capacity>Stamina</label><select id=capacity></select></p><p class=note>Choose a tile, then paint a square with mouse, touch or Tab/Enter. Placing S, P or G moves its previous marker; other paints may erase it.</p><div class=row id=palette aria-label="Tile palette"></div><div class=grid id=grid aria-label="Editable route tiles"></div><div class=row><button id=editUndo>Undo edit</button><button id=try>Try this map</button></div></div>
+<div class=box><h2>Route report</h2><div id=report class=status role=status aria-live=polite></div><div class=stats><div class=stat><strong id=par>—</strong>Minimum turns</div><div class=stat><strong id=count>—</strong>Shortest routes</div><div class=stat><strong id=geo>—</strong>Walk-only distance</div></div><p class=note>Walk-only distance ignores stamina and tea. Count includes every equally short sequence, not every longer or looping route. The report exposes no solution.</p><h2>Share a board locally</h2><label for=json>Board JSON (edit or copy)</label><textarea id=json spellcheck=false></textarea><div class=row><button id=export>Write JSON</button><button id=import>Load JSON</button></div><p id=editStatus role=status class=status></p></div></div></section>
+<section id=player hidden><div class=layout><div class=box><h2 id=playTitle></h2><div class=grid id=playGrid aria-hidden=true></div><details><summary>Text map and position</summary><pre id=playMap></pre></details><p class=note>· Path · # Wall · H Hill · T Tea · S Start · P Parcel · G Postbox</p></div><div class=box><h2>Delivery</h2><p id=travel></p><p id=parcel></p><div class=actions id=actions></div><div class=row style="margin-top:10px"><button id=playUndo>Undo move</button><button id=check>Can I finish?</button><button id=restart>Restart</button><button id=return>Back to editor</button></div><p id=playStatus role=status class=status></p><p class=note>Arrows/WASD move · R drinks tea · Z undoes. Invalid moves cost nothing.</p></div></div></section><p class=note>Offline, no network or score upload. <a href=README.md>Rules and verification</a>.</p></main><script>const M=(()=>{
+const actions=['N','E','S','W','R'],dirs={N:[0,-1],E:[1,0],S:[0,1],W:[-1,0]};
+const initial=c=>{let y=c.rows.findIndex(r=>r.includes('S'));return [c.rows[y].indexOf('S'),y,c.capacity,0]};
+const key=s=>s.join(',');
+const tile=(c,x,y)=>c.rows[y]?.[x]??'#';
+const won=(c,s)=>tile(c,s[0],s[1])==='G'&&s[3]===1;
+function move(c,s,a){
+ if(won(c,s))return {reason:'Delivered'};
+ let [x,y,e,p]=s;
+ if(a==='R'){
+  if(tile(c,x,y)!=='B')return {reason:'No tea bench here'};
+  if(e===c.capacity)return {reason:'Stamina already full'};
+  return {state:[x,y,c.capacity,p],reason:'Tea restores stamina'};
+ }
+ if(!dirs[a])return {reason:'Unknown action'};
+ let [dx,dy]=dirs[a];x+=dx;y+=dy;const t=tile(c,x,y),cost=t==='^'?2:1;
+ if(t==='#')return {reason:'Blocked path'};
+ if(e<cost)return {reason:'Needs '+cost+' stamina'};
+ return {state:[x,y,e-cost,p||Number(t==='P')],reason:t==='P'&&!p?'Parcel picked up':'Costs '+cost+' stamina'};
+}
+function distance(c,s){
+ const q=[[s,0]],seen=new Set([key(s)]);
+ for(let i=0;i<q.length;i++){const [u,d]=q[i];if(won(c,u))return d;
+ for(const a of actions){const v=move(c,u,a).state;if(v&&!seen.has(key(v))){seen.add(key(v));q.push([v,d+1])}}}
+ return null;
+}
+return {initial,key,tile,won,move,distance,actions}
+})();if(typeof module!=='undefined')module.exports=M;</script><script>const D=(()=>{
+const cells='.#^BSPG',singles='SPG';
+function validate(c){
+ if(!c||typeof c!=='object'||Array.isArray(c))return 'Expected an object';
+ if(Object.keys(c).sort().join(',')!=='capacity,name,rows')return 'Expected only name, capacity, rows';
+ if(typeof c.name!=='string'||!c.name.trim()||c.name.length>64)return 'Name must contain 1–64 characters';
+ if(!Number.isInteger(c.capacity)||c.capacity<2||c.capacity>8)return 'Capacity must be an integer from 2 through 8';
+ if(!Array.isArray(c.rows)||c.rows.length<3||c.rows.length>8||typeof c.rows[0]!=='string'||c.rows[0].length<3||c.rows[0].length>8||!c.rows.every(r=>typeof r==='string'&&r.length===c.rows[0].length&&[...r].every(x=>cells.includes(x))))return 'Use a 3–8 by 3–8 rectangle with . # ^ B S P G tiles';
+ for(const x of singles)if(c.rows.join('').split(x).length!==2)return 'Place exactly one '+x+' tile';
+ return null;
+}
+function paint(c,x,y,t){
+ if(!Number.isInteger(x)||!Number.isInteger(y)||!c.rows[y]||x<0||x>=c.rows[y].length||!cells.includes(t)||t.length!==1)return null;
+ if(c.rows[y][x]===t)return null;
+ let rows=c.rows.map(r=>[...r]);if(singles.includes(t)){for(const r of rows)for(let i=0;i<r.length;i++)if(r[i]===t)r[i]='.'}
+ rows[y][x]=t;
+ return {...c,rows:rows.map(r=>r.join(''))};
+}
+function analyze(c){
+ let error=validate(c);if(error)return {error};
+ let s=M.initial(c),key=M.key(s),q=[s],seen=new Map([[key,{d:0,n:1n}]]),best=null,count=0n;
+ for(let i=0;i<q.length;i++){
+  let u=q[i],curr=seen.get(M.key(u));
+  if(best!==null&&curr.d>best)break;
+  if(M.won(c,u)){best=curr.d;count+=curr.n;continue}
+  for(const a of M.actions){let v=M.move(c,u,a).state;if(!v)continue;let k=M.key(v);
+   if(!seen.has(k)){seen.set(k,{d:curr.d+1,n:0n});q.push(v)}
+   let next=seen.get(k);if(next.d===curr.d+1)next.n+=curr.n;
+  }
+ }
+ const noBudget=geometry(c);
+ return {turns:best,shortest:count.toString(),noBudget};
+}
+function geometry(c){
+ const [x,y]=M.initial(c);let queue=[[x,y,0,0]],vis=new Set([[x,y,0].join(',')]);
+ for(let i=0;i<queue.length;i++){let [x,y,p,d]=queue[i];if(p&&M.tile(c,x,y)==='G')return d;
+  for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){let xx=x+dx,yy=y+dy,t=M.tile(c,xx,yy);if(t==='#')continue;
+   let pp=p||Number(t==='P'),k=[xx,yy,pp].join(',');if(!vis.has(k)){vis.add(k);queue.push([xx,yy,pp,d+1])}
+  }
+ }return null;
+}
+function importCard(text){if(typeof text!=='string'||text.length>4096)return {error:'JSON must be at most 4096 characters'};try{let c=JSON.parse(text),error=validate(c);return error?{error}:{card:c}}catch{return {error:'Invalid JSON'}}}
+return {validate,paint,analyze,geometry,importCard,cells}
+})();if(typeof module!=='undefined')module.exports=D;</script><script>const CARDS=[{"name":"First cup","capacity":4,"rows":["^.P^B","#SB#^",".##B.","^B^^G"]},{"name":"Across the hills","capacity":5,"rows":["^B##^S","B##.^.","#.#.^B",".P.#^^",".B^.GB"]},{"name":"Last delivery","capacity":5,"rows":[".^B^#B#","..B.P#^","^#^##B#",".B^.G#.",".B....^",".S#.B##"]}];</script><script>const $=id=>document.getElementById(id);
+const symbols={'.':'·','#':'#','^':'H','B':'T','S':'S','P':'P','G':'G'},names={'.':'Path','#':'Wall','^':'Hill','B':'Tea bench','S':'Start','P':'Parcel','G':'Postbox'};
+const label={N:'North ↑',E:'East →',S:'South ↓',W:'West ←',R:'Drink tea'};
+const blank={name:'New dispatch',capacity:5,rows:['S....','.....','..P..','..B..','....G']};
+let design=structuredClone(CARDS[0]),history=[],brush='.',editing=true,game=null,boardButtons=[],boardSize=null;
+function elem(tag,t,cls){let n=document.createElement(tag);if(t!==undefined)n.textContent=t;if(cls)n.className=cls;return n}
+const brushes=[...D.cells].map(t=>{let b=elem('button',symbols[t]+' '+names[t]);b.onclick=()=>{brush=t;render()};$('palette').appendChild(b);return {t,b}});
+for(let c=2;c<=8;c++){let opt=elem('option',String(c));opt.value=String(c);$('capacity').appendChild(opt)}
+function update(v,msg){if(JSON.stringify(v)===JSON.stringify(design)){ $('editStatus').textContent='No change.';return}
+ history.push(design);if(history.length>100)history.shift();design=v;$('editStatus').textContent=msg;render()}
+function render(){
+ $('editor').hidden=!editing;$('player').hidden=editing;
+ if(!editing){renderGame();return}
+ $('name').value=design.name;$('capacity').value=String(design.capacity);brushes.forEach(({t,b})=>b.setAttribute('aria-pressed',String(t===brush)));
+ let width=design.rows[0].length,height=design.rows.length;
+ if(boardSize!==width+'x'+height){
+ boardSize=width+'x'+height;
+ boardButtons=[];$('grid').replaceChildren();$('grid').style.gridTemplateColumns='repeat('+width+',minmax(0,1fr))';
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){let b=elem('button',undefined,'tile');b.onclick=()=>{let v=D.paint(design,x,y,brush);if(v)update(v,'Painted row '+(y+1)+', column '+(x+1)+'.');else $('editStatus').textContent='No change.'};$('grid').appendChild(b);boardButtons.push(b)}
+ }
+ for(let y=0;y<height;y++)for(let x=0;x<width;x++){let b=boardButtons[y*width+x],t=design.rows[y][x];b.textContent=symbols[t];b.setAttribute('data-tile',t);b.setAttribute('aria-label','Row '+(y+1)+', column '+(x+1)+': '+names[t])}
+ const r=D.analyze(design);$('par').textContent=r.turns??'—';$('count').textContent=r.shortest??'—';$('geo').textContent=r.noBudget??'—';$('try').disabled=!!r.error||r.turns===null;
+ $('report').textContent=r.error|| (r.turns===null?'No delivery route. Add a bench or change the paths.':r.shortest==='1'?'Exactly one shortest delivery.':'Multiple shortest deliveries.');
+ $('editUndo').disabled=!history.length;
+}
+$('name').onchange=()=>update({...design,name:$('name').value},'Title changed.');
+$('capacity').onchange=()=>update({...design,capacity:Number($('capacity').value)},'Capacity changed.');
+$('load').onclick=()=>update(structuredClone($('preset').value==='blank'?blank:CARDS[Number($('preset').value)]),'Board loaded.');
+$('editUndo').onclick=()=>{if(history.length){design=history.pop();$('editStatus').textContent='Edit undone.';render();if(!history.length)brushes[0].b.focus()}};
+$('export').onclick=()=>{$('json').value=JSON.stringify(design,null,2);$('editStatus').textContent='JSON written. Copy it if desired.'};
+$('import').onclick=()=>{let r=D.importCard($('json').value);if(r.error){$('editStatus').textContent=r.error;return}update(r.card,'JSON loaded.')};
+$('try').onclick=()=>{const r=D.analyze(design);if(r.error||r.turns===null)return;let c=structuredClone(design);game={c,s:M.initial(c),history:[],par:r.turns,msg:'Choose a direction.'};editing=false;render();moveButtons[0].b.focus()};
+const moveButtons=M.actions.map(a=>{let b=elem('button',label[a]);let small=elem('small');b.appendChild(small);b.onclick=()=>act(a);$('actions').appendChild(b);return {a,b,small}});
+function renderGame(){let {c,s,history,par,msg}=game,[x,y,e,p]=s,done=M.won(c,s);
+ $('playTitle').textContent=c.name;$('playGrid').replaceChildren();$('playGrid').style.gridTemplateColumns='repeat('+c.rows[0].length+',minmax(0,1fr))';
+ for(let j=0;j<c.rows.length;j++)for(let i=0;i<c.rows[j].length;i++){let t=c.rows[j][i],n=elem('div',t==='P'&&p?'✓':symbols[t],'tile');n.setAttribute('data-tile',t);n.setAttribute('data-current',String(i===x&&j===y));if(i===x&&j===y)n.appendChild(elem('span','🐸'));$('playGrid').appendChild(n)}
+ $('playMap').textContent=c.rows.map((r,j)=>[...r].map((t,i)=>i===x&&j===y?'@':t==='P'&&p?'✓':symbols[t]).join(' ')).join('\n')+'\nCourier (@) at row '+(y+1)+', column '+(x+1)+' on '+names[M.tile(c,x,y)]+'.';
+ $('travel').textContent='Stamina '+e+'/'+c.capacity+' · '+history.length+' turns · par '+par;$('parcel').textContent=done?'Parcel delivered!':p?'Parcel collected':'Parcel not yet collected';$('playStatus').textContent=msg;
+ for(const {a,b,small} of moveButtons){let m=M.move(c,s,a);small.textContent=m.state?m.reason+' · '+m.state[2]+' left':m.reason;b.disabled=done}
+ $('playUndo').disabled=!history.length;
+}
+function act(a){let m=M.move(game.c,game.s,a);if(m.state){game.history.push(game.s);game.s=m.state;game.msg=M.won(game.c,game.s)?'Delivered in '+game.history.length+' turns!':m.reason}else game.msg=m.reason;renderGame();if(M.won(game.c,game.s))$('playUndo').focus()}
+$('playUndo').onclick=()=>{if(game.history.length){game.s=game.history.pop();game.msg='Move undone.';renderGame();if(!game.history.length)moveButtons[0].b.focus()}};
+$('check').onclick=()=>{let d=M.distance(game.c,game.s);game.msg=d===null?'No route from here. Undo or restart.':d===0?'Delivery complete.':d+' more turns at best.';renderGame()};
+$('restart').onclick=()=>{game.s=M.initial(game.c);game.history=[];game.msg='Restarted.';renderGame();moveButtons[0].b.focus()};
+$('return').onclick=()=>{editing=true;game=null;render();$('try').focus()};
+document.addEventListener('keydown',e=>{if(editing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;let a={ArrowUp:'N',w:'N',ArrowRight:'E',d:'E',ArrowDown:'S',s:'S',ArrowLeft:'W',a:'W',r:'R'}[e.key];if(a){e.preventDefault();if(!M.won(game.c,game.s))act(a)}else if(e.key==='z'){e.preventDefault();$('playUndo').click()}});
+$('preset').value='0';render();</script>

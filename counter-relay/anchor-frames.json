@@ -1,0 +1,161 @@
+[
+  {
+    "step": 0,
+    "move": null,
+    "stacks": [
+      "ABC",
+      "",
+      "DEF"
+    ],
+    "anchors": [
+      "A",
+      "D"
+    ],
+    "durationMs": 1100,
+    "sha256": "4dd7c02a287579192fbd0fb08f03bd0e87747ae4632225910ada8b6659b71f12"
+  },
+  {
+    "step": 1,
+    "move": [
+      2,
+      1
+    ],
+    "stacks": [
+      "ABC",
+      "F",
+      "DE"
+    ],
+    "anchors": [
+      "A",
+      "D"
+    ],
+    "durationMs": 780,
+    "sha256": "868c1f09472a20ce7fac52576da5ed75f143002b28836fbc6196f6c55ad93c1b"
+  },
+  {
+    "step": 2,
+    "move": [
+      0,
+      1
+    ],
+    "stacks": [
+      "AB",
+      "FC",
+      "DE"
+    ],
+    "anchors": [
+      "A",
+      "D"
+    ],
+    "durationMs": 780,
+    "sha256": "879240c0ebb68493b42afffe8599b9bc5c6295e09eae26bf95cfa69342a2be75"
+  },
+  {
+    "step": 3,
+    "move": [
+      0,
+      1
+    ],
+    "stacks": [
+      "A",
+      "FCB",
+      "DE"
+    ],
+    "anchors": [
+      "A",
+      "D"
+    ],
+    "durationMs": 780,
+    "sha256": "63d1a934cecb7c2274253a3356ee6ec76da9a7f1acd5081a927531cdc098147f"
+  },
+  {
+    "step": 4,
+    "move": [
+      1,
+      2
+    ],
+    "stacks": [
+      "A",
+      "FC",
+      "DEB"
+    ],
+    "anchors": [
+      "A",
+      "D"
+    ],
+    "durationMs": 780,
+    "sha256": "9e2b9437110eec0d8f3706d6ce5e08388298e022b763da0fec2c69ef7bd2b2f2"
+  },
+  {
+    "step": 5,
+    "move": [
+      1,
+      0
+    ],
+    "stacks": [
+      "AC",
+      "F",
+      "DEB"
+    ],
+    "anchors": [
+      "A",
+      "D"
+    ],
+    "durationMs": 780,
+    "sha256": "ee46e09fde565f68d05aa41c4cc8722025a47c6fc953330e8624125baca872dd"
+  },
+  {
+    "step": 6,
+    "move": [
+      2,
+      1
+    ],
+    "stacks": [
+      "AC",
+      "FB",
+      "DE"
+    ],
+    "anchors": [
+      "A",
+      "D"
+    ],
+    "durationMs": 780,
+    "sha256": "497132bf02989c02e324ea0ce30d65719b3d6b74cddf19156757db184ef975f9"
+  },
+  {
+    "step": 7,
+    "move": [
+      1,
+      0
+    ],
+    "stacks": [
+      "ACB",
+      "F",
+      "DE"
+    ],
+    "anchors": [
+      "A",
+      "D"
+    ],
+    "durationMs": 780,
+    "sha256": "9285253cf4ad9abd021303d27ee4f088d7cda0474029afb3f8bd6b830ed59c1d"
+  },
+  {
+    "step": 8,
+    "move": [
+      1,
+      2
+    ],
+    "stacks": [
+      "ACB",
+      "",
+      "DEF"
+    ],
+    "anchors": [
+      "A",
+      "D"
+    ],
+    "durationMs": 1100,
+    "sha256": "0527aadd7128e1a88dfb60a0714f9dbdb06149ce12a27f480ec54d5c063dc831"
+  }
+]

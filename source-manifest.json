@@ -1,0 +1,3583 @@
+{
+  "family": "pond-arcade",
+  "projects": [
+    {
+      "slug": "compass-post",
+      "title": "Compass Post",
+      "entry": "compass-post/play.html",
+      "readme": "compass-post/README.md",
+      "files": 12
+    },
+    {
+      "slug": "corner-cost",
+      "title": "The Corner That Costs You",
+      "entry": "corner-cost/play.html",
+      "readme": "corner-cost/README.md",
+      "files": 9
+    },
+    {
+      "slug": "counter-relay",
+      "title": "Counter Relay",
+      "entry": "counter-relay/play.html",
+      "readme": "counter-relay/README.md",
+      "files": 35
+    },
+    {
+      "slug": "fair-slice",
+      "title": "Fair Slice Club",
+      "entry": "fair-slice/play.html",
+      "readme": "fair-slice/README.md",
+      "files": 10
+    },
+    {
+      "slug": "float-seam",
+      "title": "The Float at the Seam",
+      "entry": "float-seam/bench.html",
+      "readme": "float-seam/README.md",
+      "files": 10
+    },
+    {
+      "slug": "four-axis-depot",
+      "title": "Four-Axis Depot",
+      "entry": "four-axis-depot/inspect.html",
+      "readme": "four-axis-depot/README.md",
+      "files": 14
+    },
+    {
+      "slug": "frog-courier",
+      "title": "Frog Courier",
+      "entry": "frog-courier/play.html",
+      "readme": "frog-courier/README.md",
+      "files": 12
+    },
+    {
+      "slug": "frog-courier-stamps",
+      "title": "Pond Post stamp album",
+      "entry": "frog-courier-stamps/play-stamps.html",
+      "readme": "frog-courier-stamps/README.md",
+      "files": 14
+    },
+    {
+      "slug": "frog-focus",
+      "title": "Frog Badge / Pond Courier",
+      "entry": "frog-focus/play.html",
+      "readme": "frog-focus/README.md",
+      "files": 8
+    },
+    {
+      "slug": "garden-panorama",
+      "title": "Postcard Panorama",
+      "entry": "garden-panorama/play.html",
+      "readme": "garden-panorama/README.md",
+      "files": 10
+    },
+    {
+      "slug": "gate-signal",
+      "title": "Gate Signal Ledger",
+      "entry": "gate-signal/play.html",
+      "readme": "gate-signal/README.md",
+      "files": 13
+    },
+    {
+      "slug": "hanoi-detour",
+      "title": "The Ruler After the Wrong Turn",
+      "entry": "hanoi-detour/inspect.html",
+      "readme": "hanoi-detour/README.md",
+      "files": 18
+    },
+    {
+      "slug": "lamp-identities",
+      "title": "The Lamp Ledger",
+      "entry": "lamp-identities/play.html",
+      "readme": "lamp-identities/README.md",
+      "files": 10
+    },
+    {
+      "slug": "moon-barge",
+      "title": "Moon Barge Post",
+      "entry": "moon-barge/play.html",
+      "readme": "moon-barge/README.md",
+      "files": 10
+    },
+    {
+      "slug": "night-survey",
+      "title": "Night Survey",
+      "entry": "night-survey/play.html",
+      "readme": "night-survey/README.md",
+      "files": 11
+    },
+    {
+      "slug": "orchard-ambassador",
+      "title": "Orchard Ambassador",
+      "entry": "orchard-ambassador/play.html",
+      "readme": "orchard-ambassador/README.md",
+      "files": 10
+    },
+    {
+      "slug": "parked-gate",
+      "title": "Parked at the Gate",
+      "entry": "parked-gate/desk.html",
+      "readme": "parked-gate/README.md",
+      "files": 12
+    },
+    {
+      "slug": "pebble-nursery",
+      "title": "The Pebble Nursery",
+      "entry": "pebble-nursery/play.html",
+      "readme": "pebble-nursery/README.md",
+      "files": 13
+    },
+    {
+      "slug": "second-address",
+      "title": "The Second Address",
+      "entry": "second-address/desk.html",
+      "readme": "second-address/README.md",
+      "files": 12
+    },
+    {
+      "slug": "stamp-rectangles",
+      "title": "Never the Largest Stamp",
+      "entry": "stamp-rectangles/play.html",
+      "readme": "stamp-rectangles/README.md",
+      "files": 9
+    },
+    {
+      "slug": "stamp-transfer",
+      "title": "Stamped Once",
+      "entry": "stamp-transfer/play.html",
+      "readme": "stamp-transfer/README.md",
+      "files": 9
+    },
+    {
+      "slug": "string-locks",
+      "title": "The String Locks",
+      "entry": "string-locks/play.html",
+      "readme": "string-locks/README.md",
+      "files": 10
+    },
+    {
+      "slug": "tea-break-dispatch",
+      "title": "Tea Break Dispatch",
+      "entry": "tea-break-dispatch/dispatch.html",
+      "readme": "tea-break-dispatch/README.md",
+      "files": 12
+    },
+    {
+      "slug": "tea-break-express",
+      "title": "Tea Break Express",
+      "entry": "tea-break-express/play.html",
+      "readme": "tea-break-express/README.md",
+      "files": 12
+    },
+    {
+      "slug": "three-stamp-queue",
+      "title": "Three Stamp Queue",
+      "entry": "three-stamp-queue/play.html",
+      "readme": "three-stamp-queue/README.md",
+      "files": 9
+    },
+    {
+      "slug": "tin-quay",
+      "title": "Tin Quay",
+      "entry": "tin-quay/play.html",
+      "readme": "tin-quay/README.md",
+      "files": 13
+    },
+    {
+      "slug": "toll-bridge",
+      "title": "Toll Bridge",
+      "entry": "toll-bridge/listen.html",
+      "readme": null,
+      "files": 15
+    },
+    {
+      "slug": "two-clocks",
+      "title": "Two Clocks at Camp",
+      "entry": "two-clocks/play.html",
+      "readme": "two-clocks/README.md",
+      "files": 20
+    },
+    {
+      "slug": "two-ways-across",
+      "title": "Two Ways Across",
+      "entry": "two-ways-across/play.html",
+      "readme": "two-ways-across/README.md",
+      "files": 10
+    },
+    {
+      "slug": "umbrella-visitors",
+      "title": "Three before closing",
+      "entry": "umbrella-visitors/play.html",
+      "readme": "umbrella-visitors/README.md",
+      "files": 12
+    }
+  ],
+  "files": [
+    {
+      "path": "compass-post/README.md",
+      "bytes": 2080,
+      "sha256": "f78ffd6eea9257a8d8d12dc0c95c562e7223f7714068c63a1cd4ce47a219d8a0",
+      "blob": "c77b7b89b2c95f1dfa72cd73e27159530a28331c",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "compass-post/build.py",
+      "bytes": 392,
+      "sha256": "9c333bacde1aad2761360edd15133c03d948dc83b8e21ee6a9eefd220bc1ba54",
+      "blob": "33086d574cdf5b02114d6fd0e9026e75c669ddb0",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "compass-post/cards.json",
+      "bytes": 861,
+      "sha256": "258f5494a2c188640fe54aef13abcdfc2daf09f30e8d98ad18e37554bfba4ca3",
+      "blob": "071b71f8017ca67678bc0852441e3382968250c2",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "compass-post/find.py",
+      "bytes": 1434,
+      "sha256": "1003141bfc0095b0172f6c0548d820c7cd43224214e0e051d6893d4c5555d48e",
+      "blob": "98af81e0ca710d88497b20be57d62e695591b9e9",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "compass-post/model.js",
+      "bytes": 2074,
+      "sha256": "7ea8680e421786d8a9d12d5d8e48cc214c4fb34b4b4b5c221a904d0bdb34e613",
+      "blob": "6631c55ed815e4ab0701bb072c26e54f8b9a8694",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "compass-post/play.html",
+      "bytes": 12210,
+      "sha256": "2f7e1b14370dcd046c11a070fbb13ea622088a6342a39b29a3f085a972fa54c0",
+      "blob": "27a0c2aeb959db1cfcb9a4402699cebe3bd425dd",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "compass-post/reference.json",
+      "bytes": 87536,
+      "sha256": "d1b16c445efba909b3dc87fb4c8f9ebe65c1980f30cba3219624c954eefb6f60",
+      "blob": "750af9962941c8f060fb4f5e2a23ac024ef21f5e",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "compass-post/template.html",
+      "bytes": 4323,
+      "sha256": "7a9eb45d430c444656d82ae640a5185437729f073d7c6622fc1eacde675c75a0",
+      "blob": "ca157c4cf025547fe80191e3232eebd970cf6344",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "compass-post/test-ui.js",
+      "bytes": 3368,
+      "sha256": "a8d0fdc752d3ab04a5e27bc3c8874350218f9f0a6788286afa605334aa6eb0cc",
+      "blob": "f72c705b06804e1288c3514891e9a8230601d945",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "compass-post/test.js",
+      "bytes": 840,
+      "sha256": "3ac373bcb437aa8eb2cc9162fc810f83544c7bb9bbbf64796592b26963d3dfae",
+      "blob": "f9674c8918c99742365acbc7e79e0e0d75c55bbe",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "compass-post/test.py",
+      "bytes": 2145,
+      "sha256": "3f4266d99919726f8769d648d7cc5497c1e02cb3993680c5d2e8f19781cdaa16",
+      "blob": "3340148b8acd08ec16744f5bef2754d45cafebaa",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "compass-post/ui.js",
+      "bytes": 4984,
+      "sha256": "414f11dc2903863f8076450d3d365f4d8dd8f331ca29b826e0b578dbf62f59cd",
+      "blob": "26294df006b147970da6502ae73ca13eeaa36261",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "corner-cost/README.md",
+      "bytes": 2344,
+      "sha256": "f6ade0815115760eef92fa7fab369fcfbdf7c0bb1f4e196ec70e23fc55bb5f4b",
+      "blob": "8dfe8ebafa242c606e2772271247e56c25e04e8e",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "corner-cost/build.py",
+      "bytes": 213,
+      "sha256": "0bd054b7658a8d557e08bbf4b65c4a8130dc30d4dac6ed4f4bc18511bc1918da",
+      "blob": "b2cba23fdeeb21b76a14203fc35da530bc3db605",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "corner-cost/census.py",
+      "bytes": 3569,
+      "sha256": "226f775e7181aafb869f133b03d682da7c59d13b21ecd818f3af4b39dff3ebf4",
+      "blob": "c9ba12c4b668a9d7775aa95e15ce29902da2f0c6",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "corner-cost/data.json",
+      "bytes": 731,
+      "sha256": "714617d9c99bc7c693ec477f9cf30e38d87c8f6a02d29bfd21ab35ede1645849",
+      "blob": "aeb2bc68f4fe932e72f472577b5bfac04c37c076",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "corner-cost/model.js",
+      "bytes": 1798,
+      "sha256": "28327de5777ae15b6039721099ceaaebfe82892c020a973b85b99c7b109ef4e8",
+      "blob": "c4cf9d3dfff3693e8d2114909bc515eec2ae6571",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "corner-cost/play.html",
+      "bytes": 12554,
+      "sha256": "3c6a486f4ff5a6534c2fa7e8ee1efc972b26b8b8965b161c8b6f1df94876157c",
+      "blob": "019b70cc48a10421f452e2c57c2254c1a6f3b602",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "corner-cost/template.html",
+      "bytes": 10043,
+      "sha256": "f4f5799bcbaffc57d06f7939f23debc987a23bd1eea2a6c0df7ffc8042a1452f",
+      "blob": "54e5eeceb6f4aab6a6aa2db367466dbf97af8829",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "corner-cost/test-ui.js",
+      "bytes": 2908,
+      "sha256": "86be3919c0ba5875385079e85085689ae415e34ac56482f57013f2db4af80427",
+      "blob": "5bc6b7bb896a98d311f9036fdf10c0eae2d914d6",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "corner-cost/test.js",
+      "bytes": 2021,
+      "sha256": "7458c3c6f67ddea794144d502d9e3960ff185d0e3cfcc3ad506533becc2daa1c",
+      "blob": "eada03e730d43ae497dbe2bc89557d1986b7959b",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "counter-relay/ANCHORS.md",
+      "bytes": 3456,
+      "sha256": "812b66e3058de6572b374af2524c2b9af98fb87c3b86888ad643ab78fa07e480",
+      "blob": "068a36032859d8f0450a0df07540da708a9222f5",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/ANIMATION.md",
+      "bytes": 1346,
+      "sha256": "9894c002b10096adf4ba79257fe1161b180392e93ca856989acf76acc9561cf3",
+      "blob": "9cff93efc81617c682c17331ef2bd2c49524b4b9",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/README.md",
+      "bytes": 1893,
+      "sha256": "0c277dd3e445d3b092b082175db92b75d05b1a973431c88a00f02266c082e758",
+      "blob": "3a1a2550226e5dd12a0e4c4730f821af6cec37df",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/anchor-animation.py",
+      "bytes": 3741,
+      "sha256": "93eebfec3ca443cf6ef5bb664e0f614ccf6056c2a7847c9ea44d1fabf7002bd8",
+      "blob": "a7397283606532085b9e1785a73b1b8912fa9b67",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/anchor-contact.png",
+      "bytes": 35180,
+      "sha256": "d5dde4254c3c0f84f46ef78606ee72131567ad53b3703f41d248c34e536f3d33",
+      "blob": "ce0f4a2d3b4899188d85da3b1c55870b86d67a63",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/anchor-frames.json",
+      "bytes": 2406,
+      "sha256": "5aa9d2e9b8878dae6b3c8d44bee96d50a34d789a0a5705a66ee497d57663d2f1",
+      "blob": "d94c1e04e81371b81b1be418a8add0f8f3c4da0f",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/anchor-pose-0.png",
+      "bytes": 4477,
+      "sha256": "905535a3bf36bd114edc8644be1eca7bfa596b87ded7c5df5f01680a8af6a57e",
+      "blob": "936ee24098a18fdf3bc73976b0e1d8f368dc1085",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/anchor-pose-1.png",
+      "bytes": 4528,
+      "sha256": "bf36cd822e61370be3a9fe67548bde4b38f2bed662acf4b20321e50d97c5d5fb",
+      "blob": "6fbec88eb6a1ed1ee93d9a7eca0235e0d654f341",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/anchor-pose-2.png",
+      "bytes": 4482,
+      "sha256": "81759a707df9a12b480e56b5f807c08263b32faa76a7ab16497b6e18550540af",
+      "blob": "cb2d27c748e98c1abd6d761d6c1a5544d3d4f9cd",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/anchor-pose-3.png",
+      "bytes": 4562,
+      "sha256": "9a20ad1adec9a9c4b871728c8168d5afd6662e7b447fca2aad9ccd3ef76a8c54",
+      "blob": "46f22784a0330b6ec9505ed0d134e84229786858",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/anchor-pose-4.png",
+      "bytes": 4582,
+      "sha256": "bbea77b01540fa4b95cda0e49de9193717c4877133366f62e52d738fbd15096d",
+      "blob": "9df7989120b7a54c0dff664f2883e3990b189961",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/anchor-pose-5.png",
+      "bytes": 4554,
+      "sha256": "f236871f8457540de9b6aa576a9b4c6f0f967149b2d384bd0936f5508939582f",
+      "blob": "e1cccc8785a797382f72a9133d9e840fe7736d8a",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/anchor-pose-6.png",
+      "bytes": 4502,
+      "sha256": "6219e0a306faa9ff48d9c95d221b1dac2333a1dc4bc99e9d8e5547cb3e0662b2",
+      "blob": "8f7513faf8e85e952f473c17dabd718a1144c75c",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/anchor-pose-7.png",
+      "bytes": 4525,
+      "sha256": "1978f31d22ccb573fbd0f69863aed20c95f944348f6d4bb2849515ab6b734288",
+      "blob": "929e3138bdabf54fcea0b7254bea381e343be78d",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/anchor-pose-8.png",
+      "bytes": 4567,
+      "sha256": "db3d74700c35814571fd8965cda576bdafdd1d385cd522b71e931185b0158226",
+      "blob": "2a4365bcf85fb1cc476442425964e18bb3179e64",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/anchor-replay.html",
+      "bytes": 59322,
+      "sha256": "0dc49a3793143db620f0f8bf42467e67d96dd5127628dbb8bebe386af43560a5",
+      "blob": "970fee39d89f771bc8cb720dc1432d18b5c71c7f",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/anchor-report.json",
+      "bytes": 729,
+      "sha256": "69f490caaab3eb54bc65d9c6c3009f865c0175aa8e941b0cf061e07053a0d73c",
+      "blob": "8fdc4f82132474cfac9442e377d89979d9bcbef1",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/anchor-swap.apng",
+      "bytes": 40813,
+      "sha256": "66f6b399c35fd8a34feadad09b423c95ce828c6056f147e7b58477254c7dd186",
+      "blob": "217ad2b76924a8635ed997b70ffb25fb5d1704e0",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/anchor-swap.gpaint",
+      "bytes": 34691,
+      "sha256": "d7cc195a6c531dd860a94008541c9bdabfee3892ff924ba67a17d285c182cba9",
+      "blob": "3782e87ec84ebee03911e8f540a90bde7375397e",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/anchors.py",
+      "bytes": 2497,
+      "sha256": "7b2e515c0568b63d4957df05c7dcce93ce9b4e9e1c5e658c036e316a1b803a50",
+      "blob": "5b7105532ba8b1dca02737a9f93513c05d45beff",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/build-anchor-viewer.py",
+      "bytes": 3578,
+      "sha256": "ebabeb504f9273795fd22077ff36a4dbd15862c261a4e8e493228aa10bba6655",
+      "blob": "eec00ed7a2d41b37bcc6273ef71893be15585629",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/build-custom.py",
+      "bytes": 2794,
+      "sha256": "ff59189733f79bdee8fcd1a541e13631c683f94c092af4b9f797fad1485393f5",
+      "blob": "e9aa5287e05b15f966b235b391eaa8d3d24aa2db",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/build.py",
+      "bytes": 5672,
+      "sha256": "c6767dd4e6e2dc3e3535474bc803c24ec7b71ead4dadf4aae964c20abca01c1f",
+      "blob": "99566211cfe70004482fc458db0144758afd4225",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/check-anchor-viewer.js",
+      "bytes": 1763,
+      "sha256": "36677ff0af68f9b108cc4666cc0cfa550db8d1a55a38f7d0829f038b1c2593bf",
+      "blob": "f730ef8d8c61a7c17afed76f9e1e3d5a5f31fbad",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/check-construction.py",
+      "bytes": 1123,
+      "sha256": "d5c76999e9c2f98cdc0cbdf51841f009da40982ebad1dbbc431a8c62d26b1110",
+      "blob": "1a04f500c8453eeb3143e4214b99aa4f8d24fb07",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/check-custom.js",
+      "bytes": 1995,
+      "sha256": "02ed07e74297d459d29b6aa69b8238b2dfcffed767db17c48f71a0de5826baad",
+      "blob": "5cb608ac65c18b1bb63fd03e9fd7f5ddf7fcb5d1",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/check-js.js",
+      "bytes": 1089,
+      "sha256": "5c07a19f2cd9a64be0d1de3742d027afcf717e355866a0bb5134d2ae723f5d2f",
+      "blob": "4984229db0c6a404ec9ff47284b8b7d794ed6b15",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/check-ui.js",
+      "bytes": 2065,
+      "sha256": "86736b9615dadeb5bd05d7c9439c0baef19f6073c6226a8334eb9ffff58f567c",
+      "blob": "f65e90024e8cf3880da930df5a4fcd0b8307c3c4",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/check.py",
+      "bytes": 2763,
+      "sha256": "cee1438893d4b4c2085efa68b58763d86efe7d9a3bbfca578a493b0d7daa758a",
+      "blob": "b47abbd7487cdbcd0edee43404147b3382be887a",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/custom.html",
+      "bytes": 10974,
+      "sha256": "a37df5092144099d76f52e3250539a0821950f23f9abe69ec7e87e94f4b91153",
+      "blob": "23a99b8722ae8fc000f24a94f749bec2450dfa77",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/custom.js",
+      "bytes": 1333,
+      "sha256": "6d8cac5c543c92643e4b3596dc4447f816fc56ed6a16e6ec9e8008f3e677a5c2",
+      "blob": "706d3ebfe421753c8688a83782c48018de015272",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/play.html",
+      "bytes": 7450,
+      "sha256": "2d3ae3f68e3b319567be9e6dea8152b78d6ca3b59c758717ba2892df6214b5aa",
+      "blob": "37752621b47cf134a4bd37bde60ac53d41dd5a7c",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/relay.js",
+      "bytes": 1958,
+      "sha256": "c4c23a4a86235301548e2fe96e369d4096e363d8d553588a4d119ec5669aa991",
+      "blob": "114023cd085046bce92fcb2039b55c9ce132de02",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/relay.py",
+      "bytes": 3214,
+      "sha256": "18dac33e175b1f5edfd0c9c912b728f60df0b7d08d4d11f4d9fa056b127a97bb",
+      "blob": "eefe3b626e27869faad6269e28c1969d05329d7f",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "counter-relay/report.json",
+      "bytes": 362,
+      "sha256": "85a80c919d141e250a2db802d793c3d3021f11a14d2a17ffc9e5e35326accc8b",
+      "blob": "eeff88853c2066c3e273395de7386ea17069e139",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "fair-slice/README.md",
+      "bytes": 2121,
+      "sha256": "65268b4f044d7a75d8cf28412d68120eb3ecf08b8067da57432a95405a2ad215",
+      "blob": "7bae902f96ee618f18e099d25d58333c8b64a4d7",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "fair-slice/build.py",
+      "bytes": 737,
+      "sha256": "63eb443943149aa053df5aaf758a4638be63d261aefdfff7046dd04bf9cd30c9",
+      "blob": "63b892c9b507d3643eeb166e73c066bb8eead50b",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "fair-slice/model.js",
+      "bytes": 2222,
+      "sha256": "641de673c3d83c8867eeb23c7570e94724e1907689433b383df04c5f525487a6",
+      "blob": "3878a91b16af01849ca155c6f128d4b1632472f8",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "fair-slice/play.html",
+      "bytes": 11894,
+      "sha256": "22e1b5be96c404e2c9044f0e4f31aabfda4bf889b4f838a05f77bbd75f93b45e",
+      "blob": "c1750208521235dccfa9c18c5d38052ee6721b8c",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "fair-slice/reference.json",
+      "bytes": 69848,
+      "sha256": "180ca7417f76e63d29a73cd32f20f6ff8f035df187f8d3c6da0346ae6ea8fd6f",
+      "blob": "4a256b5e60529ce32c0592b955ed74bcc6890ffa",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "fair-slice/reference.py",
+      "bytes": 1686,
+      "sha256": "9d7782cae69200a9c8e728937655360012d8a25754d94a17fee9e83cd36ba69d",
+      "blob": "0f145fcb20c636b603cc129422d09024149e1f4a",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "fair-slice/template.html",
+      "bytes": 4342,
+      "sha256": "7e81c19882491b5cdbfea68fbfbb36a2f22350e9910d72fc7909e42a35bf7e54",
+      "blob": "ba9136bed081b8be6a862d1aa250d7af1f4755dc",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "fair-slice/test-ui.js",
+      "bytes": 3036,
+      "sha256": "6afef385c68ee4bd63905a95ff0e20916364b7bcc47b7e968b4254d183ce31c5",
+      "blob": "246cdb329448c799b7855221ec9c3bc32f96d666",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "fair-slice/test.js",
+      "bytes": 1199,
+      "sha256": "da68dfc61e6f6fee3337d3bed6b55cfc65a2cab3d22d2f115a40da80ed3aceda",
+      "blob": "32b50cdb2639f22c670086b5f2a856b37c1711c9",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "fair-slice/ui.js",
+      "bytes": 3607,
+      "sha256": "9b47b3f74e3809acd430f544769f061eccabffec6287075bac3182b0a12835a8",
+      "blob": "a35091a07090d29485b17ce67821e0880933d3a7",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "float-seam/README.md",
+      "bytes": 1377,
+      "sha256": "3a723bce6cf9ea14cf950e3b71b0d06107cab9dc7561771cc27d2ea0f5487a85",
+      "blob": "fbe9c0fb8b74b6a81afffa07e5993325fd5be5df",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "float-seam/bench.html",
+      "bytes": 10952,
+      "sha256": "314007324436e689d220d5c05e23480e8dc73f124e91771111d8d5231101465d",
+      "blob": "b4140d5730529c2ebe4bc68e88fc7f01a601d64c",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "float-seam/build.py",
+      "bytes": 229,
+      "sha256": "ee8faab7b92e864c97697cb0dc9a642e3f440eb3a49fad8f064acdc551812d25",
+      "blob": "62ffaa63246700c88d2c4641605f6346ab02d489",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "float-seam/cards.js",
+      "bytes": 1104,
+      "sha256": "583d53cb7c795995ae1a89d3bddc6959b0123154fc102e63b77c3c451e90f0f0",
+      "blob": "104c7bfa93df1932173d76acb02c01e101d5a0ab",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "float-seam/export.js",
+      "bytes": 382,
+      "sha256": "db5cc038ca7053a5626a93a0663fb951957177c51e5a251c4885def175c77bf6",
+      "blob": "e9043006a20cd9ce346d9a7f3bd773ac0e9843e5",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "float-seam/independent.py",
+      "bytes": 1245,
+      "sha256": "027d61fe8f3464ae5812afdf24d573c6dbf6c7268b498869f2d04deb41cbdcbf",
+      "blob": "a4d93106a74373c3b9e92f80d9a19a8104729aaf",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "float-seam/model.js",
+      "bytes": 1147,
+      "sha256": "d20dd446c7d731d375c1adafd95bb11ef8201ea1aae2338b1cd2aa6acfb04432",
+      "blob": "a3fa23a525e56980f6f5845765c5a32cf5f59cda",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "float-seam/template.html",
+      "bytes": 5823,
+      "sha256": "fa51ffc2298529e8761efa157de73efc592703afc70c675c555d9d9be3c22150",
+      "blob": "af144d804becebe421a550e436ba123f6d9bc275",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "float-seam/test-ui.js",
+      "bytes": 1829,
+      "sha256": "8db1a392969fb588799df6ac98e5465d51a74c465e2c3fa66c981dd1cad7fb39",
+      "blob": "d02eafcea05c635940e77d7a96381faca2d16811",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "float-seam/ui.js",
+      "bytes": 2908,
+      "sha256": "ef76d1faedf5d21ff20c5f882e333b37f8e8d515c7b401df7463e6c389ca87bf",
+      "blob": "5f29d2500bbf7559fab5295de03a564b960ed7ec",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "four-axis-depot/INSPECTOR.md",
+      "bytes": 1712,
+      "sha256": "43a345ab29f6124d984d59cf96ce3fee10892c87652cbdb18b522ef78c3e3ba0",
+      "blob": "21255f3d42ed7d2ec71c865bb5f3cfb6b29c2929",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "four-axis-depot/README.md",
+      "bytes": 3488,
+      "sha256": "afdfe5ee6c2a2f1f8f785f4b0098c94b1fe9979d45944e1e9fc75f8aecb7b49f",
+      "blob": "21ea8c19790d135a734a383d14193a4a1bfe6d4e",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "four-axis-depot/audit.py",
+      "bytes": 5100,
+      "sha256": "92d2f73afa3ee262af5e3e963e765c54994de12e4d42140c4d060d68dad39db1",
+      "blob": "873b61d01c7134395e0288888cc48fb870b9a9b5",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "four-axis-depot/build-inspect.py",
+      "bytes": 384,
+      "sha256": "4653fa040827d71f2a4d3c26d2314085892ae89dafbdf65c61a522407ed80b10",
+      "blob": "6b3625bbd518f2fca59992221ce4297197361208",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "four-axis-depot/check.cjs",
+      "bytes": 1964,
+      "sha256": "0bc2748a7043aa10e0fba0b33c32c6adc113a65d07ad6305a5f36a9577e6546b",
+      "blob": "a3a598ac20f0bf9117a53307fbb4d6048cf11f6a",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "four-axis-depot/depot.js",
+      "bytes": 3237,
+      "sha256": "ab95ae8a41fcdea0ec013a83fb7abdf72115296df340db1f95567e2e66c814af",
+      "blob": "6bbb247e7d4d15d9dd683d0deebd1fbac71b0308",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "four-axis-depot/depot.json",
+      "bytes": 591,
+      "sha256": "5f8ed67601511596420a292283992e08c32cf6827843b5a023b012bcebaf0fbc",
+      "blob": "af35a99e41ef957cb2165790e44a32e6b237f797",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "four-axis-depot/inspect-template.html",
+      "bytes": 7041,
+      "sha256": "a35910fb48b64c2969b4f332625c742891d640e0b13371b694cf46ec7ffba79b",
+      "blob": "5a457122b722736238979f8d52a387115a8e64c2",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "four-axis-depot/inspect-ui.js",
+      "bytes": 7751,
+      "sha256": "6c319d4bb0b24dfdd4dbd64dba993b2774b3972e554411225eccafec645b9698",
+      "blob": "8c612c36c2bf2bba015008f8d8d2f667cf644f67",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "four-axis-depot/inspect.html",
+      "bytes": 18530,
+      "sha256": "691f68f87e6e6c9ba82813566374e0d7c414d85db89d7ec0440346848176fc31",
+      "blob": "9d2f2bcb429b3b862d542ebb9de3e1a009319b99",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "four-axis-depot/report.json",
+      "bytes": 71712,
+      "sha256": "b398267a0a7e5648f76d8393f8142a3869532d4fea2241539f6984ec48e8e085",
+      "blob": "a05e2098cf19f03a9dd5fe4c2f0b0e98ad13580c",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "four-axis-depot/slice-fixtures.json",
+      "bytes": 83003,
+      "sha256": "247fce6d769000239e484b866d9ca17138d3898eaea66ecd8b3464d0fab07e05",
+      "blob": "2a9cf64d2e1e74fbd8ffe4caf5897622ffc2a1af",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "four-axis-depot/slice-fixtures.py",
+      "bytes": 770,
+      "sha256": "696b669a3240940e63c577243e3b8833262e982ce164938ce590b021449d88d2",
+      "blob": "8030522bfdf501cb427623e67776d74b3eebb76d",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "four-axis-depot/test-inspect.cjs",
+      "bytes": 4728,
+      "sha256": "2dec5dbf437d6730f979932fbd7a0ef70574216fa8ad0cdc2adcdc598383fa4e",
+      "blob": "7fd2b2df0ddf3d1a76045999fa73ebc4f692c679",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier-stamps/README.md",
+      "bytes": 1640,
+      "sha256": "f0cd73e51010d3ed7b773ec69d9b48769f633a99cbd8df175b5ccd700cdf4c88",
+      "blob": "4d0173371e9cf1dffd88dce6f41adc86be07a860",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier-stamps/album.js",
+      "bytes": 1393,
+      "sha256": "bff65257ba2f3cad19834f7b571be23973f8e713ff78b6d0fe656c16e160b6e3",
+      "blob": "478cbfc3ab9d12e70c8d64a99e3f8bc90cbdffbe",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier-stamps/build_album.py",
+      "bytes": 2470,
+      "sha256": "0cf3c4841f54f551c80d7ec579e7cb1ab452e85023c62b81f7931457785a0c06",
+      "blob": "4e2fe0a244c9a93dda307abd1555a979abd1c084",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier-stamps/check_album.cjs",
+      "bytes": 3759,
+      "sha256": "69dc52387a9bea73c8a0635ca0f2cdcd14431188d8f33521febfd7263c2dd073",
+      "blob": "d5c7a5f8bb66ad4e7fe8142fffaa5ddc5d727b8b",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier-stamps/draw.py",
+      "bytes": 6201,
+      "sha256": "af249b5a4c1238676eb095a68a9fc1f3ee9ada7817f766fef2279c44bae36507",
+      "blob": "25b5e295f298de0632ade6deda19f87217ec428c",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier-stamps/first.gpaint",
+      "bytes": 17342,
+      "sha256": "57a8d04b47b466d9e6e70a0be0b6b3bcb0c567d2b164029352a1de56b36fb0d1",
+      "blob": "fbf800c2a7ca92b5f555e55f9469594e40ffba28",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier-stamps/first.png",
+      "bytes": 10921,
+      "sha256": "a25173900bf63843ac4e7e03854b22cd922e48ac527f9ae7bb35bdaebf375f0a",
+      "blob": "d0026abf9e6e5cab304d9f607d1a4956b06273d4",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier-stamps/play-stamps.html",
+      "bytes": 57101,
+      "sha256": "b26b996bd1018e903392eacfdcb3bda50bfb5045fd9003af0135115bf65d24fe",
+      "blob": "f51d8a38146768a70ab14b776157a0112c0a0e9c",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier-stamps/round.gpaint",
+      "bytes": 16282,
+      "sha256": "c3e758c454ce3a40e0a803f7870ead36d99407a04e8344fafcdad6fc6cec6557",
+      "blob": "64b89ae81d58186b427e286f67e9620a9c5e8139",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier-stamps/round.png",
+      "bytes": 9964,
+      "sha256": "322925f1966aa80d70cf130e0aaa88a5ee66dcbf1c39ab5ca530625a822edd4b",
+      "blob": "41d6ae34612573eb12f910629dd47c93c52346cc",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier-stamps/stair.gpaint",
+      "bytes": 13556,
+      "sha256": "69521e9356da4e1ed0202d3821a4c226fedec6aee30d9ce0b48729bd393cf7ad",
+      "blob": "def0c549de42be84f2d58b5536b2d8e5349c4ba2",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier-stamps/stair.png",
+      "bytes": 8053,
+      "sha256": "b1ebae3faffdb7657156d9fdff99ae0f5f1ed71a9887f3cce6b3a24476d1a7ac",
+      "blob": "9d5696eda926a94420dce2f12fd2996baa543f24",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier-stamps/stamp-sheet.png",
+      "bytes": 34505,
+      "sha256": "582e314de5967e4b01f99caf499bc0c3d0f76222fe0cbb14d8bf9f1ba0ae516e",
+      "blob": "0232ef14ac6f380aa03bf0d20f579a3749574c79",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier-stamps/stamps.json",
+      "bytes": 562,
+      "sha256": "c9c5a692205b2056a8559edbfcb13d5a5ae7e11cc07a75ba3add85d7d2a87aaa",
+      "blob": "c830db894f6f3148ec91b76ea45025bc60eacd89",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier/README.md",
+      "bytes": 3022,
+      "sha256": "b97f936c7eb7575926ed96bc529f7c524018ebc5bc2ef7cb361d79772d9f7528",
+      "blob": "f3aa03d77ade02b45cc86e82426d85b0f3077058",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier/VIEWER.md",
+      "bytes": 1464,
+      "sha256": "87997b6422d4e91c2210d923f4ba5a462da795a506dd1261921a37bb3d8e02c9",
+      "blob": "a85155262e6dc411be0d458e7ab17593d76eb0cc",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier/boards.json",
+      "bytes": 408,
+      "sha256": "dcde87b6b52982190401c8e381c4c1d5dd254bd57403106854cb2c78604566d4",
+      "blob": "714c8e8dc6c52321044a2caef4e3eb61d7ae280d",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier/build.py",
+      "bytes": 656,
+      "sha256": "003742886b5f2bb2fcf2cf8af5277158034b851237fc9a9695c32528b1432bc5",
+      "blob": "87e16b99b13015de3f0333f3a21902a939cba314",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier/check.cjs",
+      "bytes": 4061,
+      "sha256": "b47b54041964c655febe929813f3f92489b37f1b9eb919e96c94446e4f3b8a4f",
+      "blob": "f6badd2ad04c556483671e19c46e1727ac03d30d",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier/courier.js",
+      "bytes": 5437,
+      "sha256": "36e5cbf0f057383783c7becd4953dd5e72a1935d0d9ad1c970f9b080e56105fa",
+      "blob": "05ae2af006cafb070c32849cd1e55ce00ee18e45",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier/fixtures.json",
+      "bytes": 143153,
+      "sha256": "23f371b3658217450e7e705fd7003ae385fc25b61805292e3c51b13e4fd92916",
+      "blob": "80f8f0c1351471ec85bc5a438987119aae80031f",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier/oracle.py",
+      "bytes": 2178,
+      "sha256": "8e2a0571db186e1bfb083d49b7e8908a26aa352fc7c8d34dd99e4d4b6a5685c4",
+      "blob": "041cae9646ad4973ff51ffcc37d92424cf6639a8",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier/play-check.cjs",
+      "bytes": 4768,
+      "sha256": "2e841199c0e833930b7fd009e8ff556ca95dfd6f6e6107de9b1e9346fff74619",
+      "blob": "78253a3dc801e73644b1417245c0e4f27b29dca4",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier/play-ui.js",
+      "bytes": 4276,
+      "sha256": "6d00ee14ed71e7e80df7f14f7c4535c86127f58b3a1a688376482a4ca849cf42",
+      "blob": "a28501d3930eb373695cc4edbb1bdbe5802dc8c2",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier/play.html",
+      "bytes": 15232,
+      "sha256": "d1b1a732316aca5b8f7f9239f6dc0718251d3b3adb8030202c28e9f5ab350f94",
+      "blob": "d88ae6a85ac73c6b11f3690aacffd148bc4292bc",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-courier/play.template.html",
+      "bytes": 5222,
+      "sha256": "9de2365d2618a4ebef595ad6f3088fc0d29df841ea1f979c0b48152bbcd8bf54",
+      "blob": "f485ec96aa35c9537d1931f005b3639323221f1d",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "frog-focus/README.md",
+      "bytes": 1725,
+      "sha256": "5b7140d954c22811e21fb00051c65a522ca528b69dc6db7f1c5334f730e03589",
+      "blob": "eafed43ade1395d1df3ea913ff1e907254a6e67c",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "frog-focus/build.py",
+      "bytes": 203,
+      "sha256": "b35c436fdc62ba839962c6e72491d1bd160a709495c7e48cff366090ac0aac88",
+      "blob": "ec377d75645b703949e05ba85cd61f69b4ccfde1",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "frog-focus/model.js",
+      "bytes": 1753,
+      "sha256": "8409553aed20d5c54ebe2fb9b72678893b9168dbf62bf4c54629dda044415a46",
+      "blob": "b4ebdb97196e757c18186779ae34be16eb17be1a",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "frog-focus/play.html",
+      "bytes": 11265,
+      "sha256": "6281ad0a182df447f4037bfe2a4e1f8d4a16cd1c9493878f37e924ec9e06d851",
+      "blob": "4023f17858a259498f24f67cab1c7a21e5b79221",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "frog-focus/template.html",
+      "bytes": 5329,
+      "sha256": "2d2389916837d9f7c9c736ee4b6fda3507aac2c2cd42a29042b1bc93a756bbda",
+      "blob": "75134b1a75dfc6f241e100a5bdc6bc1e75176122",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "frog-focus/test-ui.js",
+      "bytes": 3560,
+      "sha256": "da6cd591245a37b071272e5f80e78b398f5c38891b857c4adb04182c09918467",
+      "blob": "1219069fc1c51aaf501f6c608f52ccd0f298df5c",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "frog-focus/test.js",
+      "bytes": 1594,
+      "sha256": "411ce9e32a9f3efbd92001d38639e82738563539dac89a02632e13299e7c9190",
+      "blob": "5a68213598835b1df2b16fa0671f2ec4c61332e1",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "frog-focus/ui.js",
+      "bytes": 4202,
+      "sha256": "cd0754498abd053b9a73c3fc0650a69f1ccd699bf8e47e587efa4e74748b5b7b",
+      "blob": "2fb3756dd1500e1cde603d475b0e36547f0c3503",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "garden-panorama/README.md",
+      "bytes": 1553,
+      "sha256": "36b0e7d347ba2da48c1f5f42e5b47601472fdafff02d8cfb08da3f79e7a718f4",
+      "blob": "07c85d608777806aed014a8f688f56455d58de0e",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "garden-panorama/build.py",
+      "bytes": 415,
+      "sha256": "dc1aa53bd24991e0797a1bb95f98a5e4e5bd99ff593e1f8cba07c335c7af3e3f",
+      "blob": "281a42e39aa303d3f00bd6168fd8ee7b8ca42a65",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "garden-panorama/cards.json",
+      "bytes": 841,
+      "sha256": "39e57a3eef2f57a5740ebd5871fc21b0fc9edaa4a1171a20b86bd8e634147568",
+      "blob": "d6625533bcb27e96330f13562b31a20d4c4302d5",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "garden-panorama/derive.py",
+      "bytes": 1658,
+      "sha256": "fd168610653767521fa0e41f63851076d62a88c84929b30076a36b7fff9f8e2a",
+      "blob": "07ec898d468c885f8cfd1cb2b40b5397001d11b8",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "garden-panorama/mock.js",
+      "bytes": 2930,
+      "sha256": "756a174c61fd8b6a3c6c257638b3a5cae19a74d4f705329a6e133b1361c0f172",
+      "blob": "39625c61124b899aa62f4e4a9216ff3c39118afe",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "garden-panorama/model.js",
+      "bytes": 1767,
+      "sha256": "8ee297838aacca5772a87ffdfe1909fd26f92ff63982f2af96c5a6d2235266e8",
+      "blob": "11de93bba46814f298ddbee1e284b843068a2b00",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "garden-panorama/play.html",
+      "bytes": 10026,
+      "sha256": "40d17408c6e33ce713d7e1ed79c154c52e2140ff4cd9b0fe170d7685b8565130",
+      "blob": "68f5def5f8809012aae468daec0af0bd109cfc68",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "garden-panorama/template.html",
+      "bytes": 4073,
+      "sha256": "cb4d1ecb8fc201f132b36b7ae9e1829ac54393d5bbfd9dcdb3e5f9527b7a2e0e",
+      "blob": "4a59f19651347a8edd67064d4f11e8c1f65eba90",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "garden-panorama/test.js",
+      "bytes": 1994,
+      "sha256": "25d1660b6c570bf5cb91b8f9337be394a4510841375fb0f69e41bba6c08f3106",
+      "blob": "57affe9990e40ce860db72cbcadd9dcead7ce1e6",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "garden-panorama/ui.js",
+      "bytes": 3944,
+      "sha256": "48d520bdcbcbf91c332aa96e8f2556f17201d0f30c22e8e9186055fa2b73ac6f",
+      "blob": "2412cc997f114fe6eb7831577980574999ad59f4",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "gate-signal/README.md",
+      "bytes": 1027,
+      "sha256": "4a66c74c31391197dbe81f20b64d9c85937470cf24e3ee1d82dc45b6532bf1c7",
+      "blob": "d418955e5248e06a280de18e801c52934a4d5d4a",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "gate-signal/answers.json",
+      "bytes": 995,
+      "sha256": "8728ebf11cdd850013dc2f4a951aa1e2675dbd9ae8b15b800a68c60e818a58b7",
+      "blob": "5123b991bc5938573596c8411cb259f579fa2dbb",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "gate-signal/build.py",
+      "bytes": 369,
+      "sha256": "f59d16b4976260ed58bb68ea7bc6265fb1b04f3c92c467226f03db8ce8b1679e",
+      "blob": "01c12b817aeb0c754f6da1662cbdcf1a4ecd8f15",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "gate-signal/core.js",
+      "bytes": 991,
+      "sha256": "792342ecc7afece63cec9476b04e057f3a821a129e220d89d91b3a4120ed6baa",
+      "blob": "2b7ca1b05101649a4ace5db6a4c209b576817231",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "gate-signal/fixtures.json",
+      "bytes": 140405,
+      "sha256": "b25f63868d5818db4093d5633632664301c28564001b980746888b3755c4d7df",
+      "blob": "354da0993300e84b252d54d5666acdd17e36443c",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "gate-signal/fixtures.py",
+      "bytes": 1405,
+      "sha256": "5a0074bd832a916aa4b5228c427d82e1a10d421d0773e1a9e98c4008d05bd60f",
+      "blob": "2c9555d0ee8b330bbbc25eaf548e69df5f0bac5c",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "gate-signal/gate-night.png",
+      "bytes": 18462,
+      "sha256": "abf069161593115cf1cba682d2e6951ee6ec49ce313197ea4e8b26fb7f73a3bd",
+      "blob": "b15940feb4608b3749eff6dc4cba6ade0bee9346",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "gate-signal/play.html",
+      "bytes": 34368,
+      "sha256": "d761406139663a547f7225c101bae8e720699eea3295190c027a2d99db54279c",
+      "blob": "d8f56892975ec6fbe0428a9d6809fa6b67be3fd5",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "gate-signal/reference.py",
+      "bytes": 2273,
+      "sha256": "faee09f377ef18d4712bf3fe45ab40fd4f5bcaa92a7d66a8a943e112e22093c1",
+      "blob": "c690e572e783d24bca006d41463243d53d5dbdea",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "gate-signal/rounds.json",
+      "bytes": 1575,
+      "sha256": "cb1fbfe65fd7622a387d066c9710ab5de05c5c402d848020c691a7366a74c7d0",
+      "blob": "d5c7430e786080ec9dc3f384b8eb857f2fa72de1",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "gate-signal/template.html",
+      "bytes": 3870,
+      "sha256": "51314f57c1b00b83789e68a60a8713b896379cd58f9fce0b35f26a019328e057",
+      "blob": "b5c10704bc5932ac5149219f2a2333b454d6cfa3",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "gate-signal/test.js",
+      "bytes": 3489,
+      "sha256": "8af3f6dced984cf7430f7bc4d21386254ceaac9a29d96b34a38e5e61754e6c47",
+      "blob": "868f1db7d3967a2353cc22f3c057a2078cf3fe4d",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "gate-signal/ui.js",
+      "bytes": 3347,
+      "sha256": "52d71d10d7485a9701dc0ba55de6f468404b6cd7c1b8efc5fc62cd5625cf5f81",
+      "blob": "66bddd7a6acaf2e7c56b99afb875baa3e05909d9",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "hanoi-detour/PAIRS.md",
+      "bytes": 2628,
+      "sha256": "eae5450969dc289f5128b00ad1c446db7c52752605480163310b24ec6686fb44",
+      "blob": "25563efb4ec0a6ca270dd8b79339451d066d0c74",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "hanoi-detour/README.md",
+      "bytes": 2782,
+      "sha256": "8d6f92f4e73e6e0b2bc8c1e6eeadeec772fe9075e18aefcdb8c80b464ce3f408",
+      "blob": "46c0418e1a25da6e3d4ed98b4d17fdcc423b5f7c",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "hanoi-detour/build-pairs.py",
+      "bytes": 299,
+      "sha256": "509c623d8c527f37898378683a8537dff7019d6186b9e0a088117b401a633ea4",
+      "blob": "8e09aa9652181d3fbaf9d76f488a8801a093b28c",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "hanoi-detour/build.py",
+      "bytes": 280,
+      "sha256": "bbd7213ce1205808a4018aefaa18f1103e2381a04f6f8676faaf715b671df37d",
+      "blob": "9a140d6d9f1e7ec1068b0c0571f69c9bc9f91764",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "hanoi-detour/inspect.html",
+      "bytes": 8702,
+      "sha256": "e98e9dab476aa4d79705b5fbf1bef8295c8db6ca86667f072e889e6793f5294b",
+      "blob": "7e585b30da2173ee83861322a14c924fdb692ab0",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "hanoi-detour/model.js",
+      "bytes": 1142,
+      "sha256": "74f13cbacc9be52cf98c7db247314b77c69b037f82e28c2c378c0a8485cc1229",
+      "blob": "250d9456dd1cb52232b9b150f7200e0027bc018a",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "hanoi-detour/pairs-oracle.py",
+      "bytes": 898,
+      "sha256": "9c3b0a40b7668fb6575c6c69376748d76da9a04235295789fcd3603b5326e30a",
+      "blob": "c17aa316d18ea02a248c464621945c41d554c472",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "hanoi-detour/pairs-template.html",
+      "bytes": 3976,
+      "sha256": "86d2c709abc2739cc0920d296585afaec531b94d6c19995536425ae1c51a5bbe",
+      "blob": "47956a65a58db2bd235e9086dd3483bfa015f02f",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "hanoi-detour/pairs-ui.js",
+      "bytes": 3999,
+      "sha256": "f6fa92d5409859c4c925dfc24a2ada0175043bc69bbd48bf4492e30c54944f22",
+      "blob": "3f39a0fe0e03e5403b912a59f6961b55c0d3bbb9",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "hanoi-detour/pairs.html",
+      "bytes": 10665,
+      "sha256": "5408402f2c8ff93b4c7ac53107f8d62e51876570a85dc607bd05719e07e7bf23",
+      "blob": "cbc5555631971c9ae65030a71c57b78e6447065b",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "hanoi-detour/pairs.js",
+      "bytes": 1572,
+      "sha256": "e0875f254c1a8f044a950810bb56fe36a9c276d52a8409bec014ce86a0a371ee",
+      "blob": "15caa127cc9a94be8f347578dbeb058168c7af81",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "hanoi-detour/template.html",
+      "bytes": 3846,
+      "sha256": "bb66d0e96fe54dce3fc1082479fb86eb5c7e0bc11f9f191201db9b3a7de64898",
+      "blob": "f210a45ce4054d4694e24c0ef7d6e3c449554d5d",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "hanoi-detour/test-pairs-ui.js",
+      "bytes": 2666,
+      "sha256": "ada49952d83b9eb20124d1b2452c09c70325e0f22d33057c07938256b8add9b6",
+      "blob": "9f68479ae869d9dac41026e16268f09f598b9010",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "hanoi-detour/test-pairs.js",
+      "bytes": 1088,
+      "sha256": "5682f7cb1cbe95319ec0b726e9d3555198fb7513d6f40f5d91f7027a0ad064ba",
+      "blob": "117a89c0b37241719d2ece6f63580f9ab78488ab",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "hanoi-detour/test-ui.js",
+      "bytes": 2114,
+      "sha256": "00dbaefbb4b0c61b70fc718af24d0e8763d5af1aa14b1e18f5d65f8b1e2c3e84",
+      "blob": "218ad0c9aa26f5b24581abf5740ac4fcf4ae3a1a",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "hanoi-detour/test.js",
+      "bytes": 1235,
+      "sha256": "f47226e124b53c849cd6f3d7a1c4650bfc54d600884fe61173f7a33e7d5a368c",
+      "blob": "0c880161a691700b303e1fa8a2649b0ed17f6343",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "hanoi-detour/ui.js",
+      "bytes": 3729,
+      "sha256": "c8d5bb28d1456c6fdb13244848c85bf6c1e22a9c735c3f9890be6eb0091d2a94",
+      "blob": "875f0e5a7fe97d5e63db4119328ed5701b6acf54",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "hanoi-detour/verify.py",
+      "bytes": 1398,
+      "sha256": "46207ddd7c09792383d0841aa0124027ef461640ce1e2b60e601288b802ad13c",
+      "blob": "14a51b9442f14298b321a2b453168a3a08d215a3",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "lamp-identities/README.md",
+      "bytes": 2644,
+      "sha256": "04d98d076ca1b8fe1eadfd0890f30f85bc54576232abb3a7e8282e67b20a0422",
+      "blob": "139de17d0bf8d0441c0839a6e994d67da8ca3038",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "lamp-identities/build.py",
+      "bytes": 220,
+      "sha256": "8969be806b14559bc48bcb40e1ca7ebce4ecade419634f0dff564286b5385a1f",
+      "blob": "ef9b6395c5aa59914764fdaba0f82c0e9ae89be8",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "lamp-identities/find.py",
+      "bytes": 1041,
+      "sha256": "4d999375024c92752d48761257c11da3d6e8f71ad4f45b68594b2f8b01006f09",
+      "blob": "3cd1e2bd85c5032946e969e4fc5ace2a8985a663",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "lamp-identities/model.js",
+      "bytes": 2736,
+      "sha256": "fb60a2b8d40550356e221a4604afcc878eade67d1b800df50c8557ccda9fd777",
+      "blob": "ea9940f3ecf9356ae5c815ccf6ae6f8871d79750",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "lamp-identities/oracle.py",
+      "bytes": 1191,
+      "sha256": "d57e39848909926252bc475d1ee099fc3efbca02958ab2e3317eb5ce8f8a7135",
+      "blob": "93b2833ddf71e5f30c01682d5dcfe9b0180b8e79",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "lamp-identities/play.html",
+      "bytes": 12285,
+      "sha256": "7f52f30da977e62816b5c6bc161df34113b1783f1dc97beedbe56196e03f62bc",
+      "blob": "e0d99860f933b6691172bfb605335ae996275872",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "lamp-identities/template.html",
+      "bytes": 5583,
+      "sha256": "f7826627e67ba42f398908fcfaf2b8af6e94fc77bd7b019ab7c8d64995062d84",
+      "blob": "64a4024795e2a08fa0bd6a99c6c02d9db8ead7cf",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "lamp-identities/test-ui.js",
+      "bytes": 3077,
+      "sha256": "634dea578de7eae205b39a48fbc8f5ec2c60cb831bbda41b41cce9deca8cec34",
+      "blob": "c9f7e16bd1451f91b170559ca66acebf03dc9ec5",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "lamp-identities/test.js",
+      "bytes": 1736,
+      "sha256": "ad4b40a5283a6b6511a7d87f68a825578fe60a85c92d1fda9f3f40720f000f33",
+      "blob": "4bcaa603c2cdbfda002df3973e5169e0807c53ae",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "lamp-identities/ui.js",
+      "bytes": 3981,
+      "sha256": "20ea6a0b3ba34cbdf3ecbc0755fcc47c83371ddbb03801a76291393ac9a8266f",
+      "blob": "1c0537d4c7dd7acdddbcdd0f638ae3bd63e74816",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "moon-barge/README.md",
+      "bytes": 1937,
+      "sha256": "8638adcafa8f0d4ea7a33086100dcc3d3da487fa0e4bda1c1cb30130c1eec37d",
+      "blob": "53123208e2febd72d4578ea3ba16caeea90ad848",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "moon-barge/build.py",
+      "bytes": 215,
+      "sha256": "c46459d003f8da2cb95af564c6455f7deb3732544cd2545b1bea41f14f08df2b",
+      "blob": "bf12f864824be4272f5fec364dddfecd56724ecb",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "moon-barge/cards.json",
+      "bytes": 1051,
+      "sha256": "f61227b17773a436f33eaa69397dc9949fbe1df60c9274a178ecef2fc46bd6ce",
+      "blob": "9a4d63652f69afcb50dc339d6e6e7a0fcf07e48c",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "moon-barge/model.js",
+      "bytes": 1800,
+      "sha256": "ec3e50fb4aa2445305950ba9e7a796c5414787517aa91b19db04d7c83dc2f3f2",
+      "blob": "e911eaa67c53cb24b6d9a8b95c595abd03af7d6a",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "moon-barge/oracle.json",
+      "bytes": 58218,
+      "sha256": "8bb2c06f02951a214062f09f6dcffcdf6f9f8c23fdc363beea8260bd63b1d0cb",
+      "blob": "b541dd2212c505f6fffe46737f18e9d06e3f11f9",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "moon-barge/oracle.py",
+      "bytes": 3293,
+      "sha256": "ec161d79c227f73353860d6413d14cda5ea0c2f5ba1a2d89e986421a811b1cf2",
+      "blob": "5a7d56dae3d26bf2d68e89bd90380e8ad8240eab",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "moon-barge/play.html",
+      "bytes": 12702,
+      "sha256": "9d3be67db5e8d6cbd6f3023dec8db4c7e0d4338a88915fccd26c4269b22e74a2",
+      "blob": "77e1c633f00d08478b466e8ccf77496641f28e98",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "moon-barge/template.html",
+      "bytes": 9870,
+      "sha256": "92868d61b65ec846490d2fb336d17192805dbc2f49e97f931f75568c9b21ee79",
+      "blob": "9dc0cc7d68e9b51d69e4d98959d17d0aaf835145",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "moon-barge/test-ui.js",
+      "bytes": 3332,
+      "sha256": "968681c49439ca49ae94202dfa5e42b6c1aa2260ee30cc03e04f4c81c897df1a",
+      "blob": "d1ba5c36a3643e914152c1325f4015cfbfbdd283",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "moon-barge/test.js",
+      "bytes": 676,
+      "sha256": "ff9e1a8a3a8f0f3a889f7374d5f62695e7cb38b823e54dc5b2aba6970873d684",
+      "blob": "54c1ca9b7669e7d8ff31f096cae15241fd53da73",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "night-survey/README.md",
+      "bytes": 2085,
+      "sha256": "713fdaedbc2943e4ea0b2608cf5693a55192bdf99185dc15f9e2af7810eed8c2",
+      "blob": "e126a66219764a38b6b9607b70d9ebc3b5e32929",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "night-survey/build.py",
+      "bytes": 434,
+      "sha256": "14b7df70b64c801e02265e9e8f3ff1aa3c657348e35858617d493ad1b4885cc9",
+      "blob": "f097470b3502622c16f2c36745547d6a62611d19",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "night-survey/core.js",
+      "bytes": 1789,
+      "sha256": "9942efd3ea0afc8a9f4713b88a9a5d0842f5f69c155c6d31de0c0eaa15060852",
+      "blob": "8ea82ae203668985b25e593038774e5a5971b892",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "night-survey/fixtures.json",
+      "bytes": 501008,
+      "sha256": "e1315b5a06ec9278bbe6bc2004efe97d0aa076504f05535a3926322fa2c273fc",
+      "blob": "9a8ceb87657598e5385cf62ab2978cbf69c34f3b",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "night-survey/fixtures.py",
+      "bytes": 879,
+      "sha256": "1d079c9e0ca027d3988f090dea978e54b2c18a226f71151499764d4da737a353",
+      "blob": "3f0c5d495fe9835c519dd2a74771d457737010e8",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "night-survey/play.html",
+      "bytes": 9796,
+      "sha256": "514d619da2ea800532e3e447dc0332dfacce0a76fe4a755955dc178312c3c537",
+      "blob": "a1b582c07e9f8dd0a3804825e507c49bcfc62cbd",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "night-survey/reference.py",
+      "bytes": 2535,
+      "sha256": "3531aa544f2584d7ce1fee111650a65fe922b9ffb0af780a692c777b394814c0",
+      "blob": "c60d355febb7c3b0c9c46ea6ab81d654703154c7",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "night-survey/rounds.json",
+      "bytes": 3505,
+      "sha256": "c9788a1d90994ef7e6de79fdb5902cb6157fb94e37792d84f90549ca1379d257",
+      "blob": "1ed3f137cda19461e20edb43aa2af76e2aa20fc9",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "night-survey/template.html",
+      "bytes": 3538,
+      "sha256": "c5ba2505e1bb003a8297143eae4639cde0c483941bd03ebcc3c9d3dc6c0c3b6c",
+      "blob": "775b41d8a83c0f8a515f7714fabaf6513bb78571",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "night-survey/test.js",
+      "bytes": 3846,
+      "sha256": "8f11e431fed782f9d1fc2b14a2ea93a77b2fe451e9cf1bfb3e5e4543566219e3",
+      "blob": "a592519d2926a1c6fb3e9f8aa5e4fb4d433c46bd",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "night-survey/ui.js",
+      "bytes": 4040,
+      "sha256": "00cf9af1e1766b6b5b8ff89cdafc3c8aaee2fe1e95f2c5e17c6b07a4847daa6d",
+      "blob": "763a4d99a4a677802c50cc7ef441b55752cfac8b",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "orchard-ambassador/README.md",
+      "bytes": 2090,
+      "sha256": "119bf28551a81c2389dccc6d2c94b8ab0448f48ccd89f4c85f0a27e3bfb67ed9",
+      "blob": "b665efa418307551752199b3912e250191bb2fec",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "orchard-ambassador/build.py",
+      "bytes": 276,
+      "sha256": "a8a4f2a4fa6ff384565a7b3f25fc3302e185e846bce437dbb1429238f7d45be9",
+      "blob": "816c3f2ec0c69e9a5c36f44bdadf1fea9387f97b",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "orchard-ambassador/model.js",
+      "bytes": 3337,
+      "sha256": "12a8ee857f41d7a36ec71ec6c2d20814b55436358a5c00ea7a25cf983c2052be",
+      "blob": "71a8b100c9d04e7a05764b4cd197cd3d5af7696c",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "orchard-ambassador/play.html",
+      "bytes": 17538,
+      "sha256": "a532680362ecdcfe66bd90a3967a9a246e87ff2c893a3fa5fcb60cdbae9047cb",
+      "blob": "103ac487f8c05887988be10eacc3442fb279576a",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "orchard-ambassador/template.html",
+      "bytes": 8454,
+      "sha256": "9616dea562e7ecd39c17182b8a648baa4c05800c86bdb117f3afdbe141dc8301",
+      "blob": "ffc07c3892704c1046924405f5c88006ed44d72b",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "orchard-ambassador/test-ui.js",
+      "bytes": 3959,
+      "sha256": "f045c761a7905395f0796d7ed2a69d9760f687740a57ab798d8f37bde07d5c88",
+      "blob": "4926f27685dd5ad89ae46187ddffdc397c2ab0ca",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "orchard-ambassador/test.js",
+      "bytes": 1380,
+      "sha256": "ab9637183442a91acd893d9dfe6713e9c6fd7b726d98e81834d513fb792779ed",
+      "blob": "8341941c03ec4a7ef1b900cc321d75a1b17b7be7",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "orchard-ambassador/traveler.svg",
+      "bytes": 2228,
+      "sha256": "a46137012c56ff93ceafe945589725189cea642bb26a4691b0b2f807acb800b9",
+      "blob": "3cd5085be9f5288fb353eb9a8871ad6159b1e55c",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "orchard-ambassador/ui.js",
+      "bytes": 5762,
+      "sha256": "deb2de8315f61960c938f2231b8415d46e2822936ce7640260c2eed1218840ac",
+      "blob": "f332f9e58eee3bc891927398cdf8b3a0487acbe3",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "orchard-ambassador/verify.py",
+      "bytes": 1369,
+      "sha256": "f36b11bc7116a518fb81f409e2405764124bee2d8cc27cdb19d89d9590b28e46",
+      "blob": "f1e06fd0fc6f03e43cf963f0c152a88c3c95c0ec",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "parked-gate/DESK.md",
+      "bytes": 1700,
+      "sha256": "d93b95766252e81339ca2c753df9eb042aa80c1c1e19414ad688b1425fac1973",
+      "blob": "3400d0840d2c5423082f9f1ca1d191ead022c735",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "parked-gate/README.md",
+      "bytes": 3304,
+      "sha256": "bb3bcf97b54ce5e138a30be2a134b85add0fe0d737cf1baa5fc3b15de28f720e",
+      "blob": "ce44de5ecc3ad785d6dedf6464f639e6fb595569",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "parked-gate/audit.py",
+      "bytes": 2624,
+      "sha256": "6bed826e43527ef94b07801018871d8d4b2261cb6449eeabf6eeddaabd0f184a",
+      "blob": "8746cd87a8e2d32a0b14f155eeb597dc6382d671",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "parked-gate/build_desk.py",
+      "bytes": 366,
+      "sha256": "27a225fa6f15af0b95fac81228e59c3ec5688d1fe804b7432aa9b9369ddd3233",
+      "blob": "f2b8874f5dcc625a2e0b2f1e9b17ad6dedf3fb7c",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "parked-gate/cases.json",
+      "bytes": 378,
+      "sha256": "f543a2577a40f06ad2a4fd92078bbf7c995c058cad8a5df09101e1dbb7e44e95",
+      "blob": "50231e0180b6a5da063343b2319395f6fb5b5fce",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "parked-gate/check.cjs",
+      "bytes": 2143,
+      "sha256": "6512de29704a3f9ae60fd3a5ad0e5c37a542ff89e7096b3093c200e54379a937",
+      "blob": "bc080aa526901332d384e400b983feefa001a609",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "parked-gate/desk-check.cjs",
+      "bytes": 5142,
+      "sha256": "0a0a903f2bc6240c21d173f9fc5bfcf54953648dd8af2fac1ba0185b23ae885a",
+      "blob": "465ba1ffd4e62d7e7feb0fb5e4a260375f2dee75",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "parked-gate/desk-ui.js",
+      "bytes": 5026,
+      "sha256": "3cb9f7133341167ea84e849d731f387930ae969efb2ab88100c87c17ad9fa36d",
+      "blob": "88c3629eed5dce29d444f61c60b3fb2129295c05",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "parked-gate/desk.html",
+      "bytes": 14411,
+      "sha256": "12a322dbb21e90502f5ab47973e313f0d6231d1b74eb0cae13f37a6528f33780",
+      "blob": "b9403eba8c82955d1d419cd034ad2fe4fe19814f",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "parked-gate/desk.template.html",
+      "bytes": 5537,
+      "sha256": "b5e22c221eae6da7cd302d958e42faf5b39995be34b59bdf327a778d681b19b9",
+      "blob": "bb7979a8019c7c9d94490232304a3a584154e81d",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "parked-gate/recorder.js",
+      "bytes": 3495,
+      "sha256": "12653dcf8169ba4adf18ae08dfef04ade284beef468fe1711ff27f6613e29655",
+      "blob": "ba95fd3849f6e1946194582fbc989fde89fc7804",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "parked-gate/reports.json",
+      "bytes": 55719,
+      "sha256": "7f00bf85c373d9c351ee5e3cdaf3ee7c444154253abb7306acbf601fb579e75d",
+      "blob": "80c726a521596083e378d7cb9ba8293c61f2efc6",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "pebble-nursery/README.md",
+      "bytes": 2072,
+      "sha256": "2818e5cefb6c6519cf560992150898a2462a79acfd75e9c4c60111c9ab668a74",
+      "blob": "de4c5b5bbfadfa6805a0bd39d0bc53884eb6c1b3",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "pebble-nursery/build.py",
+      "bytes": 223,
+      "sha256": "65e97d68733319531b48e914959eebfbe07396fa302913a402d8efc2085166e1",
+      "blob": "05df1b62fc42255a3a00280ea2332013f6ef8b02",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "pebble-nursery/contact.png",
+      "bytes": 71273,
+      "sha256": "8c2c27f5925296483f36272c393b4b91164705eccd5870f4c9fe447f4a26da6d",
+      "blob": "548acfc718181b72250c72d020914f5cf5f61261",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "pebble-nursery/model.js",
+      "bytes": 1504,
+      "sha256": "ce5a969af1b2c2b2952bab20a3f62b64ace7ed796b62371edc440875efb59dab",
+      "blob": "14dd7c369fade3ef89ae3dfa652e654961c7572a",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "pebble-nursery/oracle.json",
+      "bytes": 38990,
+      "sha256": "267c0aa25310609309ee0f6c9b4332afe4948fca8e3e123c22bacbc463203017",
+      "blob": "1ce7cb0856bafeaa3dd210c26a49b2bf38f9f13b",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "pebble-nursery/oracle.py",
+      "bytes": 1808,
+      "sha256": "d3fb38a73758f37225095c988229fcb5ab5f17054f28ec548352aa06cdd56c2e",
+      "blob": "9c9137d5d15862f931ce016beb435353b5b7c729",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "pebble-nursery/play.html",
+      "bytes": 13216,
+      "sha256": "f396c8a8c064ff9423f28e8fe3c11905ae6cc7bb911a77afbdcfa613083bf623",
+      "blob": "7492703d2783f035ef1fb36dda41fd18f3541183",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "pebble-nursery/sample-0.svg",
+      "bytes": 2062,
+      "sha256": "a6de8e1e5a7b8965c7977dccc634515c2f70af93d9bbf08c2117e8916446dbb0",
+      "blob": "e31cad9c401298b567189c64b561d5713a8a8ac6",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "pebble-nursery/sample-1.svg",
+      "bytes": 2064,
+      "sha256": "11cd3baf0971ba2e1e1c2aa055013cbe01f88543be20fc348af6d5796fb2b8f2",
+      "blob": "321a76fa24ad9c2a54519fbf3b4ae932f03f7f2a",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "pebble-nursery/sample-2.svg",
+      "bytes": 2080,
+      "sha256": "d8f67593d818c0af80df2a9ee34089d5292520a178b66ea4c3e586ea670f295b",
+      "blob": "05b0099f55285ddd11d7cc44c0425acf9201edbc",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "pebble-nursery/template.html",
+      "bytes": 4504,
+      "sha256": "1d74881bd9ffb8b92459d9ef218b67100e771b4e40b5419256652ee000133493",
+      "blob": "1e7a433337f8efc805621bd7383585bb45235344",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "pebble-nursery/test.js",
+      "bytes": 4005,
+      "sha256": "cd32c1918889de61cabeaf93500ab862a7d1500fd642976df070453e2bd45ece",
+      "blob": "4e9a3a85f4f2ca623cc295c5d725021f0eef3474",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "pebble-nursery/ui.js",
+      "bytes": 7223,
+      "sha256": "c266fd8ab2ff23a5c09c3fe02ea93da579d635b3cdfd79b9c7dbe3a29d27f053",
+      "blob": "fe80b43e144606543202e6a37aee9f45a2de2439",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "second-address/DESK.md",
+      "bytes": 1649,
+      "sha256": "5c60127c2fa46057eb90557266bb8366d62f40c28a1f56d79e706d0bdc8c9a23",
+      "blob": "cfff75fbd2e018b23e34f6e9681051012d40c607",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "second-address/README.md",
+      "bytes": 3172,
+      "sha256": "2942513b78861e9bde4d0163612fafde3372cccf0e551c2e296463609d40e6ec",
+      "blob": "a544e8523ff052902bc22a239aee59e3c1d24e7d",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "second-address/address.js",
+      "bytes": 3056,
+      "sha256": "6c5807ba969e65d769ab08cda9d9b434117722b2bc4112063745cc16127408f9",
+      "blob": "4bb8101340e3446c5e507d33e0b16643ec176b20",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "second-address/audit.py",
+      "bytes": 3863,
+      "sha256": "f55e73d5250faa042f005a8c0e5bd0579c4c9da290dbad7ccc66c6c6879bdc74",
+      "blob": "993cb67d254ece2ce08c1f2adaf9d5be4bedf923",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "second-address/build_desk.py",
+      "bytes": 478,
+      "sha256": "7f819391c2eca0200c5a645d11fb1e4602f83b6ad86b9b996998baf6bb480cd1",
+      "blob": "631253a66e31ffc94a90bf82330ae4208073d9ab",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "second-address/cards.json",
+      "bytes": 1866,
+      "sha256": "a36e8e3ea056628ccb6cf0e9ebb86e5f4ba291ad9717c9fc1a7a127b88391a74",
+      "blob": "c961c8cc114b60ac97b005b5b4ee3f76c10466b0",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "second-address/census.json",
+      "bytes": 133335,
+      "sha256": "13fec1f9f5728401495375f4b07fffe98cab3fcb2ff042ecf259c99e1b328af8",
+      "blob": "8c758475c5b4ec119a832779379ab71ce5fe1af7",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "second-address/check.cjs",
+      "bytes": 2320,
+      "sha256": "ef321e53bf76d7a776bb47b915e4a0fa954aebe30988429f09df280ea848f500",
+      "blob": "6741e543e134acf8d198d641b2519ebb4de2a0f4",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "second-address/desk-check.cjs",
+      "bytes": 5219,
+      "sha256": "95de574851a6a793cf4cc0d959fac4bf421c20b07be6755a8b8d5e4a0ddf7918",
+      "blob": "ed1e4dad180ff35a2bf0a62fe1b3c3dd9d5868a8",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "second-address/desk-ui.js",
+      "bytes": 5673,
+      "sha256": "30bb0708a2bd06a2cae3ed0c8b52a6a698afd0dce13ed731069b79fbb08fccc0",
+      "blob": "bcaaca154da728e4c78e376ae17b68c608e74316",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "second-address/desk.html",
+      "bytes": 14507,
+      "sha256": "6ae6921539192a65e9f76bef2b2753eb815b014a400c00ef7326c33faf2ec5b2",
+      "blob": "8f9fb1e0457a73e201fa2223d08300cdf6133d04",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "second-address/desk.template.html",
+      "bytes": 5367,
+      "sha256": "3f65bd060973f227bc4e192477858f66a7ede2ce531eff39d229882a275b8888",
+      "blob": "6893c319a8f8936cb7e40b56e102c32e438b6602",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "stamp-rectangles/README.md",
+      "bytes": 1934,
+      "sha256": "6302fd3efbd545f64a43b242d1a61710e0c77224197313abb108ebe6faba0239",
+      "blob": "99494c7a0a1090332e6c48e57cc66af111f9d995",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "stamp-rectangles/build.py",
+      "bytes": 233,
+      "sha256": "caf545d2f541e0ee8cd69f2c6559468effb5806dbf7b8a2ee09c1cd111d6609a",
+      "blob": "5a8b21f0004a4f5195a4091e7577cad73a4c8a43",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "stamp-rectangles/model.js",
+      "bytes": 1587,
+      "sha256": "ea5d898cca6a1f2518b0191b3ac3c39b8d1980b6ba4f90a0b4d58d9b5fe15fd6",
+      "blob": "0d857a9fa50e0402214623952ffe49a487b88a26",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "stamp-rectangles/play.html",
+      "bytes": 8949,
+      "sha256": "163148ec57ded405a6e12e59386b7bd199212e579d1e6729e81f07a2eaa2bc44",
+      "blob": "6f51b3d9fbd6bc42ebb674dbb53709ec3564e433",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "stamp-rectangles/search.py",
+      "bytes": 1656,
+      "sha256": "26a34eef81fa02a02428720ab52741f27d2af020b58254ca903aac6ca22f9529",
+      "blob": "0e904b77705ba4ac817377d71ae0751417f52be1",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "stamp-rectangles/template.html",
+      "bytes": 3239,
+      "sha256": "3656714b2b184fbcd5d2c79c2a6c1dde250c32963107771c13fe79218b0e912b",
+      "blob": "4c29f7c4efd807c54da95ffe6ee35eabe895d851",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "stamp-rectangles/test-ui.js",
+      "bytes": 2664,
+      "sha256": "64bd9c3414e31511f50da8e1300541eace480908f4923bf39b653e5629169612",
+      "blob": "19b5993534e15145fe6aff44de277267f6ca4c7e",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "stamp-rectangles/test.js",
+      "bytes": 1228,
+      "sha256": "9d8b5ff7e0cf027f637ce56ec49ec0dd9b1dbf8299030802434224af3bb29177",
+      "blob": "4a36e461ebb9c75ca45276607cc821641c63abd7",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "stamp-rectangles/ui.js",
+      "bytes": 4138,
+      "sha256": "ce14a8a0e087984a334c0be89973d21f257932a798409b53c91f770fab30b4d9",
+      "blob": "f9729c15b4bd241d30d01e91f50df10804138512",
+      "dates": [
+        "2026-12-26"
+      ]
+    },
+    {
+      "path": "stamp-transfer/README.md",
+      "bytes": 1805,
+      "sha256": "c8ea97ce748347a15e5d649bde2fb9167c7b712b3b924ed078139beb66910c98",
+      "blob": "d3eb7b7925fd6850e51b190c5bb97b56b509f79d",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "stamp-transfer/build.py",
+      "bytes": 226,
+      "sha256": "7f278845b39f47c8ea4009e6a0f170fcece4b0fb40be471ccc10762e60a178ff",
+      "blob": "3e03739f6dbe653cc5f3ec303a9a2060b95f37c0",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "stamp-transfer/cards.json",
+      "bytes": 374,
+      "sha256": "294134ce861bacfe8c8adf3948e61f428039060418f7cec8907d23bc03679dc5",
+      "blob": "769d2d2174fc8b3898121902f51a1b6d0cb6811e",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "stamp-transfer/generate.py",
+      "bytes": 3105,
+      "sha256": "d826a827db83e83ea711d23f1843fadc2a42dd22865f097472ef1cf55e41557c",
+      "blob": "5b33d4a4a8354748a251263eb862a1bd070030e1",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "stamp-transfer/model.js",
+      "bytes": 1033,
+      "sha256": "ae4f8357287b3ce93316b6d348fccba12a87ab6d36cc1561825c8d985fd00b6d",
+      "blob": "d67f2d81d8aeeaa8788e8865e01d8f0b3bbc8b81",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "stamp-transfer/play.html",
+      "bytes": 9991,
+      "sha256": "a72738f7a54cd7a5f9bb796af51e7313bd6cd99a8ab9168738970c9f39c0280a",
+      "blob": "6df26f9c154feb2ce81a9838ec8135ec6238a64b",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "stamp-transfer/template.html",
+      "bytes": 4495,
+      "sha256": "abed11c7e10b30f09cc03c2af95890c766a88ac7770244c162ccec29abdf066c",
+      "blob": "edd5cfd6221b95d983e17461bde53e6fb4fd980c",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "stamp-transfer/test.js",
+      "bytes": 5053,
+      "sha256": "4b0cdb19a11bb0208ff787c9c7e6c713136451542c0563945d184c22ea4c2cfa",
+      "blob": "dc388f36ec3a2efa6926817c7878b7e80e4185d0",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "stamp-transfer/ui.js",
+      "bytes": 4113,
+      "sha256": "072dc3da30c6d52909eea5d6763dfbd1f4060de75e58750a570b2298c11fa918",
+      "blob": "e1fc624a04ada87ccad56eb490d114a8574ac595",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "string-locks/README.md",
+      "bytes": 1833,
+      "sha256": "21851690091ab3dc4859d5a41fbe2672df35f959d65eee8da722d098f8f7fa32",
+      "blob": "7056e698092b4c34e71f03f2c79848bd32c2cb67",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "string-locks/build.py",
+      "bytes": 246,
+      "sha256": "18a7cee0ca4c9849a30a0a6afe2555d9e17a4379e14f6cf7efc5ea8f22bde23f",
+      "blob": "b4a5e5d711b4400331840724483dad1b09bfd0c3",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "string-locks/check.json",
+      "bytes": 152,
+      "sha256": "c7c5ad55a8230c5dc7e82778e0a2cd3ccd0f8533094b6729069f720f59472368",
+      "blob": "7bad4ecb87bee8359f4d934e251c4a75c5627b3a",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "string-locks/fixtures.json",
+      "bytes": 100351,
+      "sha256": "d42e7f864218ffc49b362858e550a6e1ca09aeea1379a3f171300fcebb579ab0",
+      "blob": "8a46bd4368511a8e9098e78e37290c6a9bdc4336",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "string-locks/model.js",
+      "bytes": 1357,
+      "sha256": "f2bbfe91e8230210502963a33a469ee8c6258dca28a966c467348b98b75c59c5",
+      "blob": "07504db9a6f67be4ea7e48f2c5f3d3def800dc5b",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "string-locks/play.html",
+      "bytes": 10671,
+      "sha256": "8a6a2ae150a6ca54aa2a86ce1b90b056f931d62b5b56ffb4f121a90bfe04c8a6",
+      "blob": "867b4ca247d530a4bc2e90fde0f4a28a2f0a873a",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "string-locks/reference.py",
+      "bytes": 977,
+      "sha256": "78197f1449056f03fb5cc50a42abef693cba44b9cad1280298200320053d84e0",
+      "blob": "2934a7e9f4df4041521c0fc43000cdcf5fbb4a06",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "string-locks/template.html",
+      "bytes": 4679,
+      "sha256": "87766058b02fe11e725608d47c5682de1ce0bfc270f511e475cf4b7f2d06854e",
+      "blob": "3c926aafc0f9d25b191557ef07ee1c463a2f3c91",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "string-locks/test.js",
+      "bytes": 3344,
+      "sha256": "d9d9fefa34ff83e51889ee79267d37d29ba337d9b7b78f025de9fc434f5b99ea",
+      "blob": "851e1bab8d9f355ae2d1a9e0cd9726c184e8585c",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "string-locks/ui.js",
+      "bytes": 4654,
+      "sha256": "99980cb06b151a6f2ef13e24bfa6bf704d7ffd7dc15c12fe927117d259be0e8f",
+      "blob": "34e0971a121e4724caa759bf40b2c1414f521f25",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "tea-break-dispatch/README.md",
+      "bytes": 2652,
+      "sha256": "0824f6b5e635889d599d9f5db4103c443c0bb98c31fb819e0b1ceb5a4c858447",
+      "blob": "e49ac7a325106c2c73df42dc4724d1a622dd96e1",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-dispatch/build.py",
+      "bytes": 267,
+      "sha256": "db0ad616840656372e5023eaa4adb45fc7d6ccd35bbf9f8b6240680e06da4bb0",
+      "blob": "e228e5e963945ce999da64463b1f67f4c2daeae1",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-dispatch/cards.json",
+      "bytes": 279,
+      "sha256": "008db1df503778613e98aa08ed6a4fa4850acfbd2690edbe993163c48f7f2fd8",
+      "blob": "6110e09df9db89d3686aed331dd839812c92732e",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-dispatch/dispatch.html",
+      "bytes": 15839,
+      "sha256": "e5e4328e28b69a316e57bbfc86fc0633dbe95fa6a7dbf8bbc687682e76e05929",
+      "blob": "45f02e49d6a73e4bdf9d3f3d4b56c1069faa38d0",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-dispatch/dispatch.js",
+      "bytes": 2680,
+      "sha256": "948fe1c27247e775937100fe74549516e1b7e5b75ddc042ccf6cdff07ed434e6",
+      "blob": "9f35a7ebfbe5a3d1451167577eabb2b82ab0600a",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-dispatch/fixtures.json",
+      "bytes": 442386,
+      "sha256": "f163fdd9b4c57c5f1518b4712842db7787c5d4b4f98d9fa40c2e1a620ef5051c",
+      "blob": "2f578c62184b1cd68e079cf7fdf86be745d297d2",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-dispatch/model.js",
+      "bytes": 1304,
+      "sha256": "0365bc575ba09be1ccdeedd884f3292543eb8da5542df43fea4fd2820656ef1b",
+      "blob": "e17a5c778850c34098afcb3a8e4ded6aaeb849e3",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-dispatch/template.html",
+      "bytes": 5536,
+      "sha256": "606bd3bbe7d7b3cf486663efb1c01164662a39c19f55b50491111bc8d68cf233",
+      "blob": "4b5642403ffd7c54997a629d22d6cfa818ee823e",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-dispatch/test-reference.py",
+      "bytes": 2483,
+      "sha256": "1d97634f42e0f772ad299560dee6f725118f54e6b42ae725273171f3afe7c7da",
+      "blob": "c80abbf9e6c8960dbf4db45380b6ca2161b5936a",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-dispatch/test-ui.js",
+      "bytes": 3708,
+      "sha256": "15d1d478b4116f508fcc144f637d000838ed7431f207708deea99c8858aecb15",
+      "blob": "6a9bc51be677bca2d3a73bc70950240199383e97",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-dispatch/test.js",
+      "bytes": 1377,
+      "sha256": "383a08c43565bdf05f9443461c80af8a90a3f2a030da4904a6a27f70513c2266",
+      "blob": "220b77c77758702eac01ed394e80201db9d8655b",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-dispatch/ui.js",
+      "bytes": 6080,
+      "sha256": "e4543cbc00426c4faa59dabe415efcf0c3b0be495a47a1348524979d76dfe6c9",
+      "blob": "a518cd33c6e12dae28543d751959e0453670a888",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-express/README.md",
+      "bytes": 2252,
+      "sha256": "9253342b9bee4cb9a8a3fd1777569ca04dd5ddb833dd794249ad8c7e1d9da092",
+      "blob": "d3b931c97b0056939d546ce9bad3b84e73426ca5",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-express/build.py",
+      "bytes": 402,
+      "sha256": "c05fdda6cd371af66bc24f9f38237473d5435a75df2cbafecd41075d6cc88918",
+      "blob": "dfc68d9b5c4f7ed746bb3eb495bd542ab35d0db3",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-express/cards.json",
+      "bytes": 279,
+      "sha256": "008db1df503778613e98aa08ed6a4fa4850acfbd2690edbe993163c48f7f2fd8",
+      "blob": "6110e09df9db89d3686aed331dd839812c92732e",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-express/find.py",
+      "bytes": 1414,
+      "sha256": "8b855fd794e0aa030ad3a8b7bed216bdee652527e07f7f8b97d439e64a22f86a",
+      "blob": "ef22300b90fb437728a2c8a6c1ef71ac7c09ea60",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-express/model.js",
+      "bytes": 1304,
+      "sha256": "0365bc575ba09be1ccdeedd884f3292543eb8da5542df43fea4fd2820656ef1b",
+      "blob": "e17a5c778850c34098afcb3a8e4ded6aaeb849e3",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-express/play.html",
+      "bytes": 10135,
+      "sha256": "f61208a15f002eb3f1479c4932fa5f547842c2488c51f69b0c812e6e7da743e3",
+      "blob": "fdb2863d2158d50461f403c8c17434e7ace0fcd6",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-express/reference.json",
+      "bytes": 55317,
+      "sha256": "aea0c00fea5028fb64e97218a4aa78393d1825357dd5ea3735c1cff60d2e6762",
+      "blob": "c15448a64aa0e046c69c857acfeaf1d9eb96de14",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-express/reference.py",
+      "bytes": 1795,
+      "sha256": "a01af071c69fdf087a23510d0c57201572f2aeca400ab5402c4e0d0f7fac2acb",
+      "blob": "91b7926faa208eb39d9f2b4dfcda0e9d8e3939ef",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-express/template.html",
+      "bytes": 4623,
+      "sha256": "fa82d47c7dbace144322144d08db2e8539e9f296bc4b2c56ce1ae28b7cf46cd1",
+      "blob": "dfdb65f4ebdeef2e6df5af8cf1163b681c7a012a",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-express/test-ui.js",
+      "bytes": 3539,
+      "sha256": "d1ac5897f0abd57d91d667f04e8b2d453a93b951d23527cf1074d50cdbfcbda1",
+      "blob": "6a8a505eb1b7f072fcf52ddd17f420a15f1b117c",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-express/test.js",
+      "bytes": 583,
+      "sha256": "46d3db26ff30e6787732a7d2d6995a6717674de8adfd25a6fdb51664f9ac785d",
+      "blob": "ebd1420da409af9468da028cdbfced4aeddccef4",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "tea-break-express/ui.js",
+      "bytes": 3951,
+      "sha256": "37f21c9982aa51abd22f1fa2cbe81c96b4405147a1fed0074caa6f57f9925d7a",
+      "blob": "7e7a4266dd287c0b7a90c41b51cdf0e49f67ec9a",
+      "dates": [
+        "2026-12-27"
+      ]
+    },
+    {
+      "path": "three-stamp-queue/README.md",
+      "bytes": 895,
+      "sha256": "235465fc1e44a2664626dffa3cf4d6f2bc931bf3e15c74badd53014add773e98",
+      "blob": "525587c9eed8cfdd8ef60472c0bbc53a33ddee15",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "three-stamp-queue/build.py",
+      "bytes": 258,
+      "sha256": "9171e9101706eb664def646fa9eb14dac7149bdb648f713bf163db4fbe088a0b",
+      "blob": "005c06dd3a8f031df3991af501244d5e6f1eb586",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "three-stamp-queue/check.json",
+      "bytes": 1164,
+      "sha256": "8deff587a38b1adc6477b3868aae0d501c0bf84c9a7b74526eda41ebb61b43a8",
+      "blob": "4cc7d9b058dffee3c1d806ffeb1ebe43ebbf97f0",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "three-stamp-queue/model.js",
+      "bytes": 1498,
+      "sha256": "2023bdfe8154ddaae64876a293a4b7e1ef87e83b8034a5f07a8be66efa72174f",
+      "blob": "9c1977c571be833ad06c2526d8047b0fc7561c61",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "three-stamp-queue/play.html",
+      "bytes": 8592,
+      "sha256": "b0f7a321ff5144c662dc55415c6cdd64b7edc7747555181cf1cd7c84c0927bba",
+      "blob": "978e1e06279996e15eb18e9bd2541bec2282d944",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "three-stamp-queue/reference.py",
+      "bytes": 1788,
+      "sha256": "f2dbeb78f013de88af2e0f0782d16e022d90b81c0d6ad0107452770f214e5570",
+      "blob": "e3c4476f75bad19d6de9470ddfdbda008d08b736",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "three-stamp-queue/template.html",
+      "bytes": 3541,
+      "sha256": "75cf51b7b3d6b342b78caf31b308fcddada9beaf67595d95fe6db0ac85fea508",
+      "blob": "dabb62c682e6bb05f2d277e06119242824fc7f38",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "three-stamp-queue/test.js",
+      "bytes": 3291,
+      "sha256": "b8b65892677bc29018b0d9993ceefba83fa030912fd405adc9554e5d0e2d9952",
+      "blob": "5c0d1e4dcb7478463472c022556f061ef498fe8f",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "three-stamp-queue/ui.js",
+      "bytes": 3568,
+      "sha256": "70b8079dc60c8937de6dc1518045c242e853d6f0238ba867bb07bfd6af1ef8e1",
+      "blob": "11178190f6dc0ea164f10e2db4143b6bd0e4daf8",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "tin-quay/PLAY.md",
+      "bytes": 1654,
+      "sha256": "22fd3c76f9d2f79ef935a9b633be439cbd497af013227120e637b6d50f53ec75",
+      "blob": "28901a1ef6e08aea7e44faf024310f2ae7652c25",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "tin-quay/README.md",
+      "bytes": 2240,
+      "sha256": "d42fa5a4c46f532ca0cc271bd77560b26ac4a02c1b5d718bfd90822708e9bd62",
+      "blob": "f242da6b13ac9444a858f83891f0911327262c9d",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "tin-quay/art-check.cjs",
+      "bytes": 803,
+      "sha256": "ce72266f236745255dd89db66eb7a3307710231d610683fc0aacaa4d5f4002f7",
+      "blob": "8a8a9a074b00f02d5e56cce90fde5103c8db81ff",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "tin-quay/art.js",
+      "bytes": 5543,
+      "sha256": "807b110d193c715bd8805fe8205b474bdbf01e3b3876375b9677937bc4aeb88a",
+      "blob": "61d70899b981eba2c19dbf2671c8bd1da775bc5b",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "tin-quay/audit.py",
+      "bytes": 2454,
+      "sha256": "f98d350a8605839be88cb7c556d55717b08db7fec7eb059b2f87681c3d8b1139",
+      "blob": "6137a048a3b7ab69000b8cf30278d99b6ba2b4d9",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "tin-quay/build.py",
+      "bytes": 256,
+      "sha256": "e5e2ce3c4bbfd7488f195235294ab27b7cec70f9262b06ee3e60cde75f36e20a",
+      "blob": "1fe85e9d61f1e83ed6079742fa881cf6399a595e",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "tin-quay/check.cjs",
+      "bytes": 2465,
+      "sha256": "019a8e992c48752c8d82ca519fceadcbbd0ee418e84d2d7bf18dbff81850cc78",
+      "blob": "784a0d7226ca659850d1da01f1970281acf19a83",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "tin-quay/play.html",
+      "bytes": 17516,
+      "sha256": "19d6f47029cacaf2a9cd65e6a90a643ed5625121da7774d648c01a829f19d2c0",
+      "blob": "ec36f5244ea416e57075bbe152bdafed8c4683d0",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "tin-quay/play.template.html",
+      "bytes": 4296,
+      "sha256": "adb476323a627b403bf6f4daa676360f0b36ca09ab90d209d6ed144a1ef6fc93",
+      "blob": "745010f86cd14e3ed7ca2b21309584295d6692ef",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "tin-quay/quay.js",
+      "bytes": 5626,
+      "sha256": "3f2a30c54b757306423cb0a9ed44790971daf7745a89195e5e1549e26f90dccf",
+      "blob": "9e8006d528a4f9e62d5204791f42f80f50caf9f6",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "tin-quay/report.json",
+      "bytes": 413,
+      "sha256": "5a3f3c6e7ce80cca39ae5fcc0f106d3296678147a37ec45c003fe9e9562a5e31",
+      "blob": "3e82d32d5695bb6a8e873bd536b15115a9260bda",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "tin-quay/ui-check.cjs",
+      "bytes": 3890,
+      "sha256": "e8c150002337eeff0c6085c7160fb9af19912b57365529b10f2cc5b8be51bff5",
+      "blob": "4f3d4b370c1adbdf83cd61bf624e5c624420c263",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "tin-quay/ui.js",
+      "bytes": 2073,
+      "sha256": "50e740a5d9992daf648af549ee027782dbb602f6c30435b5bc6e6b5a7d057923",
+      "blob": "a18b449e63660126e1859846d0e63af20748ec25",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "toll-bridge/arranger.js",
+      "bytes": 1605,
+      "sha256": "78a1c6a64e1d6b5b29464a1a21343cf470f1abec78aed4c349c833e0a0a0ddbf",
+      "blob": "5bd23349fa89e48d09e5b65e2f55ad3e734d9145",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "toll-bridge/build.py",
+      "bytes": 772,
+      "sha256": "871742fab9d21f83c4ac4d3438c0123ce788b5801844bfb57adffee30ef9369f",
+      "blob": "cdb5fa8da48a0a9a532afb8b082bbd584e822067",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "toll-bridge/check.json",
+      "bytes": 5335,
+      "sha256": "ae054958a56afbc68293db3edc3dc3915a799fe5533212fc0968681eb3864833",
+      "blob": "ddb2375ef98da42b2a604036e56acd864b4b5cf4",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "toll-bridge/compose.py",
+      "bytes": 3822,
+      "sha256": "7c9916cacad04dd997b0e753f35677d892c2367a2f9d3a62c300e6503545865a",
+      "blob": "1cea291a27363fbba28d5db5a386e00acda8bbed",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "toll-bridge/gather-timing.json",
+      "bytes": 23386,
+      "sha256": "898061041c92c6783f3111057202f851b675dd610d1bf43c340c2bb638a97507",
+      "blob": "4d2700bd74e90f82edef846d730a8f64b482bd6a",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "toll-bridge/gather.flac",
+      "bytes": 105025,
+      "sha256": "6a1be2a6b30136a67bd82129da47f9bc82504bfc3d1924ff07f1f2fb4e3f0cba",
+      "blob": "8a24f897f71ab8e452e096a5fba79d8fd1b704d9",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "toll-bridge/gather.gstudio",
+      "bytes": 1949,
+      "sha256": "ebe89acad4e076065c9cbaa6467f7de0c15f798ff17f51e2b13dc3434912cac9",
+      "blob": "fe4cf9fdb2dc12647011aa6015e056b73e822ca3",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "toll-bridge/gather.mid",
+      "bytes": 1114,
+      "sha256": "5ede4c6ec7d65a7ccd3b033e606187cae24a69eeeebcd615e3e8f139061733e3",
+      "blob": "2ad7626e52f5655bceb5b54c2991acfe3d77dc21",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "toll-bridge/listen.html",
+      "bytes": 1017556,
+      "sha256": "61bab9fea88b4090ed83c7a85f4b649f7bc127040754a8f12eca8da7c2c37c6b",
+      "blob": "2347eb9b1d41b3e7d6dc0f1245d7168973d74444",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "toll-bridge/page.template",
+      "bytes": 9846,
+      "sha256": "08a2238e00e20b8ff79ac31b35f598c12222ba58d9c9501a162e9c16cff5fbc0",
+      "blob": "24e1cf987ccd8d21a18c6d31235f8408ffda638d",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "toll-bridge/spread-timing.json",
+      "bytes": 23391,
+      "sha256": "54f2d967c74651871d320e683f3e4c98448fa2d3096a19b1ea5f30736095efec",
+      "blob": "1548d82ffde896ab809dee603c3472eab149dd93",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "toll-bridge/spread.flac",
+      "bytes": 240833,
+      "sha256": "ce344a7459aa5b52834fc962080cdf4746af2d8dd2968f0b068d3227fe21c1cc",
+      "blob": "5e6d4f30515368a348170a6fe7b7335130948405",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "toll-bridge/spread.gstudio",
+      "bytes": 1939,
+      "sha256": "9958971fbb02ea45cd0e1cbc51cc94eeb21a1d8fcc8e02828d15ec04a375441e",
+      "blob": "5930e64a1fdb91f86328c854b89c88159d4031f7",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "toll-bridge/spread.mid",
+      "bytes": 1113,
+      "sha256": "368c05b4d94d207e0603b499f584935022315beea99f4eb12ada20a4e02fc4c9",
+      "blob": "a236544c6a3617ffe10b79c715f2efdd91252fde",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "toll-bridge/test-desk.cjs",
+      "bytes": 2723,
+      "sha256": "35cc000d1aec148928aaffe83dfe4f2ca039bee01f330364ded01ebdc4d949ca",
+      "blob": "1e12f08686a2ad5ff5ef2e8944fd702fbc6260e4",
+      "dates": [
+        "2026-12-23"
+      ]
+    },
+    {
+      "path": "two-clocks/README.md",
+      "bytes": 2261,
+      "sha256": "3cf0d0b9191f4b11cfee1bc881d5faa19c3c8a1b2008f196540620e673343846",
+      "blob": "ea5cdfaf663e5b9077ddd51b5c651059b30626e0",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/REPLAY.md",
+      "bytes": 2034,
+      "sha256": "e850fad4e3b3c4ab9cf52d87fabe51791c8068bb34975c422dd3a3243cda502f",
+      "blob": "a4008a26c250fb607926db4bfbcaa507b5fa19bd",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/audit.py",
+      "bytes": 2184,
+      "sha256": "372766e12cfb22ca3479030e4c958736b14911a9cf91a46cba994b90e30d4282",
+      "blob": "2ca16f2653329e54dea49ac2a033ed168b7984a3",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/build-replay.py",
+      "bytes": 385,
+      "sha256": "911d426c88b5d4a4e26051aaf2f4f3f1f7a07305db305a0c75cc6d52cc40344b",
+      "blob": "41543fa8e11f614ea64282a39c011b650987a191",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/build.py",
+      "bytes": 331,
+      "sha256": "e784e5b595260f7d89c28e3d2712a7e9ba1acaaca2dc2b814557f00d5c0b74f2",
+      "blob": "bef3dd21b4cd169890d690aa12a01c466bc5a800",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/check.cjs",
+      "bytes": 1820,
+      "sha256": "adea7e393e8ad972fa6be0a4e376e401778f38d204ee7d33cd1c62afe61d0dac",
+      "blob": "4f35e7ef66b1d9510f35ecac85a72130666562e0",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/expedition.js",
+      "bytes": 1791,
+      "sha256": "20251f2c6a0189cda351a94b2c31612a08582d2bf4d7aba8cbf041192cef901c",
+      "blob": "e684e25d6fefa62535bb116f0d7a1f39e55233fd",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/find-map.py",
+      "bytes": 1049,
+      "sha256": "ae8636da466b8b5c0b6ffd28d07eae71ed85967f570950ce699445c60d4d9e7c",
+      "blob": "2c0e397c845f02e25b1fe09fe8bd1fb6264eebbb",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/map.json",
+      "bytes": 590,
+      "sha256": "158a9be8a9af87131bef01dc3f67c976abd6973b9ae000e9a5fde1950bf7c69e",
+      "blob": "cca0c028c974bd2bed45d98ae96481d9788480a8",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/play.html",
+      "bytes": 13176,
+      "sha256": "8100559aa53d0e4d5412ebdf7777237c0cf5a797022a763dbf2dd7a184f87fc6",
+      "blob": "7237a677df6b2d8be9daebcfb43c0c7ff102cdfd",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/replay-template.html",
+      "bytes": 5414,
+      "sha256": "88943e5f5c626a6f763cbed80d712d1d17b97a8e78f964afccc1e8fb86df65a0",
+      "blob": "50f7c60a840d5c186beef3270269bdd054809e28",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/replay-ui.js",
+      "bytes": 6299,
+      "sha256": "57a45417eb37b1066cdc8f2de1a87a45a2f3376285cb6794fa946005cfa71046",
+      "blob": "4495811f85a23d446e1e22831a7ac4a0bf28352a",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/replay.html",
+      "bytes": 17470,
+      "sha256": "8cbfffc0643e7450f5b1c72d97ef1994d2b838d82955a74113466fbd9e9b40a5",
+      "blob": "952229d05dbd381bc84864af1b037dc00aac3793",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/replay.js",
+      "bytes": 1362,
+      "sha256": "9acbccb2df74b2fa3f1ac7d86cdf6a4093c38627734e205aabb701c99b0a518f",
+      "blob": "34e4ddf3f663798428c7d4bd9b0f42fb34c4f2e6",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/report.json",
+      "bytes": 2057,
+      "sha256": "c8a46ad85ea3eaffb2967acfb367470244fadd2ae6a3f6c6d34fdf255f1774e9",
+      "blob": "b0372b36cc864b6b23a79e397833164495c99253",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/template.html",
+      "bytes": 6267,
+      "sha256": "905e3f4c68f145b49d6582d3c8f8de77ce109917bec476dae1c86688e34dd651",
+      "blob": "58c66193b0fb485482f8e116c35c28040d502a1f",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/test-replay-ui.cjs",
+      "bytes": 3047,
+      "sha256": "e07cd7f0db5d5c74314226daf5ac6ef22aec61a4b71bbc6c29c33814e7a2f63f",
+      "blob": "9ed87c540d9750303d5e84f8606f052434450b82",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/test-replay.cjs",
+      "bytes": 2474,
+      "sha256": "8d180dd433b0f0554a39104aea215447c7ec2a669b3a0d7da308a65ed5374b9f",
+      "blob": "3b9bbc65353c4119b5913e14c4ab41ca74ac93a5",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/test-ui.cjs",
+      "bytes": 3275,
+      "sha256": "5296eb878edcb07e41f31b057a4aec530cd1cba8bd478f340739e97e3eb4f14c",
+      "blob": "3d17085f9664171c07caf23315e6bf6efd83e706",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-clocks/ui.js",
+      "bytes": 4551,
+      "sha256": "77d2b5331e82b812336ff202be7286e904f4eb1be0be0d35bf7f7dcb30759d10",
+      "blob": "b4ffd6c9ce9fbd91c520885b3767f0eec82a7ebe",
+      "dates": [
+        "2026-12-24"
+      ]
+    },
+    {
+      "path": "two-ways-across/README.md",
+      "bytes": 2786,
+      "sha256": "b79f9430ad3e16cc509e4cd8fc8fd4c5b0986717cdb4c0d210522502ce919121",
+      "blob": "59bd1ba2a165e28c4904729a425a06e05cecacd2",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "two-ways-across/build.py",
+      "bytes": 319,
+      "sha256": "0bcd5f41f44695fc970435e0efab99df5ea8fe263b509a1e48c8a89ddcd93a48",
+      "blob": "71155fca133b31c3ffe69ad987cd6c952fa3d6c4",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "two-ways-across/cards.json",
+      "bytes": 991,
+      "sha256": "13d59a5013dcb60695cc69f84974ba00fc245cf1879bd6d457d8a44d808d1e1c",
+      "blob": "48f694dc939cf5dead74c777e91f3118404503a9",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "two-ways-across/generate.py",
+      "bytes": 3841,
+      "sha256": "52698b000422980fbfa9d64e55e8d213c7f08d0c33dd995787089274a0b2e41a",
+      "blob": "bcbe6a5b9efb9427da9358dfcc96e82f0fda60e5",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "two-ways-across/model.js",
+      "bytes": 1845,
+      "sha256": "f380144f68031f7d28e9c63794f6a4478959855ff36594e22e39131fe495934b",
+      "blob": "adb1ffb197e6c9bf8c78ccfe4ce1cf6c70a3aced",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "two-ways-across/oracle.json",
+      "bytes": 29714,
+      "sha256": "3c69572530ea7020cba28d7c1014c371035b047529d8b5bc834339889f72dcb7",
+      "blob": "c177208111df9009d2541fbbac242d1009558561",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "two-ways-across/play.html",
+      "bytes": 13982,
+      "sha256": "ff074e6090b669e9effd31cc62c887441cbc3bc7c4c3b705aa70ad19c4fcdcdc",
+      "blob": "8a25fd71cdb58a6be48cc05e715e7fea5e928111",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "two-ways-across/template.html",
+      "bytes": 4943,
+      "sha256": "93c2670f48cf1d388e705143cc939f13d67594bc170ed05c27ea95ea326f7d3f",
+      "blob": "7a440965aef2aa059cecce4f0ea4d62323a92feb",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "two-ways-across/test.js",
+      "bytes": 5004,
+      "sha256": "b31920b946903e170e631cabe965cd534726d1593c035a3056a6853c0d490793",
+      "blob": "f2e57ca516597711999f5eb2ccc73ef5473e7eff",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "two-ways-across/ui.js",
+      "bytes": 6355,
+      "sha256": "c4e79b2a52864cfbdd542ac7571f6115016be2285f1d8b3303521f5588e4b595",
+      "blob": "077073ddb77354b86bd4db5c8333c1effdb35dba",
+      "dates": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "path": "umbrella-visitors/README.md",
+      "bytes": 1623,
+      "sha256": "55acd3d57dda7df536664044412926f4991ed225030661a016440d42e028250d",
+      "blob": "3c18b72b3f5f7a14d6cab779ed84b212225282ed",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "umbrella-visitors/build.py",
+      "bytes": 378,
+      "sha256": "11accfbcc67e564061a1d856cbb6a1e7df3a4294f20d0f83d7a17fbddcc567fa",
+      "blob": "5fd55a910a23c48135ad9bc93dc729c381e52e75",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "umbrella-visitors/levels.json",
+      "bytes": 183,
+      "sha256": "b8341b181ce197c0971548ef2b71a53c2c06378f6475f0e06efe7df24f46f152",
+      "blob": "fa852aec302f8a447934c151bc4572b7fc988f82",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "umbrella-visitors/model.js",
+      "bytes": 1861,
+      "sha256": "f6e7dcbe775a6fa5863c05741d6a34edc493ee080c924cb8df439e511192443c",
+      "blob": "c31445f7ca2874c240fa27ba89a4066062c83493",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "umbrella-visitors/oracle.json",
+      "bytes": 106218,
+      "sha256": "45c9392c11e74fef0d1b1de8059cb493e02cf7b6ecdd8357ab7e90692421ba5a",
+      "blob": "ca01aaa587c2203e817662c751fa31b99f1c3dfb",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "umbrella-visitors/oracle.py",
+      "bytes": 842,
+      "sha256": "23479d7360f840e4e8e61ad05f9954bfe46a97ab159c6340e5f1ecc4d7b3829b",
+      "blob": "7d4d0e834216e8b86e11d7beb41f60bc3becdcd4",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "umbrella-visitors/play.html",
+      "bytes": 41707,
+      "sha256": "683dda521d94d7f5fa8d4ac7c54d252e16421bc8422cae47dcbd02c6c0d08a44",
+      "blob": "311eaebd5e979c967fb8f2e68d1b404027a93fba",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "umbrella-visitors/pond.png",
+      "bytes": 23269,
+      "sha256": "e085aad376be34c3073cb00c029f7a62e22e77a0549965734ba0ce6566b2c0f8",
+      "blob": "30c04090244e3fa286572e8a0cea4fc2f1f48272",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "umbrella-visitors/solver.py",
+      "bytes": 2610,
+      "sha256": "a1e767e2b1bd1e923bb6a23e2b32d99c4a3ae1b7afee0a0d0daca990019dd58b",
+      "blob": "e10d0cec668f3ba447632cad06e8fda9e4f27928",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "umbrella-visitors/template.html",
+      "bytes": 4685,
+      "sha256": "ec48641761199e4fe2cd8a95b0fe0dd59eb496d77d936c0c636e4229d878cbf8",
+      "blob": "6712a853f9ee7daccd559ed6ed2063f01244fdf2",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "umbrella-visitors/test.js",
+      "bytes": 3783,
+      "sha256": "966d435a4b0fa5838c09903bfaffe5224145d7bf336e278152ced62ae472c1c5",
+      "blob": "6726ff56bda0e7b5ba47681f28d04857df77b1ed",
+      "dates": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "path": "umbrella-visitors/ui.js",
+      "bytes": 3971,
+      "sha256": "06bd472b32a6ac43282db5bb0e53b8276ec36d79852479688a92446cfd49cb63",
+      "blob": "28f64fa6dc7c8457275bb40e82c36b56679e429c",
+      "dates": [
+        "2026-12-28"
+      ]
+    }
+  ]
+}

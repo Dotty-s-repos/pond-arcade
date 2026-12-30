@@ -1,0 +1,20 @@
+[
+  {
+    "name": "First service",
+    "capacity": 3,
+    "reachable": 240,
+    "diameter_from_goal": 14,
+    "shortest": 5,
+    "shortest_routes": 1,
+    "unique_states": 107
+  },
+  {
+    "name": "Closing time",
+    "capacity": 4,
+    "reachable": 2700,
+    "diameter_from_goal": 22,
+    "shortest": 20,
+    "shortest_routes": 1,
+    "unique_states": 812
+  }
+]

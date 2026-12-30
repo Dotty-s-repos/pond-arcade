@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orchard Ambassador</title>
+<style>
+:root{color-scheme:light;--ink:#283e34;--paper:#fff9e4;--moss:#2d634d;--border:#b9c4a7;--gold:#934c15;--mist:#e9efe1}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#dbe5d8;font:1rem/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:1rem}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.13;margin:0 0 .5rem}h1{font-size:clamp(2rem,6vw,3.5rem);color:#fdf6db}h2{font-size:1.65rem}p{margin:.4rem 0 .8rem}header{background:linear-gradient(130deg,#2c5c48,#344936);color:#f4f8dc;border-radius:24px;padding:clamp(1rem,4vw,2rem);box-shadow:0 4px 0 #8a9b7d}header p{max-width:46ch}
+.eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750}fieldset{min-width:0;border:1px solid var(--border);border-radius:16px;margin:.8rem 0;padding:.8rem;background:var(--paper)}legend{font-weight:750;padding:0 .4rem}
+button,select{font:inherit;color:inherit;min-height:44px;background:#fffdf1;border:1px solid #77917d;border-radius:11px;padding:.5rem .7rem;cursor:pointer}button:hover:not(:disabled){background:#e5efd9}button:disabled{opacity:.48;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #824400;outline-offset:3px}button[aria-pressed=true]{border:2px solid var(--moss);background:#cde4bf;font-weight:750}
+.primary{background:#2d634d;color:white;font-weight:bold;border-color:#2d634d}.primary:hover:not(:disabled){background:#1b4836}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1rem;margin-top:1.2rem}.card{background:var(--paper);border-radius:20px;padding:1rem;border:1px solid #b9c4a7;box-shadow:0 4px 0 #b1c1a8}.creature{display:block;width:100%;max-height:220px;background:#edf2dd;border-radius:16px;border:1px solid var(--border)}.choices,.buttons,.nesttabs{display:flex;flex-wrap:wrap;gap:.45rem}.choices label{flex:1;min-width:75px}.choices select{display:block;width:100%;margin:.2rem 0}.nesttabs button{flex:1;min-width:92px;text-align:left}.nesttabs small{display:block;font-weight:400}.nesttabs button[aria-pressed=true]{font-weight:bold}
+.progress{margin:1rem 0;padding:.7rem;border:1px solid #94a889;border-radius:12px;background:#e8efdf}.meter{height:13px;background:#becbb5;overflow:hidden;border-radius:50px}.meter span{display:block;height:100%;width:0;background:#2d634d}.acts button{flex:1;min-width:85px}.acts button b,.acts button span{display:block}.acts button span{font-size:.82rem}.trail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin:.8rem 0}.trail div{background:#edf0db;border:1px dashed #9aac88;border-radius:13px;padding:.5rem .25rem;text-align:center;min-height:84px;font-size:.85rem}.trail b{display:block;font-size:1.05rem}.trail small{display:block}.trail .filled{border-style:solid;background:#e5edd3}.status{min-height:3rem;font-weight:700}.hint{padding:.5rem;border:1px solid var(--border);border-radius:10px;margin:.4rem 0}details{margin:.9rem 0}summary{cursor:pointer;font-weight:bold;min-height:38px;display:list-item;padding:.3rem}footer{margin:1rem 0;text-align:center;font-size:.85rem}#budget{font-weight:700}#budget.bad{color:#8b341a}#overall{margin:.6rem 0}#draft-note{font-size:.85rem}.muted{font-size:.85rem}.rule{border-left:3px solid #947048;padding-left:.7rem}#game-status{position:relative}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.card{padding:.8rem}.trail div{padding:.35rem .15rem}main{padding:.65rem}header{border-radius:16px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">Three nests · eight trait points · four gestures</div><h1>Orchard Ambassador</h1><p>Shape a little traveler. Welcome three woodland neighbors, without a single fight. A splendid hoot alone won't impress everybody.</p></header>
+<fieldset><legend>Choose the occasion (progress kept separately)</legend><div id="cards" class="buttons"><button id="card0">Everyone</button><button id="card1">Terrace festival</button><button id="card2">Hollow procession</button></div><p id="overall"></p><button id="fresh">Restart this occasion</button></fieldset>
+<div class="grid">
+<section class="card" aria-labelledby="build-title">
+<h2 id="build-title">Shape your traveler</h2>
+<svg class="creature" viewBox="0 0 340 220" role="img" aria-labelledby="creature-title">
+<title id="creature-title">Round little green traveler with a feather crest, webbed feet and bow-shaped collar.</title>
+<rect width="340" height="220" fill="#edf2dd"/><path d="M0 170 Q90 142 173 167 T340 155V220H0Z" fill="#c5d6a7"/><circle cx="286" cy="36" r="18" fill="#f3cd75"/><path d="M24 180q-3-22 9-33m-9 33q-12-16-18-17m292 23q-7-18 5-34m-5 34q19-15 23-14" fill="none" stroke="#6b9168" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="170" cy="195" rx="99" ry="11" fill="#9eae87"/>
+<g fill="#749c5c" stroke="#3c6447" stroke-width="3"><path id="footL" d="M104 157q-40 11-41 26l24 4-2 10 23-5 17-20Z"/><path id="footR" d="M236 157q40 11 41 26l-24 4 2 10-23-5-17-20Z"/></g>
+<g id="crest" fill="#b39a53" stroke="#71562c" stroke-width="2.5" stroke-linejoin="round"></g>
+<path d="M101 125q-16-37 7-56 22-18 46 1 18-7 32 0 24-19 46-1 23 19 7 56 8 62-69 62t-69-62" fill="#8bb576" stroke="#3c6447" stroke-width="3.5"/>
+<ellipse cx="170" cy="152" rx="41" ry="29" fill="#ded6a4"/>
+<g fill="#f8f1d7" stroke="#3c6447" stroke-width="2.5"><ellipse cx="130" cy="94" rx="21" ry="24"/><ellipse cx="210" cy="94" rx="21" ry="24"/></g>
+<g fill="#283e34"><ellipse cx="135" cy="98" rx="8" ry="12"/><ellipse cx="205" cy="98" rx="8" ry="12"/></g><g fill="#fff"><circle cx="138" cy="92" r="3"/><circle cx="208" cy="92" r="3"/></g>
+<path d="M155 120q15 16 30 0" fill="none" stroke="#35523d" stroke-width="3" stroke-linecap="round"/>
+<g id="collar" fill="#d19262" stroke="#8d4f29" stroke-width="2.5"><path d="M169 147 139 136 140 161 169 151 200 162 201 136Z"/><circle cx="170" cy="149" r="7"/></g>
+<g fill="#dfaa7e"><ellipse cx="114" cy="118" rx="9" ry="4"/><ellipse cx="226" cy="118" rx="9" ry="4"/></g>
+</svg>
+<p id="committed" class="eyebrow"></p>
+<div class="choices"><label>Hoot<select id="trait0"></select></label><label>Hop<select id="trait1"></select></label><label>Bow<select id="trait2"></select></label></div>
+<p id="budget"></p><button class="primary" id="apply">Apply new build and clear this occasion's performances</button>
+<p id="draft-note"></p>
+<details><summary>Rules of the orchard</summary><div class="rule">Each occasion has a fresh traveler and three nests. Spend exactly eight points (1–5 per trait). A gesture earns your trait × that nest's preference. Repeat a gesture immediately and its base value is halved, rounded down. The first use of each gesture at a nest earns 3 extra points. After exactly four gestures, match or exceed that nest’s welcome target. All three nests must welcome the same build. Visits don't spend trait points.</div></details>
+</section>
+<section class="card" aria-labelledby="visit-title">
+<h2 id="visit-title">Visit the nests</h2>
+<div class="nesttabs" id="nests"><button id="nest0">Reedbank</button><button id="nest1">Fern Terrace</button><button id="nest2">Pebble Hollow</button></div>
+<h3 id="nest-title" style="margin-top:1rem"></h3><p id="nest-line"></p><p id="weights" class="muted"></p>
+<div class="progress"><strong id="points"></strong><div id="meter" class="meter" aria-hidden="true"><span id="bar"></span></div><p id="turns" class="muted"></p></div>
+<div class="trail" id="trail" aria-label="Four-gesture record"></div>
+<div class="buttons acts"><button id="act0"><b>Hoot</b><span id="gain0"></span></button><button id="act1"><b>Hop</b><span id="gain1"></span></button><button id="act2"><b>Bow</b><span id="gain2"></span></button></div>
+<p class="status" id="game-status" role="status" aria-live="polite"></p>
+<div class="buttons"><button id="undo">Undo last gesture</button><button id="retry">Retry this nest</button><button id="hint" aria-expanded="false" aria-controls="hinttext">Show best possible score</button></div>
+<div id="hinttext" class="hint" hidden></div>
+</section>
+</div><footer>Original silent tabletop-style puzzle · local only · no saved profile, timer, or score submission.</footer></main>
+<script>(function(root){
+'use strict';
+const actions=['Hoot','Hop','Bow'];
+const nests=[
+ {name:'Reedbank',creature:'Wrenfrogs',weights:[3,2,1],color:'#6d9170',line:'They value a clear call, then lively feet.'},
+ {name:'Fern Terrace',creature:'Mossmoths',weights:[1,3,2],color:'#a18454',line:'They prefer a nimble hop and a courteous bow.'},
+ {name:'Pebble Hollow',creature:'Roundlarks',weights:[2,1,3],color:'#727eaa',line:'A bow speaks louder than a bounce here.'}
+];
+const cards=[
+ {name:'A Welcome for Everyone',targets:[34,34,30]},
+ {name:'The Terrace Festival',targets:[30,42,31]},
+ {name:'The Hollow Procession',targets:[26,38,45]}
+];
+const newBuild=()=>[4,2,2];
+function validBuild(b){return Array.isArray(b)&&b.length===3&&b.every(n=>Number.isInteger(n)&&n>=1&&n<=5)&&b.reduce((a,c)=>a+c,0)===8}
+const builds=[];for(let a=1;a<=5;a++)for(let b=1;b<=5;b++)for(let c=1;c<=5;c++)if(validBuild([a,b,c]))builds.push([a,b,c]);
+function validPath(p){return Array.isArray(p)&&p.length<=4&&p.every(a=>Number.isInteger(a)&&a>=0&&a<3)}
+function breakdown(b,n,p){
+ if(!validBuild(b)||!nests[n]||!validPath(p))throw Error('Invalid performance');
+ let used=new Set(),score=0;
+ return p.map((a,i)=>{
+ const base=b[a]*nests[n].weights[a],repeat=i>0&&p[i-1]===a,novelty=used.has(a)?0:3;
+ const earned=(repeat?Math.floor(base/2):base)+novelty;used.add(a);score+=earned;
+ return {action:a,base,repeat,novelty,earned,score};
+ });
+}
+function total(b,n,p){return breakdown(b,n,p).at(-1)?.score??0}
+function completePaths(prefix=[]){
+ if(!validPath(prefix))throw Error('Invalid phrase');
+ if(prefix.length===4)return [prefix.slice()];
+ return [0,1,2].flatMap(a=>completePaths([...prefix,a]));
+}
+function best(b,n,p=[]){return Math.max(...completePaths(p).map(q=>total(b,n,q)))}
+function canUnite(b,card){return nests.every((_,n)=>best(b,n)>=cards[card].targets[n])}
+function newState(){return {card:0,nest:0,plans:cards.map(()=>({build:newBuild(),paths:[[],[],[]]}))}}
+function reduce(s,m){
+ if(!m||typeof m!=='object')return s;
+ if(m.type==='card'&&Number.isInteger(m.card)&&cards[m.card])return m.card===s.card?s:{...s,card:m.card,nest:0};
+ if(m.type==='nest'&&Number.isInteger(m.nest)&&nests[m.nest])return m.nest===s.nest?s:{...s,nest:m.nest};
+ const plan=s.plans[s.card],p=plan.paths[s.nest];let next;
+ if(m.type==='build'&&validBuild(m.build)){
+ if(plan.build.every((x,i)=>x===m.build[i]))return s;
+ next={build:m.build.slice(),paths:[[],[],[]]};
+ }else if(m.type==='fresh'){next={build:newBuild(),paths:[[],[],[]]};}
+ else {
+  let q;
+  if(m.type==='move'&&p.length<4&&Number.isInteger(m.action)&&actions[m.action])q=[...p,m.action];
+  else if(m.type==='undo'&&p.length)q=p.slice(0,-1);
+  else if(m.type==='retry'&&p.length)q=[];
+  else return s;
+  next={...plan,paths:plan.paths.map((x,n)=>n===s.nest?q:x)};
+ }
+ return {...s,plans:s.plans.map((x,i)=>i===s.card?next:x)};
+}
+function status(s,n=s.nest){const plan=s.plans[s.card],p=plan.paths[n],score=total(plan.build,n,p),target=cards[s.card].targets[n];
+ return {score,target,turns:p.length,allied:p.length===4&&score>=target,finished:p.length===4};}
+const api={actions,nests,cards,builds,validBuild,validPath,breakdown,total,completePaths,best,canUnite,newState,reduce,status};
+if(typeof module==='object')module.exports=api;else root.Orchard=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script>
+<script>(()=>{
+'use strict';
+const M=Orchard,$=id=>document.getElementById(id);
+let state=M.newState(),draft=state.plans[0].build.slice(),hint=false;
+const plan=()=>state.plans[state.card],path=()=>plan().paths[state.nest];
+const same=(a,b)=>a.every((x,i)=>x===b[i]);
+const setText=(id,x)=>{$(id).textContent=x;};
+const say=s=>setText('game-status',s);
+function render(){
+ const p=plan(),b=p.build,pathNow=path(),n=state.nest,s=M.status(state),c=M.cards[state.card];
+ for(let i=0;i<3;i++){
+  $('card'+i).setAttribute('aria-pressed',String(i===state.card));
+  $('trait'+i).value=String(draft[i]);
+  const st=M.status(state,i),el=$('nest'+i);
+  el.setAttribute('aria-pressed',String(i===n));
+  el.innerHTML='<b>'+M.nests[i].name+'</b><small>'+ (st.allied?'Welcomed':st.turns===4?'Try again':st.turns+'/4 gestures')+'</small>';
+ }
+ const allies=M.nests.filter((_,i)=>M.status(state,i).allied).length;
+ setText('overall',c.name+' · '+allies+'/3 nests welcomed'+(allies===3?' — Orchard ambassador!':''));
+ setText('committed','Current traveler: Hoot '+b[0]+' · Hop '+b[1]+' · Bow '+b[2]);
+ $('creature-title').textContent='Green traveler. Hoot '+b[0]+', Hop '+b[1]+', Bow '+b[2]+'. Feather count, foot spread and collar size illustrate the traits.';
+ $('crest').innerHTML=Array.from({length:b[0]},(_,i)=>{
+ let x=170+(i-(b[0]-1)/2)*12,y=41-Math.abs(x-170)*.25;
+ return '<path d="M'+(x-7)+' 72 Q'+(x-18)+' '+(y+6)+' '+x+' '+(y-12)+' Q'+(x+20)+' '+(y+10)+' '+(x+7)+' 75Z"/>';
+ }).join('');
+ $('footL').setAttribute('transform','translate('+(-4*(b[1]-1))+' 0)');
+ $('footR').setAttribute('transform','translate('+(4*(b[1]-1))+' 0)');
+ $('collar').setAttribute('transform','translate(170 149) scale('+(0.65+0.12*b[2])+') translate(-170 -149)');
+ const budget=draft.reduce((a,x)=>a+x,0),valid=M.validBuild(draft),changed=!same(b,draft);
+ setText('budget',budget+'/8 trait points'+(valid?'':' — '+(budget>8?'remove ':'add ')+Math.abs(8-budget)));
+ $('budget').className=valid?'':'bad';
+ $('apply').disabled=!valid||!changed;
+ setText('draft-note',changed?'Draft only; current visits still use the committed traveler. Applying clears all three performances for this occasion.':'Your current build is ready; visit any nest.');
+ setText('nest-title',M.nests[n].name+' · '+M.nests[n].creature);
+ setText('nest-line',M.nests[n].line);
+ setText('weights','Preferences: '+M.actions.map((a,i)=>a+' ×'+M.nests[n].weights[i]).join(' · '));
+ setText('points',s.score+' / '+s.target+' welcome points');
+ $('bar').style.width=Math.min(100,100*s.score/s.target)+'%';
+ setText('turns',s.turns+'/4 gestures used'+(s.finished?(s.allied?' · Welcomed!':' · Not quite'):''));
+ const steps=M.breakdown(b,n,pathNow);
+ $('trail').innerHTML=Array.from({length:4},(_,i)=>{
+ let t=steps[i];
+ return t?'<div class="filled"><b>'+M.actions[t.action]+'</b>+'+t.earned+' points<small>'+(t.repeat?'Repeat penalty':'Full strength')+(t.novelty?' · new +3':'')+'</small></div>':'<div>Gesture '+(i+1)+'<small>Empty</small></div>';
+ }).join('');
+ for(let i=0;i<3;i++){
+  $('act'+i).disabled=s.finished;
+  const step=s.finished?null:M.breakdown(b,n,[...pathNow,i]).at(-1);
+  setText('gain'+i,step?'+'+step.earned+(step.repeat?' (repeat)':''):'Visit done');
+ }
+ $('undo').disabled=!pathNow.length;$('retry').disabled=!pathNow.length;
+ $('hint').setAttribute('aria-expanded',String(hint));setText('hint',hint?'Hide best score':'Show best possible score');$('hinttext').hidden=!hint;
+ if(hint){const best=M.best(b,n,pathNow),full=M.best(b,n);setText('hinttext','Best from here: '+best+'. Best with this build after a retry: '+full+'. '+(best>=s.target?'This visit can still reach its target.':full>=s.target?'Undo or retry to find a better sequence.':'This build cannot reach this nest’s target.'));}
+}
+function focusFollowing(){const index=M.status(state).finished?'undo':'act0';$(index).focus()}
+for(let i=0;i<3;i++){
+ $('trait'+i).innerHTML=Array.from({length:5},(_,j)=>'<option value="'+(j+1)+'">'+(j+1)+'</option>').join('');
+ $('trait'+i).addEventListener('change',()=>{draft[i]=Number($('trait'+i).value);render()});
+ $('card'+i).addEventListener('click',()=>{const next=M.reduce(state,{type:'card',card:i});if(next!==state){state=next;draft=plan().build.slice();hint=false;render();say('Opened '+M.cards[i].name+'. Its own progress is restored.')}});
+ $('nest'+i).addEventListener('click',()=>{state=M.reduce(state,{type:'nest',nest:i});hint=false;render();say('Visiting '+M.nests[i].name+'.')});
+ $('act'+i).addEventListener('click',()=>{const next=M.reduce(state,{type:'move',action:i});if(next===state)return;state=next;const t=M.breakdown(plan().build,state.nest,path()).at(-1),s=M.status(state);render();say(M.actions[i]+' earned '+t.earned+' points. '+(s.finished?(s.allied?'The nest welcomes you!':'Try again or adjust the traveler.'):'Choose another gesture.'));if(s.finished)$('undo').focus()});
+}
+$('apply').addEventListener('click',()=>{const next=M.reduce(state,{type:'build',build:draft});if(next===state)return;state=next;hint=false;render();say('New traveler committed. All three performances cleared.');$('nest'+state.nest).focus()});
+$('undo').addEventListener('click',()=>{state=M.reduce(state,{type:'undo'});render();say('Last gesture undone.');if($('undo').disabled)focusFollowing()});
+$('retry').addEventListener('click',()=>{state=M.reduce(state,{type:'retry'});render();say('This nest is ready for a fresh visit.');focusFollowing()});
+$('fresh').addEventListener('click',()=>{state=M.reduce(state,{type:'fresh'});draft=plan().build.slice();hint=false;render();say('This occasion restarted. The other two retain their progress.');$('trait0').focus()});
+$('hint').addEventListener('click',()=>{hint=!hint;render()});
+render();say('Choose a nest or change the traveler.');
+})();
+</script>
+</body></html>

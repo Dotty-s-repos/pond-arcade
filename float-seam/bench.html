@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Float at the Seam</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eae4d8;color:#273d37;font:16px/1.5 system-ui,sans-serif}main{max-width:1030px;margin:auto;padding:clamp(14px,4vw,36px)}h1{font:clamp(2.3rem,5vw,3.4rem)/1.12 Georgia,serif;margin:.2em 0}h2{font-size:1.2em;margin:.1em 0}.kicker{color:#8b582d;font-size:.8rem;text-transform:uppercase;font-weight:bold;letter-spacing:.17em}.lede{max-width:65ch}.panel{background:#fffdf5;border:1px solid #c9c5b6;border-radius:16px;padding:18px;min-width:0}.layout{display:grid;grid-template-columns:minmax(250px,1fr) minmax(250px,1fr);gap:14px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}button,select{font:inherit;color:#273d37;background:#faf7ee;border:1px solid #a4b2a2;min-height:44px;padding:.5em .7em;border-radius:7px}button:disabled{opacity:.6}button:focus-visible,select:focus-visible{outline:3px solid #9b561f;outline-offset:3px;z-index:2}button:not(:disabled):hover{background:#f0e0b8}.tie{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-width:320px;margin:auto}.cell{aspect-ratio:1;min-width:0;min-height:44px;padding:0;font-size:1.06em;font-weight:800;position:relative}.warp{background:#35776f;color:white}.weft{background:#ecd08d;color:#3e3824}.cell small{font-size:.67em;display:block}.cell:disabled{opacity:1;box-shadow:inset 0 0 0 3px #473f2f;cursor:default}.cell.warp:not(:disabled):hover{background:#285f59}.cell.weft:not(:disabled):hover{background:#dfb65f}.preview{display:grid;grid-template-columns:repeat(8,1fr);max-width:410px;margin:12px auto;gap:1px;background:#9baba0;padding:2px;border-radius:8px;overflow:hidden}.thread{aspect-ratio:1;display:grid;place-content:center;position:relative;font-size:clamp(.7rem,2vw,1rem);font-weight:700}.thread.warp{background:repeating-linear-gradient(90deg,#367b72 0 35%,#428a7f 35% 65%,#367b72 65% 100%)}.thread.weft{background:repeating-linear-gradient(0deg,#e7c678 0 35%,#f0d796 35% 65%,#e7c678 65% 100%)}.thread.cutR{border-right:3px dashed #2d3e34}.thread.cutB{border-bottom:3px dashed #2d3e34}.thread.mark{box-shadow:inset 0 0 0 3px #a02f23;z-index:1}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.metric{background:#e7e9db;padding:9px;border-radius:9px;font-size:.85em}.metric strong{display:block;line-height:1.2;font-size:1.8em;color:#284d44}.status{padding:10px;border-radius:8px;background:#e7e9db;font-weight:700}.done{background:#d1e9c8}.small{color:#4c6257;font-size:.91em}.legend{display:flex;gap:12px;flex-wrap:wrap}.legend span{display:inline-block;padding:2px 6px;border-radius:4px}.hist{font-size:.91em;border-collapse:collapse;width:100%}.hist th,.hist td{padding:.35em;border-bottom:1px solid #d7d6c5;text-align:left}.hist td:last-child{text-align:right}.hist th:last-child{text-align:right}details{margin-top:14px}summary{font-weight:bold;cursor:pointer}.bar{display:inline-block;height:.6em;background:#6a9180;width:var(--w);min-width:1px;margin:0 4px}.seam{color:#a02f23;font-weight:800}@media(max-width:700px){.layout{grid-template-columns:1fr}.cell{max-height:80px}}
+</style><main><div class="kicker">A little textile lab</div><h1>The Float at the Seam</h1><p class="lede">A four-by-four sample can look pleasantly tight, then a yarn float crosses the invisible join when the repeat is woven. Edit the tie-up and look beyond the edge.</p>
+<div class="toolbar"><label for="card">Pattern card</label><select id="card"><option value="0">Free swatch</option><option value="1">1 · Tight crossing</option><option value="2">2 · Basket patch</option><option value="3">3 · Hidden join</option></select><button id="undo">Undo</button><button id="reset">Reset card</button><button id="example">Load seam example</button></div>
+<div class="layout"><section class="panel"><h2>Four shafts · four picks</h2><p id="goal"></p><div id="tie" class="tie" role="group" aria-label="Tie-up. Four treadles by four shafts"></div><p class="small">Rows are picks (treadles 1–4), columns are shafts 1–4, each repeated in order. Each cell toggles which yarn is on top. Locked cells are labeled and cannot be changed.</p><p class="legend"><span class="warp">W = warp up</span><span class="weft">F = weft up</span></p></section>
+<section class="panel"><h2>Same swatch, repeated</h2><div id="preview" class="preview" aria-hidden="true"></div><p class="small">Dashed lines divide the four copies. Red outlines identify one longest repeated float, including any part over the seam.</p><div class="metrics"><div class="metric">Warp-up cells<strong id="total"></strong></div><div class="metric">Cut maximum<strong id="finite"></strong></div><div class="metric">Repeat maximum<strong id="repeat"></strong></div></div><p id="witness" class="small"></p><p id="status" class="status" role="status"></p></section></div>
+<details><summary>What was counted?</summary><p>Warp yarn runs vertically over successive wefts, so count contiguous W cells in each column. Weft yarn runs horizontally over successive warps, so count F cells in each row. A cut sample stops at an edge; a repeat continues cyclically. If a whole direction-line is one top-yarn color, its repeated run never ends. This simple discrete model ignores actual yarn thickness, tension, fiber and finishing.</p><h2>All patterns with eight warp-up cells</h2><table class="hist"><thead><tr><th>Cut / repeat max</th><th>Pattern count</th></tr></thead><tbody id="hist"></tbody></table><p class="small">Exact census of 12,870 arrangements of eight W and eight F; these are labeled 4×4 patterns, not counts modulo symmetry.</p></details>
+</main><script>(function(root){
+"use strict";
+const N=4;
+function grid(mask){return Array.from({length:4},(_,r)=>Array.from({length:4},(_,c)=>(mask>>(r*4+c))&1))}
+function run(line,bit,wrap){
+ let best=0,current=0,start=0,which=0;const n=line.length;
+ if(wrap&&line.every(x=>x===bit))return {length:Infinity,start:0};
+ for(let t=0;t<(wrap?2*n:n);t++){if(line[t%n]===bit){if(!current)start=t;current++;if(current>best){best=current;which=start%n}}else current=0;}
+ return {length:best,start:which};
+}
+function metrics(mask){
+ const g=grid(mask);let finite=0,repeat=0,witness=null,total=0;
+ for(const r of g)for(const x of r)total+=x;
+ for(let i=0;i<4;i++)for(const [direction,line,bit] of [["weft",g[i],0],["warp",g.map(r=>r[i]),1]]){
+  const f=run(line,bit,false),p=run(line,bit,true);finite=Math.max(finite,f.length);
+  if(p.length>repeat){repeat=p.length;witness={direction,line:i,start:p.start,length:p.length}}
+ }
+ return {finite,repeat,total,witness};
+}
+function matches(mask,pins){return pins.every(([i,v])=>((mask>>i)&1)===v)}
+const api={grid,run,metrics,matches};if(typeof module!=="undefined")module.exports=api;else root.FloatSeam=api;
+})(globalThis);
+</script><script>(function(root){
+const cards=[
+ {id:"free",name:"Free swatch",pins:[],initial:8799,desc:"Explore any four-by-four repeat, and notice when a yarn float crosses the join."},
+ {id:"tight",name:"1 · Tight crossing",pins:[[0,0]],initial:0,finite:1,repeat:1,example:23130,desc:"Use eight warp-up cells. Keep every continuous float at length 1, including the join."},
+ {id:"basket",name:"2 · Basket patch",pins:[[0,0],[1,0],[4,0],[5,0]],initial:0,repeat:2,example:13260,desc:"Eight warp-up cells, fixed upper-left patch, and no repeated float longer than two."},
+ {id:"seam",name:"3 · Hidden join",pins:[[0,1],[1,1],[2,1],[3,1],[4,1]],initial:31,finite:2,repeat:3,example:8799,desc:"Eight warp-up cells and a cut-swatch float limit of two. The repeated limit is three; find the hidden crossing."}
+];
+function solved(F,mask,card){const a=F.metrics(mask);return card.id!=="free"&&F.matches(mask,card.pins)&&a.total===8&&(card.finite===undefined||a.finite<=card.finite)&&a.repeat<=card.repeat;}
+const api={cards,solved};if(typeof module!=="undefined")module.exports=api;else root.FloatCards=api;
+})(globalThis)
+</script><script>"use strict";
+const F=FloatSeam,C=FloatCards,$=id=>document.getElementById(id),hist=[["1 / 1",2],["2 / 2",88],["2 / 3",1932],["3 / 3",6900],["4 / ∞",3948]];
+let index=0,history=[],mask=C.cards[0].initial;
+const bval=i=>(mask>>i)&1;
+const text=n=>Number.isFinite(n)?String(n):"∞";
+function save(next){if(mask!==next){history.push(mask);mask=next;render()}}
+function card(){return C.cards[index]}
+function choose(v){index=v;history=[];mask=card().initial;$("card").value=String(index);render()}
+function render(){
+ const q=card(),m=F.metrics(mask),g=F.grid(mask),w=m.witness;
+ $("goal").textContent=q.desc;$("undo").disabled=!history.length;
+ $("example").textContent=index?"Load example solution":"Load seam example";
+ for(let i=0;i<16;i++){const pinned=q.pins.some(([j])=>i===j),b=$("cell"+i),v=bval(i);b.className="cell "+(v?"warp":"weft");b.innerHTML=(v?"W":"F")+(pinned?"<small>Locked</small>":"");b.disabled=pinned;b.setAttribute("aria-label","Pick "+(Math.floor(i/4)+1)+", shaft "+(i%4+1)+": "+(v?"warp up":"weft up")+(pinned?", locked":"; toggle"));b.setAttribute("aria-pressed",String(!!v));}
+ function marked(r,c){if(!w)return false;let i=w.direction==="warp"?r:c,line=w.direction==="warp"?c:r;if(line!==w.line)return false;return !Number.isFinite(w.length)||i>=w.start&&i<w.start+w.length}
+ $("preview").innerHTML=Array.from({length:64},(_,i)=>{let r=Math.floor(i/8),c=i%8,v=g[r%4][c%4];return '<span class="thread '+(v?"warp":"weft")+(c===3?" cutR":"")+(r===3?" cutB":"")+(marked(r,c)?" mark":"")+'">'+(v?"W":"F")+'</span>'}).join("");
+ $("total").textContent=m.total+"/16";$("finite").textContent=text(m.finite);$("repeat").textContent=text(m.repeat);
+ $("witness").textContent=w?(w.direction==="warp"?"Warp, shaft ":"Weft, pick ")+(w.line+1)+": begins at "+(w.start+1)+", "+(!Number.isFinite(w.length)?"continues without end in a periodic repeat.":"length "+w.length+(w.start+w.length>4?", crosses the repeat seam.":", stays within one repeat.")):"No visible runs.";
+ const ok=C.solved(F,mask,q);
+ $("status").className="status"+(ok?" done":"");$("status").textContent=index?(ok?"Pattern accepted!":"Not matched yet. "+(m.total!==8?"Use exactly eight W cells.":q.finite!==undefined&&m.finite>q.finite?"The cut float is too long.":"The repeated float is too long.")):(m.repeat>m.finite?"The repeat has a longer float than the cut sample.":"Cut and repeat maximums match.");
+}
+for(let i=0;i<16;i++){let b=document.createElement("button");b.id="cell"+i;b.onclick=()=>{if(!card().pins.some(([j])=>i===j))save(mask^(1<<i))};$("tie").append(b)}
+$("card").onchange=()=>choose(Number($("card").value));$("undo").onclick=()=>{if(history.length){mask=history.pop();render()}};$("reset").onclick=()=>choose(index);$("example").onclick=()=>save(index?card().example:8799);
+$("hist").innerHTML=hist.map(([label,n])=>'<tr><td>'+label+'</td><td>'+n.toLocaleString("en-US")+'</td></tr>').join("");choose(0);
+</script></html>

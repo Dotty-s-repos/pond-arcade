@@ -1,0 +1,68 @@
+{
+  "fixtures": 19741,
+  "explicit_trees": 272153,
+  "cards": [
+    {
+      "name": "Three stamps",
+      "goal_bracketings": 1,
+      "total": 2,
+      "outcomes": {
+        "0,1": 1,
+        "2,1": 1
+      }
+    },
+    {
+      "name": "The quiet counter",
+      "goal_bracketings": 1,
+      "total": 5,
+      "outcomes": {
+        "0,2": 1,
+        "0,4": 2,
+        "0,0": 2
+      }
+    },
+    {
+      "name": "Reed at closing",
+      "goal_bracketings": 2,
+      "total": 14,
+      "outcomes": {
+        "2,3": 2,
+        "2,1": 8,
+        "1,1": 2,
+        "0,1": 2
+      }
+    },
+    {
+      "name": "No ink left",
+      "goal_bracketings": 19,
+      "total": 42,
+      "outcomes": {
+        "1,2": 16,
+        "0,0": 19,
+        "0,2": 7
+      }
+    },
+    {
+      "name": "One more envelope",
+      "goal_bracketings": 4,
+      "total": 132,
+      "outcomes": {
+        "0,0": 40,
+        "2,2": 74,
+        "2,4": 14,
+        "0,2": 4
+      }
+    },
+    {
+      "name": "Impossible invoice",
+      "goal_bracketings": 0,
+      "total": 132,
+      "outcomes": {
+        "0,0": 40,
+        "2,2": 74,
+        "2,4": 14,
+        "0,2": 4
+      }
+    }
+  ]
+}

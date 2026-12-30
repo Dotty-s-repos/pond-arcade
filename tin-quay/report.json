@@ -1,0 +1,30 @@
+{
+  "states": 66,
+  "edges": 124,
+  "finishable": 66,
+  "longest_remaining": 6,
+  "bell": {
+    "shortest": 7,
+    "routes": 1,
+    "example": [
+      "key",
+      "workshop",
+      "striker",
+      "pier",
+      "wait",
+      "bell",
+      "read"
+    ]
+  },
+  "signal": {
+    "shortest": 5,
+    "routes": 1,
+    "example": [
+      "workshop",
+      "lamp",
+      "pier",
+      "signal",
+      "read"
+    ]
+  }
+}

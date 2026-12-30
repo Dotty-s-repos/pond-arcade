@@ -1,0 +1,13 @@
+{
+  "fixtures": 6371,
+  "partialDecisions": 152904,
+  "counts": [
+    1,
+    1,
+    4,
+    20,
+    0
+  ],
+  "modelChecks": 165652,
+  "uiChecks": 7807
+}

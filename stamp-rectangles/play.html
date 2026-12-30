@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Never the Largest Stamp</title><style>
+:root{--ink:#22332b;--paper:#f8efda;--line:#9f9a88;--green:#356c55}*{box-sizing:border-box}body{margin:0;background:#d6dbca;color:var(--ink);font:16px/1.5 system-ui}main{max-width:900px;margin:auto;padding:20px}h1{font:700 clamp(2rem,7vw,3.1rem)/1 Georgia,serif;margin:10px 0}h2{font:700 1.35rem Georgia,serif;margin:5px 0 10px}p{margin:8px 0}header{border-bottom:3px double var(--ink);padding-bottom:14px}.card{background:var(--paper);border:1px solid var(--line);box-shadow:4px 4px #adb4a3;padding:16px;margin:15px 0}.layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:390px;margin:auto}.tile{aspect-ratio:1;min-height:44px;border:1px solid #757b61;background:#e6e2ca;border-radius:4px;padding:2px;font:700 1.1rem system-ui;color:var(--ink)}.tile.blank{background:#d5d6c4;border-style:dotted;color:#515949}.tile.anchor{outline:4px solid #8c4727;outline-offset:-5px;background:#ffdfa0}.tile.filled{background:var(--tone);border:2px solid #626650}.tile.largest{box-shadow:inset 0 0 0 4px #2e5944}.coord{font-size:.65em;display:block}.control{font:inherit;min-height:42px;border:1px solid #858879;background:#fffdf2;color:var(--ink);padding:6px 10px;border-radius:3px;margin:2px}.control:disabled{opacity:.55}.control.primary{background:#356c55;color:white}button:focus-visible,select:focus-visible{outline:3px solid #96481f;outline-offset:3px}label{font-weight:650}.status{min-height:3em;font-weight:650}.meta{font-size:.9em}footer{text-align:center;border-top:1px solid var(--line);padding:10px;font-size:.85em}ol{padding-left:20px}li{margin-bottom:5px}
+</style></head><body><main><header><p>DOTTY · THE STAMP DESK</p><h1>Never the Largest Stamp</h1><p>Cover a ticket with the fewest rectangular stamps. Taking the biggest one first may cost you.</p></header><section class="card"><label for="card">Ticket</label> <select class="control" id="card"></select><p id="goal"></p><div class="layout"><div><div class="grid" role="group" aria-label="Four by four ticket" id="grid"></div><p class="meta">Choose two corners of an axis-aligned rectangle. The same square twice makes a tiny stamp. Arrow keys move focus between squares; Enter or Space chooses a corner.</p></div><div><h2>Stamp counter</h2><p id="progress"></p><p id="status" role="status" class="status"></p><button class="control" id="cancel">Cancel corner</button><button class="control" id="undo">Undo stamp</button><button class="control" id="reset">Reset ticket</button><h2>Compare strategies</h2><button class="control primary" id="hint">Can I still reach the goal?</button><button class="control" id="largest">Mark one largest legal stamp</button><p id="advice" role="status"></p><ol id="used" aria-label="Placed stamps"></ol></div></div></section><footer>Exactly cover every printed cell once, no holes or overlap. All puzzles have a single best partition (ignoring stamp order). Original offline game; no network.</footer></main><script>(function(root){
+'use strict';
+const cards=[{name:'Stepped Slip',mask:126},{name:'Spool Ticket',mask:63087},{name:'Forked Window',mask:45034}];
+const pop=new Uint8Array(65536);for(let n=1;n<65536;n++)pop[n]=1+pop[n&(n-1)];
+const rects=[],by=Array.from({length:16},()=>[]);
+function mask(a,b){
+ if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0||a>15||b>15)return 0;
+ let u=Math.min(a%4,b%4),v=Math.max(a%4,b%4),r=Math.min(a>>2,b>>2),s=Math.max(a>>2,b>>2),m=0;
+ for(let y=r;y<=s;y++)for(let x=u;x<=v;x++)m|=1<<(y*4+x);return m
+}
+for(let a=0;a<16;a++)for(let b=a;b<16;b++)if(a%4<=b%4){let m=mask(a,b);rects.push(m);for(let i=0;i<16;i++)if(m&(1<<i))by[i].push(m)}
+const best=new Int8Array(65536).fill(-1),count=new Int32Array(65536),g=new Int8Array(65536).fill(-1);best[0]=g[0]=0;count[0]=1;
+function optimal(s){if(best[s]>=0)return {min:best[s],ways:count[s]};let i=31-Math.clz32(s),m=17,n=0;for(let r of by[i])if((r&s)===r){let t=optimal(s^r);if(t.min+1<m){m=t.min+1;n=t.ways}else if(t.min+1===m)n+=t.ways}best[s]=m;count[s]=n;return {min:m,ways:n}}
+function greedy(s){if(g[s]>=0)return g[s];let m=0,n=17;for(let r of rects)if((r&s)===r){let a=pop[r];if(a<m)continue;if(a>m){m=a;n=17}n=Math.min(n,1+greedy(s^r))}g[s]=n;return n}
+function placed(board,parts){let rest=board;for(let r of parts){if(!rects.includes(r)||(r&rest)!==r)throw Error('Invalid or overlapping rectangle');rest^=r}return rest}
+const api={cards,pop,rects,mask,optimal,greedy,placed};if(typeof module!=='undefined')module.exports=api;else root.StampModel=api;
+})(typeof globalThis==='undefined'?this:globalThis);
+</script><script>'use strict';
+(()=>{const M=StampModel,$=id=>document.getElementById(id),txt=(id,s)=>$(id).textContent=s;const colors=['#e8d195','#b7d7cb','#e3b9a1','#c0c8e1','#d4bbdf','#c8dba3'];let index=0,parts=[],anchor=null,mark=0,tiles=[];
+const current=()=>M.cards[index],coord=i=>'row '+(1+(i>>2))+', column '+(1+(i%4)),rest=()=>M.placed(current().mask,parts);
+function describe(m){let cells=[];for(let i=0;i<16;i++)if(m&(1<<i))cells.push(i);return coord(cells[0])+' to '+coord(cells.at(-1))+' ('+cells.length+' cells)'}
+function render(){
+ let b=current().mask,r=rest(),target=M.optimal(b).min;txt('goal',M.pop[b]+' cells. Cover with '+target+' stamps or fewer.');
+ txt('progress',parts.length+' stamps placed; '+M.pop[r]+' uncovered cells.');$('undo').disabled=parts.length===0;$('cancel').disabled=anchor===null;$('largest').disabled=r===0;
+ tiles.forEach((e,i)=>{let p=parts.findIndex(r=>r&(1<<i)),active=b&(1<<i);e.className='tile '+(!active?'blank':p>=0?'filled':anchor===i?'anchor':'')+(mark&(1<<i)?' largest':'');e.style.setProperty('--tone',p>=0?colors[p%colors.length]:'#e6e2ca');
+ e.setAttribute('aria-label',coord(i)+', '+(!active?'blank':p>=0?'stamp '+(p+1):anchor===i?'selected first corner':'uncovered'));e.setAttribute('aria-pressed',String(anchor===i));e.replaceChildren();let c=document.createElement('span');c.className='coord';c.textContent=(i>>2)+1+','+(i%4+1);e.appendChild(c);let s=document.createElement('span');s.textContent=!active?'·':p>=0?String(p+1):anchor===i?'◇':'□';e.appendChild(s)});
+ $('used').replaceChildren();parts.forEach((m,i)=>{let li=document.createElement('li');li.textContent='Stamp '+(i+1)+': '+describe(m);$('used').appendChild(li)})
+}
+function choose(i){
+ mark=0;txt('advice','');let r=rest();
+ if(!r){txt('status','Ticket complete. Undo or reset to try again.');render();return}
+ if(anchor===null){if(!(r&(1<<i))){txt('status','Choose an uncovered printed cell.');render();return}anchor=i;txt('status','First corner at '+coord(i)+'. Choose second corner.');render();return}
+ let m=M.mask(anchor,i);if((r&m)!==m){txt('status','That stamp crosses a blank or covered cell. First corner retained.');render();return}
+ parts.push(m);anchor=null;let left=rest(),target=M.optimal(current().mask).min;
+ txt('status',left?'Placed stamp '+parts.length+': '+describe(m)+'.':parts.length===target?'Perfect cover! Exactly '+target+' stamps.':'Ticket covered in '+parts.length+' stamps; best is '+target+'.');render();
+}
+function reset(){parts=[];anchor=null;mark=0;txt('status','Choose the first corner of your first stamp.');txt('advice','');render()}
+ M.cards.forEach((c,i)=>{let o=document.createElement('option');o.value=String(i);o.textContent=c.name;$('card').appendChild(o)});$('card').addEventListener('change',()=>{index=Number($('card').value);reset()});
+ for(let i=0;i<16;i++){let b=document.createElement('button');b.type='button';b.addEventListener('click',()=>choose(i));b.addEventListener('keydown',e=>{let next={ArrowRight:i%4<3?i+1:i,ArrowLeft:i%4?i-1:i,ArrowDown:i<12?i+4:i,ArrowUp:i>=4?i-4:i}[e.key];if(next!==undefined){e.preventDefault();tiles[next].focus()}});tiles.push(b);$('grid').appendChild(b)}
+ $('cancel').addEventListener('click',()=>{anchor=null;mark=0;txt('status','Corner cleared.');txt('advice','');render()});
+ $('undo').addEventListener('click',()=>{if(parts.length)parts.pop();anchor=null;mark=0;txt('status','Last stamp removed.');txt('advice','');render()});
+ $('reset').addEventListener('click',reset);
+ $('hint').addEventListener('click',()=>{let v=M.optimal(rest()).min,best=M.optimal(current().mask).min;txt('advice',parts.length+v<=best?'Still possible: at least '+v+' more stamp(s).':'Not from this state: at least '+v+' more stamp(s). Undo to try another partition.');});
+ $('largest').addEventListener('click',()=>{let r=rest(),max=0;mark=0;for(let m of M.rects)if((m&r)===m&&M.pop[m]>max){max=M.pop[m];mark=m}txt('advice',mark?'Largest available stamp: '+describe(mark)+'. Even choosing the best ties, largest-first needs at least '+M.greedy(r)+' more stamp(s); unrestricted optimum is '+M.optimal(r).min+'.':'No uncovered cells.');render()});
+ reset()
+})();
+</script></body></html>

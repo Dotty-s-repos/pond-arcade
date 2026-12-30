@@ -1,0 +1,215 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Four-Axis Depot</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#162b36;color:#e9efe4;line-height:1.45}*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:20px 14px 48px}h1{font-family:Georgia,serif;color:#f7d6a0;font-size:clamp(2.2rem,6vw,3.8rem);line-height:1;margin:.2em 0}h2{font-size:1.2rem;color:#d5d9b5;margin:.6em 0}p{margin:.5em 0}header p{max-width:68ch;color:#c2d5d1}small,.hint{color:#bdd1cf}.tag{letter-spacing:.14em;text-transform:uppercase;color:#aacac8}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;margin-top:14px}.panel{padding:14px;border:1px solid #76938f;border-radius:14px;background:#223d47;min-width:0}.row,.examples,.coordinate-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:.7em 0}.row label{display:flex;align-items:center;gap:6px}.row select,button{font:inherit;min-height:44px;border:1px solid #91a6a0;background:#34535b;color:#edf1e2;border-radius:7px;padding:8px;cursor:pointer}button[aria-pressed=true]{outline:2px solid #ffdba0;outline-offset:1px}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #fff2b7;outline-offset:2px}input[type=checkbox]{width:20px;height:20px;accent-color:#dfbb81}.counts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.stat{flex:1;min-width:85px;border:1px solid #607e7c;border-radius:7px;padding:8px;color:#bed2cd;font-size:.9rem}.stat strong{display:block;font-size:1.35rem;color:#f2d69f;font-variant-numeric:tabular-nums}.gridwrap{display:grid;grid-template-columns:24px repeat(5,minmax(0,1fr));gap:4px;margin:12px 0}.gridwrap .axis{display:grid;place-items:center;font-size:.85rem;color:#b8cdc8}.rowaxis{display:grid;grid-template-rows:repeat(5,1fr);gap:5px;grid-column:1;grid-row:2}.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;grid-column:2/-1;grid-row:2}.cell{font-size:clamp(.58rem,1.6vw,.94rem);padding:2px;min-height:54px;line-height:1.15;text-align:center;overflow-wrap:anywhere;border:1px solid #6d8c88}.cell.start{background:#e5c58d;color:#263640;font-weight:800}.cell.direct{background:#497f67;color:#fff6dd;font-weight:700}.cell.reachable{background:#3d5f73;color:#e0f0ec}.cell.unreachable{background:#1b303a;color:#b2c7c7}.cell.crate{background:repeating-linear-gradient(45deg,#684943,#684943 5px,#503c3b 5px,#503c3b 10px);color:#ffe3ce}.cell.target{border:2px solid #ffdf9e}.legend{display:flex;flex-wrap:wrap;gap:6px;font-size:.84rem;color:#dae1d1}.legend span{border:1px solid #6d8c88;border-radius:4px;padding:4px 7px}.legend .one{background:#497f67}.legend .more{background:#3d5f73}.legend .none{background:#1b303a}.legend .box{background:#684943}.coord{font-family:ui-monospace,monospace;color:#f4d8a0}.result{border-left:3px solid #dbb77d;padding:10px;background:#1c343e;min-height:68px}ol{padding-left:2em}li{margin:.3em 0}li button{max-width:100%;overflow-wrap:anywhere;text-align:left}.examples button{flex:1 1 140px}.foot{color:#b8cbc5;font-size:.92rem;margin-top:18px}@media(max-width:720px){.layout{grid-template-columns:1fr}.panel{padding:10px}.cell{min-height:52px;font-size:.8rem}}@media(max-width:370px){body{padding:12px 8px}.gridwrap{grid-template-columns:18px repeat(5,minmax(0,1fr));gap:3px}.board{gap:3px}.cell{font-size:.68rem;min-height:46px}}
+</style></head><body><header><small class="tag">A coordinate field guide</small><h1>Four-Axis Depot</h1><p>One little warehouse, 625 stations. Column and row are visible; shelf and day choose another slice. Inspect how six movement rules connect the entire space, even when some of it is hidden.</p></header>
+<div class="layout"><section class="panel" aria-labelledby="settings"><h2 id="settings">1. Choose the rule</h2><div class="row"><label>Movement <select id="mode"></select></label><label><input id="crates" type="checkbox"> Eight crates</label></div><p id="mode-note" class="hint"></p>
+<div class="counts"><div class="stat">Directions<strong id="directions"></strong></div><div class="stat">One move<strong id="direct-count"></strong></div><div class="stat">Reachable, including start<strong id="reachable-count"></strong></div></div>
+<h2 id="slice-title" tabindex="-1">Shelf 0 · Day 0</h2><div class="row"><label>Shelf <select id="shelf"></select></label><label>Day <select id="day"></select></label></div>
+<div class="row"><button id="pick-source" type="button" aria-pressed="false">Set start</button><button id="pick-target" type="button" aria-pressed="true">Inspect destination</button></div><p id="pick-label" class="hint"></p>
+<div class="gridwrap"><span class="axis">↕</span><span class="axis">−2</span><span class="axis">−1</span><span class="axis">0</span><span class="axis">1</span><span class="axis">2</span><div class="rowaxis" aria-hidden="true"><span class="axis">2</span><span class="axis">1</span><span class="axis">0</span><span class="axis">−1</span><span class="axis">−2</span></div><div id="board" class="board" role="group" aria-label="Station buttons, column and row"></div></div>
+<div class="legend"><span class="one">1 move</span><span class="more">2+ moves</span><span class="none">No route</span><span class="box">Crate</span></div><p class="hint" id="slice-count"></p></section>
+<section class="panel" aria-labelledby="replay"><h2 id="replay">2. Inspect a route</h2><p>Start <strong id="start-value" class="coord"></strong></p><p>Destination <strong id="target-value" class="coord"></strong></p>
+<div class="coordinate-buttons"><button id="show-start" type="button">Show start slice</button><button id="show-target" type="button">Show destination slice</button><button id="origin" type="button">Return start to origin</button></div>
+<p class="result" id="result" role="status" aria-live="polite"></p><p id="selection-status" role="status" aria-live="polite" class="hint"></p>
+<h2>Shortest route</h2><p class="hint">Select a route stop to see its shelf and day.</p><ol id="route"></ol>
+<h2>Try these cases</h2><div class="examples"><button id="corner-bare" type="button">Corner · without crates</button><button id="corner-crate" type="button">Corner · with crates</button><button id="parity" type="button">Two-axis parity</button><button id="any-two" type="button">Two-move delivery</button></div>
+<p class="hint">Four-axis slides preserve relative parity, but even the right parity may not be enough after a crate is placed.</p></section></div>
+<p class="foot">Coordinates are (column, row, shelf, day), each −2…2. Rows increase upward. Day is just a fourth coordinate here: no time travel, captures or chess rules. Only lattice stations block slides. Keyboard: Tab to the map, arrow keys move between neighboring cells, Enter or Space selects; controls are native buttons and selects. No sounds or network.</p>
+<script>const spec={"title":"Four-Axis Depot","axes":["Column","Row","Shelf","Day"],"min":-2,"max":2,"origin":[0,0,0,0],"blockers":[[1,0,0,0],[1,1,0,0],[0,0,-1,1],[2,2,2,2],[-1,-1,-1,0],[0,0,0,-2],[1,-1,1,-1],[-2,0,2,0]],"modes":[{"id":"axis","label":"One-axis slide","support":1},{"id":"pair","label":"Two-axis slide","support":2},{"id":"triple","label":"Three-axis slide","support":3},{"id":"four","label":"Four-axis slide","support":4},{"id":"any","label":"Any diagonal or axis","support":0},{"id":"jump","label":"2 + 1 jump","support":-1}]};</script><script>/* Four-Axis Depot: a finite symmetric lattice, not a chess/timeline engine. */
+(function(root){
+"use strict";
+const key=p=>p.join(","), parse=s=>s.split(",").map(Number);
+function build(spec){
+ const points=[];
+ for(let a=spec.min;a<=spec.max;a++)for(let b=spec.min;b<=spec.max;b++)for(let c=spec.min;c<=spec.max;c++)for(let d=spec.min;d<=spec.max;d++)points.push([a,b,c,d]);
+ const inside=p=>p.length===4&&p.every(x=>Number.isInteger(x)&&x>=spec.min&&x<=spec.max);
+ const crates=new Set(spec.blockers.map(key)), empty=new Set();
+ const walls=on=>on?crates:empty;
+ function directions(mode){
+  const ds=[];
+  if(mode===-1){
+   for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(i!==j)for(const a of [-2,2])for(const b of [-1,1]){
+    const d=[0,0,0,0];d[i]=a;d[j]=b;ds.push(d);
+   }
+  }else for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++)for(let d=-1;d<=1;d++){
+   const v=[a,b,c,d],support=v.filter(x=>x!==0).length;
+   if(support&&(mode===0||support===mode))ds.push(v);
+  }
+  return ds;
+ }
+ const dirs=new Map(spec.modes.map(m=>[m.id,directions(m.support)]));
+ const modeMap=new Map(spec.modes.map(m=>[m.id,m.support]));
+ function classify(from,to,id,blocked){
+  if(!inside(from)||!inside(to))return {ok:false,why:"outside"};
+  if(blocked.has(key(from)))return {ok:false,why:"starting-crate"};
+  if(key(from)===key(to))return {ok:false,why:"same"};
+  if(blocked.has(key(to)))return {ok:false,why:"destination-crate"};
+  const delta=to.map((x,i)=>x-from[i]), mag=delta.map(Math.abs).filter(x=>x).sort((a,b)=>a-b), k=modeMap.get(id);
+  if(k===-1)return mag.length===2&&mag[0]===1&&mag[1]===2?{ok:true,via:[],why:"jump"}:{ok:false,why:"geometry"};
+  if(k===undefined||k!==0&&mag.length!==k||mag[0]!==mag[mag.length-1])return {ok:false,why:"geometry"};
+  const len=mag[0],via=[];
+  for(let n=1;n<len;n++){
+   const q=from.map((x,i)=>x+delta[i]*n/len);
+   if(blocked.has(key(q)))return {ok:false,why:"ray-blocked",block:q,via};
+   via.push(q);
+  }
+  return {ok:true,via,why:"slide"};
+ }
+ function neighbours(p,id,blocked){
+  if(!inside(p)||blocked.has(key(p)))return [];
+  const out=[],jump=modeMap.get(id)===-1;
+  for(const dir of dirs.get(id)||[]){
+   for(let n=1;n<=(jump?1:spec.max-spec.min);n++){
+    const q=p.map((x,i)=>x+n*dir[i]);
+    if(!inside(q)||blocked.has(key(q)))break;
+    out.push(q);
+   }
+  }
+  return out.sort((a,b)=>key(a).localeCompare(key(b)));
+ }
+ function search(p,id,blocked){
+  const dist=new Map(),parent=new Map(),queue=[];
+  if(inside(p)&&!blocked.has(key(p))){dist.set(key(p),0);queue.push(p);}
+  for(let i=0;i<queue.length;i++)for(const q of neighbours(queue[i],id,blocked)){
+   const k=key(q);if(dist.has(k))continue;
+   dist.set(k,dist.get(key(queue[i]))+1);parent.set(k,key(queue[i]));queue.push(q);
+  }
+  return {dist,parent};
+ }
+ function route(result,to){
+  let k=key(to);
+  if(!result.dist.has(k))return null;
+  const out=[parse(k)];
+  while(result.parent.has(k)){k=result.parent.get(k);out.push(parse(k));}
+  return out.reverse();
+ }
+ return {points,inside,walls,classify,neighbours,search,route,directions:dirs};
+}
+const api={key,parse,build};
+if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.FourAxis=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+</script><script>(function(){
+"use strict";
+const {key,build}=FourAxis, d=build(spec), get=id=>document.getElementById(id);
+const modes=get("mode"), crates=get("crates"), shelf=get("shelf"), day=get("day"), board=get("board");
+const sourceButton=get("pick-source"), targetButton=get("pick-target"), originButton=get("origin");
+const result=get("result"), routePanel=get("route"), selectionStatus=get("selection-status");
+const range=Array.from({length:spec.max-spec.min+1},(_,i)=>i+spec.min);
+const fmt=p=>"("+p.join(", ")+")";
+const same=(a,b)=>key(a)===key(b);
+let from=spec.origin.slice(),to=[2,1,-2,1],picking="target",blocked=d.walls(false),search, mode="any";
+const cells=[];
+function opt(parent,value,label){const e=document.createElement("option");e.value=String(value);e.textContent=label;parent.appendChild(e);}
+for(const m of spec.modes)opt(modes,m.id,m.label);
+for(const n of range){opt(shelf,n,String(n));opt(day,n,String(n));}
+modes.value=mode;shelf.value="0";day.value="0";
+const explain={
+ axis:"Change exactly one coordinate, by any distance.",
+ pair:"Change exactly two coordinates by the same absolute distance. Total parity stays fixed.",
+ triple:"Change exactly three coordinates by the same absolute distance.",
+ four:"Change all four coordinates by the same absolute distance. Relative parity stays fixed.",
+ any:"Change any nonempty set of coordinates by the same absolute distance.",
+ jump:"Change one coordinate by 2 and another by 1; ignore intermediate crates."
+};
+function selectPick(kind){picking=kind;sourceButton.setAttribute("aria-pressed",String(kind==="source"));targetButton.setAttribute("aria-pressed",String(kind==="target"));get("pick-label").textContent=kind==="source"?"Pick an unblocked start cell.":"Pick any station to inspect.";}
+function recompute(){blocked=d.walls(crates.checked);mode=modes.value;search=d.search(from,mode,blocked);}
+function at(i){return [cells[i].x,cells[i].y,Number(shelf.value),Number(day.value)];}
+function setSlice(p){shelf.value=String(p[2]);day.value=String(p[3]);}
+function report(p){
+ const k=key(p),isFrom=same(p,from),isTo=same(p,to),n=search.dist.get(k);
+ const type=isFrom?"start":blocked.has(k)?"crate":n===1?"direct":n!==undefined?"reachable":"unreachable";
+ const word=type==="start"?"Start":type==="crate"?"Crate":type==="direct"?"1 move":type==="reachable"?n+" moves":"No route";
+ return {type,word,isFrom,isTo};
+}
+function classifyText(c){
+ switch(c.why){
+  case "same":return "This is the start station.";
+  case "destination-crate":return "Destination is occupied by a crate.";
+  case "geometry":return "This displacement is not a single move in the selected rule.";
+  case "ray-blocked":return "Direct slide blocked by the crate at "+fmt(c.block)+".";
+  case "jump":return "A direct 2 + 1 jump is legal; intermediate crates do not matter.";
+  case "slide":return c.via.length?"Direct slide is legal through "+c.via.map(fmt).join(" and ")+".":"A one-step direct slide is legal.";
+  default:return "This is outside the available depot.";
+ }
+}
+function render(){
+ selectPick(picking);
+ get("start-value").textContent=fmt(from);get("target-value").textContent=fmt(to);
+ get("mode-note").textContent=explain[mode];
+ get("directions").textContent=String(d.directions.get(mode).length);
+ get("direct-count").textContent=String(d.neighbours(from,mode,blocked).length);
+ get("reachable-count").textContent=search.dist.size+" / "+(d.points.length-blocked.size);
+ const counts={start:0,crate:0,direct:0,reachable:0,unreachable:0};
+ for(let i=0;i<cells.length;i++){
+  const p=at(i),r=report(p),e=cells[i].e;
+  counts[r.type]++;
+  e.className="cell "+r.type+(r.isTo?" target":"");
+  e.textContent=r.word;
+  e.setAttribute("aria-label",fmt(p)+": "+r.word+(r.isTo?", selected destination":""));
+  e.setAttribute("aria-pressed",String(r.isTo));
+ }
+ get("slice-title").textContent="Shelf "+shelf.value+" · Day "+day.value;
+ get("slice-count").textContent=counts.direct+" direct, "+counts.reachable+" longer routes, "+counts.crate+" crates, "+counts.unreachable+" unreachable."+(counts.start?" Start is on this slice.":"");
+ const direct=d.classify(from,to,mode,blocked),n=search.dist.get(key(to));
+ let detail="";
+ if(n===undefined&&!blocked.has(key(to))){
+  const parity=p=>p.reduce((sum,x)=>sum+x,0)&1;
+  const relative=p=>p.slice(1).map(x=>(x-p[0])&1).join("");
+  if(mode==="pair"&&parity(from)!==parity(to))detail=" These stations have different total parity.";
+  if(mode==="four"){
+   detail=relative(from)!==relative(to)?" Their relative parity signatures differ.":" Their relative parity signatures match, but the crate layout disconnects them.";
+  }
+ }
+ result.textContent=classifyText(direct)+(n===undefined?" No route from this start.":n===0?" Zero moves.":" Shortest route: "+n+(n===1?" move.":" moves."))+detail;
+ const path=d.route(search,to);
+ routePanel.replaceChildren();
+ if(path){
+  for(const [i,p] of path.entries()){
+   const item=document.createElement("li"),b=document.createElement("button");b.type="button";
+   b.textContent=(i===0?"Start":i===path.length-1?"Destination":"Move "+i)+" "+fmt(p);
+   b.addEventListener("click",()=>{setSlice(p);render();get("slice-title").focus();});
+   item.appendChild(b);routePanel.appendChild(item);
+  }
+ }else{const item=document.createElement("li");item.textContent="No route in the present map.";routePanel.appendChild(item);}
+}
+function choose(i){
+ const p=at(i);
+ if(picking==="source"){
+  if(blocked.has(key(p))){selectionStatus.textContent="A crate cannot be the start. Pick an unblocked station.";return;}
+  from=p;picking="target";recompute();selectionStatus.textContent="Start set to "+fmt(from)+". Now inspect a destination.";
+ }else{to=p;selectionStatus.textContent="Destination selected: "+fmt(to)+".";}
+ render();
+}
+for(let y=spec.max;y>=spec.min;y--)for(const x of range){
+ const e=document.createElement("button"),i=cells.length;e.type="button";cells.push({e,x,y});
+ e.addEventListener("click",()=>choose(i));
+ e.addEventListener("keydown",event=>{
+  let next=i;
+  if(event.key==="ArrowLeft"&&x>spec.min)next=i-1;
+  else if(event.key==="ArrowRight"&&x<spec.max)next=i+1;
+  else if(event.key==="ArrowUp"&&y<spec.max)next=i-5;
+  else if(event.key==="ArrowDown"&&y>spec.min)next=i+5;
+  else return;
+  event.preventDefault();cells[next].e.focus();
+ });
+ board.appendChild(e);
+}
+modes.addEventListener("change",()=>{recompute();render();});
+crates.addEventListener("change",()=>{
+ if(d.walls(crates.checked).has(key(from))){from=spec.origin.slice();selectionStatus.textContent="Start was occupied by a crate; returned to origin.";}
+ recompute();render();
+});
+for(const el of [shelf,day])el.addEventListener("change",()=>render());
+sourceButton.addEventListener("click",()=>selectPick("source"));
+targetButton.addEventListener("click",()=>selectPick("target"));
+originButton.addEventListener("click",()=>{from=spec.origin.slice();setSlice(from);picking="target";recompute();render();selectionStatus.textContent="Start returned to origin.";});
+get("show-target").addEventListener("click",()=>{setSlice(to);render();get("slice-title").focus();});
+get("show-start").addEventListener("click",()=>{setSlice(from);render();get("slice-title").focus();});
+function preset(id,target,useCrates){modes.value=id;crates.checked=useCrates;from=spec.origin.slice();to=target.slice();picking="target";setSlice(to);recompute();render();selectionStatus.textContent="Example loaded: "+fmt(to)+".";}
+get("corner-bare").addEventListener("click",()=>preset("four",[2,-2,2,-2],false));
+get("corner-crate").addEventListener("click",()=>preset("four",[2,-2,2,-2],true));
+get("parity").addEventListener("click",()=>preset("pair",[1,0,0,0],false));
+get("any-two").addEventListener("click",()=>preset("any",[2,1,-2,1],false));
+recompute();render();
+})();
+</script></body></html>

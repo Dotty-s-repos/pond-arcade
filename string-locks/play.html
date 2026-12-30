@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The String Locks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#dce7df;color:#20382d;font:1rem/1.5 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:clamp(12px,3vw,30px)}header,section{background:#fcf6e5;border:1px solid #899e88;border-radius:17px;padding:clamp(13px,3vw,24px);margin:13px 0;box-shadow:0 4px 0 #abbda7}h1,h2{font-family:Georgia,serif;line-height:1.1;margin:.3em 0}h1{font-size:clamp(2.2rem,6vw,3.5rem)}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.77rem;font-weight:bold}button,select{font:inherit;background:#fffdf6;color:#20382d;border:1px solid #748a76;border-radius:8px;padding:8px 13px;min-height:44px}button{cursor:pointer}button[aria-pressed=true]{background:#335e48;color:white}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,select:focus-visible{outline:3px solid #2b5cc2;outline-offset:3px}.buttons{display:flex;gap:7px;flex-wrap:wrap}.pool{background:#fffaf0;border:1px solid #babfa5;border-radius:12px;padding:12px;margin:10px 0}.bins{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:.6em 0}.bin{padding:7px 0;text-align:center;border:1px solid #b0bba5;border-radius:5px;background:#ece8d8;font-size:.85rem;min-height:46px}.bin strong{display:block}.bin.on{background:#315e48;color:white;border-color:#315e48}.bin.missing{background:#f6dfc9;border:2px dashed #986034;color:#63390f}.bin.extra{background:#8b425c;color:white;border-color:#8b425c}.legend{font-size:.9rem}.summary{background:#e3ead6;padding:12px;border-radius:8px;min-height:3em}svg{width:100%;height:auto;background:#263b31;border-radius:10px;display:block}#answers[hidden]{display:none}code{overflow-wrap:anywhere}@media(max-width:560px){.bins{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style><main><header><span class="eyebrow">Workshop · harmonic detective</span><h1>The String Locks</h1><p>The strings in a silent instrument shop have saved receipts of which partials sounded. Reconstruct the finger touches and the pluck position. Sometimes the evidence is ambiguous; sometimes the receipt is impossible.</p></header>
+<section><label for="card">Receipt </label><select id="card"></select><h2 id="title"></h2><p id="brief"></p><svg viewBox="0 0 720 110" role="img" aria-label="A string divided into 24 parts; gold markers show finger touches and a green marker shows pluck. Positions are also listed in text."><path d="M36 55H684" stroke="#eedfbb" stroke-width="4"/><path d="M36 25V85M684 25V85" stroke="#eedfbb" stroke-width="6"/><g id="ticks"></g><g id="markers"></g></svg><p id="positions"></p>
+<div class="pool"><strong id="touchLabel"></strong><div class="buttons" id="touches"></div></div><div class="pool"><strong>Choose one pluck position</strong><div class="buttons" id="plucks"></div></div>
+<h3>Receipt: wanted partials</h3><div class="bins" id="target"></div><h3>Your setup: predicted partials</h3><div class="bins" id="actual"></div><p class="legend">✓ sounding · – absent · orange dashed = missing from your setup · purple = unexpected partial.</p><p id="details"></p>
+<div class="buttons"><button id="check">Check my setup</button><button id="impossible">Declare impossible</button><button id="reset">Reset choices</button><button id="reveal">Reveal matching setups</button></div><p class="summary" id="feedback" role="status" aria-live="polite"></p><div id="answers" hidden><h3>Matching setups</h3><p id="count"></p><ul id="solutions"></ul></div></section>
+<section><h2>How the shop works</h2><p>This is an idealized mathematical standing-wave model, not a physical simulation or a recording. A partial h is allowed by a finger at position p/24 if h·p is divisible by 24 (the finger lies on a node). Every touching finger must agree. A pluck at q/24 suppresses a partial if h·q is divisible by 24. The sounding set is the allowed modes minus those suppressed by the pluck. This desk records partials 1–24; the same binary pattern repeats every 24 partials in this simplified model.</p><p>Example: a touch at 8/24 allows multiples of three. A pluck at 12/24 also suppresses every even partial, leaving 3, 9, 15, 21 among the first 24. Multiple fingers can require a common multiple rather than simply adding their effects. A mirror touch at 16/24 has exactly the same node restrictions as 8/24.</p><p>No amplitude or timbre is modeled. The “silent shelf” is silence within this idealized binary rule; real strings and fingers are imperfect.</p></section></main><script>'use strict';
+const N=24, H=24;
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a}
+function denominator(p){return N/gcd(N,p)}
+function spectrum(pins,pluck){
+ if(!Number.isInteger(pluck)||pluck<1||pluck>=N||pins.some(p=>!Number.isInteger(p)||p<1||p>=N))throw Error('Expected interior grid positions');
+ const out=[];for(let h=1;h<=H;h++)if(pins.every(p=>h*p%N===0)&&h*pluck%N!==0)out.push(h);
+ return out
+}
+const key=v=>v.join(',');
+function choose(items,k){
+ if(!k)return [[]];if(items.length<k)return [];
+ return choose(items.slice(1),k-1).map(a=>[items[0],...a]).concat(choose(items.slice(1),k))
+}
+function solve(card){
+ const map=new Map();
+ for(const pins of choose(card.pins,card.k))for(const pluck of card.plucks){
+  const k=key(spectrum(pins,pluck));if(!map.has(k))map.set(k,[]);
+  map.get(k).push({pins,pluck})
+ }
+ return map
+}
+const cards=[
+{name:'The first lock',pins:[4,6,8],k:1,plucks:[3,6,12],target:[3,9,15,21]},
+{name:'Two fingers',pins:[3,4,6,8],k:2,plucks:[3,4,6,8,12],target:[6,12,18]},
+{name:'Mirror on the string',pins:[4,8,16,20],k:1,plucks:[5,19],target:[3,6,9,12,15,18,21]},
+{name:'The silent shelf',pins:[3,4,6,8],k:2,plucks:[2,6,8,12],target:[]},
+{name:'A false receipt',pins:[4,6,8,12],k:2,plucks:[3,4,6,8,12],target:[6,7,18]},
+];
+if(typeof module!=='undefined')module.exports={N,H,gcd,denominator,spectrum,choose,solve,cards,key}
+</script><script>'use strict';
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const txt=(id,v)=>{$(id).textContent=v};
+function svg(tag,a){let e=document.createElementNS(NS,tag);for(let [k,v]of Object.entries(a))e.setAttribute(k,String(v));return e}
+function frac(p){const d=gcd(p,24);return p/d+'/'+24/d}
+function button(label,action){let b=document.createElement('button');b.textContent=label;b.addEventListener('click',action);return b}
+let index=0,pins=[],pluck=null,solved=false;
+for(let p=1;p<24;p++)$('ticks').append(svg('line',{x1:36+p*27,x2:36+p*27,y1:49,y2:61,stroke:'#acbcaa','stroke-width':1}));
+for(let i=0;i<cards.length;i++){const o=document.createElement('option');o.value=String(i);o.textContent=cards[i].name;$('card').append(o)}
+let touchBtns=[],pluckBtns=[];
+function hideAnswers(){$('answers').hidden=true;$('solutions').replaceChildren();txt('feedback','Choose the required touches and a pluck, or classify the receipt.');solved=false}
+function configure(){
+ let c=cards[index];txt('title',c.name);txt('brief','Choose exactly '+c.k+' '+(c.k===1?'finger touch':'finger touches')+' from the stock, and one pluck location.');
+ txt('touchLabel','Touch stock ('+c.k+' needed)');
+ touchBtns=c.pins.map(p=>button(frac(p)+' L',()=>{if(pins.includes(p))pins=pins.filter(v=>v!==p);else if(pins.length<c.k)pins=[...pins,p].sort((a,b)=>a-b);hideAnswers();render()}));
+ pluckBtns=c.plucks.map(p=>button(frac(p)+' L',()=>{pluck=p;hideAnswers();render()}));
+ $('touches').replaceChildren(...touchBtns);$('plucks').replaceChildren(...pluckBtns)
+}
+function bins(id,on,wanted,preview){
+ const groups=[];
+ for(let h=1;h<=24;h++){const node=document.createElement('div'),label=document.createElement('strong'),mark=document.createElement('span');
+  const active=on.includes(h),goal=wanted.includes(h);node.className='bin'+(preview?(active?(goal?' on':' extra'):(goal?' missing':'')):(active?' on':''));
+  label.textContent=String(h)+'f';mark.textContent=preview===null?'?':active?'✓':'–';node.setAttribute('aria-label',h+'f '+(preview===null?'not yet predicted':active?'sounding':'absent')+(preview===true&&active!==goal?(goal?', missing':', unexpected'):''));
+  node.append(label,mark);groups.push(node)
+ }
+ $(id).replaceChildren(...groups)
+}
+function render(){
+ let c=cards[index],ready=pins.length===c.k&&pluck!==null;
+ touchBtns.forEach((b,i)=>{let chosen=pins.includes(c.pins[i]);b.setAttribute('aria-pressed',String(chosen));b.disabled=!chosen&&pins.length===c.k});
+ pluckBtns.forEach((b,i)=>b.setAttribute('aria-pressed',String(pluck===c.plucks[i])));
+ const marks=pins.map(p=>svg('circle',{cx:36+p*27,cy:43,r:7,fill:'#ffd479',stroke:'#7e591c','stroke-width':2}));
+ if(pluck!==null)marks.push(svg('path',{d:'M'+(36+pluck*27)+' 65l-8 14h16Z',fill:'#8adeb7'}));
+ $('markers').replaceChildren(...marks);
+ txt('positions','Touches: '+(pins.length?pins.map(frac).join(', '):'none')+' · Pluck: '+(pluck===null?'not selected':frac(pluck)));
+ const pred=ready?spectrum(pins,pluck):[];
+ bins('target',c.target,c.target,false);bins('actual',pred,c.target,ready?true:null);
+ $('check').disabled=!ready;
+ if(ready){
+  const allowed=Array.from({length:24},(_,i)=>i+1).filter(h=>pins.every(p=>h*p%24===0));
+  const blocked=allowed.filter(h=>h*pluck%24===0);
+  txt('details','Allowed by touches: '+(allowed.join(', ')||'none')+'. Pluck suppresses: '+(blocked.join(', ')||'none')+'.')
+ }else txt('details','Complete the setup to see its predicted partials.')
+}
+function reset(){pins=[];pluck=null;hideAnswers();render()}
+$('card').addEventListener('change',()=>{index=Number($('card').value);configure();reset()});
+$('reset').addEventListener('click',reset);
+$('check').addEventListener('click',()=>{
+ let c=cards[index];if(pins.length!==c.k||pluck===null)return;
+ solved=key(spectrum(pins,pluck))===key(c.target);
+ txt('feedback',solved?'Receipt matched! This is a valid setup, not necessarily the only one.':'The spectra differ. Missing and unexpected partials are marked.')
+});
+$('impossible').addEventListener('click',()=>{
+ const c=cards[index],n=solve(c).get(key(c.target))?.length||0;
+ txt('feedback',n?'Not impossible: at least one allowed setup matches.':'Correct. No allowed setup matches this receipt.');
+});
+$('reveal').addEventListener('click',()=>{
+ const c=cards[index],rows=solve(c).get(key(c.target))||[];
+ $('answers').hidden=false;txt('count',rows.length+' matching '+(rows.length===1?'setup.':'setups.'));
+ $('solutions').replaceChildren(...rows.map(r=>{let e=document.createElement('li');e.textContent='Touch '+r.pins.map(frac).join(' & ')+'; pluck '+frac(r.pluck)+'.';return e}));
+});
+$('card').value='0';configure();reset()
+</script></html>

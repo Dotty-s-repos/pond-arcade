@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Clocks at Camp</title>
+<style>
+:root{color-scheme:light;--paper:#f7f1df;--ink:#26382e;--muted:#536252;--rule:#a7aa8f;--ridge:#963b23;--reed:#17636f;--leaf:#cadaae;--panel:#fff9ee}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.45 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:clamp(12px,3vw,32px)}
+h1,h2,h3,p{margin:.15em 0 .5em}h1{font:700 clamp(2rem,5vw,3.4rem)/1.03 Georgia,serif;letter-spacing:-.035em}h2{font:700 1.4rem Georgia,serif}.kicker{font-size:.77rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:800}
+header{border-bottom:2px solid var(--ink);padding-bottom:15px;margin-bottom:18px}header p{max-width:70ch}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.mapframe{background:var(--panel);border:1px solid var(--rule);padding:8px;border-radius:12px}.mapframe svg{display:block;width:100%;height:auto}.legend{display:flex;gap:20px;flex-wrap:wrap;font-weight:700;font-size:.85rem}.legend span:before{content:"";display:inline-block;width:24px;height:4px;margin-right:6px;vertical-align:middle;background:currentColor}.ridge-text{color:var(--ridge)}.reed-text{color:var(--reed)}.reed-text:before{border-top:4px dashed currentColor;background:transparent!important}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.7rem 0}.metric{background:var(--leaf);padding:12px;border-radius:9px;font-weight:600}.metric strong{display:block;font:700 2.4rem/1 Georgia,serif}.metric small{font-size:.85rem}
+button{font:inherit;color:inherit;border:1px solid #767f66;background:#fffaf0;border-radius:8px;min-height:44px;padding:9px 12px;cursor:pointer;font-weight:650;text-align:left}button:hover{border-color:var(--ink)}button:focus-visible{outline:3px solid #175d88;outline-offset:2px}button[aria-disabled="true"]{background:#e4e2d5;color:#4e584c;cursor:default}button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:white}
+.team-pick,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:.5em 0}.team-pick button{flex:1;text-align:center}.stops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.stop{font-size:.9rem;display:flex;gap:8px;align-items:center}.stop small{display:block;font-weight:400}.number{display:grid;place-items:center;flex-shrink:0;border:1px solid currentColor;border-radius:50%;width:27px;height:27px}
+.route{border-left:5px solid var(--ridge);padding:5px 9px;margin:.7em 0;background:var(--panel)}.route.reed{border-left:5px dashed var(--reed)}.route h3{display:flex;justify-content:space-between;font-size:1rem}.route p{overflow-wrap:anywhere;font-size:.9rem}.route button{font-size:.8rem;padding:5px 9px}
+.badges{display:grid;gap:6px;margin-top:12px}.badge{border:1px dashed var(--rule);background:var(--panel);border-radius:8px;padding:8px 10px;font-size:.9rem}.badge.earned{border:1px solid #48703c;background:#e3edce}.badge strong{display:block}#status{min-height:3em;padding:8px;background:#efe6cd;border-radius:8px;margin-top:8px;font-size:.9rem}.note{font-size:.84rem;color:var(--muted)}details{margin-top:16px;border-top:1px solid var(--rule);padding-top:10px}summary{cursor:pointer;font-weight:700}
+@media(max-width:690px){.layout{grid-template-columns:1fr;gap:16px}.mapframe svg{max-height:48vh}.stops{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:9px}}
+@media(max-width:350px){.stops{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><div class="kicker">Field desk • dispatch puzzle</div><h1>Two Clocks at Camp</h1>
+<p>Seven field markers, two crews, one camp. The lunch cook wants everyone home soon; the quartermaster wants fewer footsteps. Can you satisfy both?</p></header>
+<div class="layout"><section aria-label="Map and expedition totals">
+<h2>Trail chart</h2><div class="mapframe"><svg id="map" viewBox="0 0 400 400" role="img" aria-label="Map of seven numbered markers, camp, and the two planned routes"></svg><p class="legend"><span class="ridge-text">Ridge</span><span class="reed-text">Reed (dashed)</span></p></div>
+<div class="metrics"><div class="metric"><small>Everyone home in</small><strong id="finish">0</strong>ticks</div><div class="metric"><small>Combined travel</small><strong id="travel">0</strong>steps</div></div>
+<p class="note">Each path uses horizontal then vertical steps; either order costs the same. Both crews depart together. Every route returns to camp.</p>
+<h2>Three dispatch seals</h2><p class="note">Earn all three using different complete plans. Reset clears routes, not seals.</p><div id="badges" class="badges"></div>
+</section><section aria-label="Plan your crews"><h2>Dispatch board</h2>
+<p class="note">Each crew must collect 2–5 markers. Ridge alone can collect #1; Reed alone can collect #2. Walking past a marker doesn't collect it.</p>
+<div class="team-pick" aria-label="Choose a crew"><button id="team0" aria-pressed="true">Ridge crew</button><button id="team1" aria-pressed="false">Reed crew</button></div>
+<div id="stops" class="stops" aria-label="Add a marker to the selected crew"></div>
+<div class="route"><h3><span>Ridge route</span><span id="time0">0 ticks</span></h3><p id="route0">Camp → Camp</p><button id="back0">Remove Ridge's last stop</button></div>
+<div class="route reed"><h3><span>Reed route</span><span id="time1">0 ticks</span></h3><p id="route1">Camp → Camp</p><button id="back1">Remove Reed's last stop</button></div>
+<div class="actions"><button id="undo">Undo</button><button id="reset">Clear routes</button><button id="check">Check dispatch</button></div>
+<div id="status" role="status" aria-live="polite">Choose a crew, then add a marker.</div>
+</section></div>
+<details><summary>What are the three goals?</summary><p>There is no single best route for both clocks. A plan is undominated when no other valid plan is at least as good on both numbers and better on one. The three seals represent all three undominated pairs on this chart. No stopwatch is running.</p></details></main>
+<script>const CONFIG={
+  "title": "Two Clocks at Camp",
+  "points": [
+    {"name":"Camp","xy":[5,5],"tag":"home"},
+    {"name":"Rope Marker","xy":[6,5],"tag":"ridge"},
+    {"name":"Water Marker","xy":[6,2],"tag":"reed"},
+    {"name":"Fern Post","xy":[4,5],"tag":"either"},
+    {"name":"Lost Lantern","xy":[2,3],"tag":"either"},
+    {"name":"Old Well","xy":[1,4],"tag":"either"},
+    {"name":"Quartz Cairn","xy":[8,2],"tag":"either"},
+    {"name":"Cloud Flag","xy":[3,8],"tag":"either"}
+  ],
+  "teams": [
+    {"name":"Ridge","tag":"ridge"},
+    {"name":"Reed","tag":"reed"}
+  ],
+  "minimum": 2,
+  "maximum": 5
+}
+;</script><script>"use strict";
+(function(root){
+  function create(config) {
+    const N=config.points.length;
+    const max=config.maximum, min=config.minimum;
+    const empty=()=>[[],[]];
+    const possible=(team,id)=>Number.isInteger(team)&&team>=0&&team<2&&Number.isInteger(id)&&id>0&&id<N&&
+      (config.points[id].tag==='either'||config.points[id].tag===config.teams[team].tag);
+    const valid=routes=>Array.isArray(routes)&&routes.length===2&&routes.every((r,t)=>Array.isArray(r)&&r.length<=max&&r.every(id=>possible(t,id)))&&
+      new Set(routes.flat()).size===routes.flat().length;
+    function add(routes,t,id){
+      if(!valid(routes)||!possible(t,id)||routes[t].length>=max||routes.flat().includes(id))return null;
+      return routes.map((r,i)=>i===t?[...r,id]:[...r]);
+    }
+    function remove(routes,t){
+      if(!valid(routes)||!Number.isInteger(t)||t<0||t>=2||!routes[t].length)return null;
+      return routes.map((r,i)=>i===t?r.slice(0,-1):[...r]);
+    }
+    function path(route){
+      const cells=[[...config.points[0].xy]];
+      for(const id of [...route,0]){
+        let [x,y]=cells[cells.length-1];
+        const [tx,ty]=config.points[id].xy;
+        while(x!==tx){x+=Math.sign(tx-x);cells.push([x,y]);}
+        while(y!==ty){y+=Math.sign(ty-y);cells.push([x,y]);}
+      }
+      return cells;
+    }
+    function metrics(routes){
+      if(!valid(routes))return null;
+      const times=routes.map(r=>path(r).length-1);
+      return {times,finish:Math.max(...times),travel:times[0]+times[1],
+        complete:routes.flat().length===N-1&&routes.every(r=>r.length>=min)};
+    }
+    return {valid,possible,add,remove,path,metrics,empty};
+  }
+  if(typeof module!=='undefined')module.exports={create};
+  else root.Expedition={create};
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script><script>"use strict";
+(function(){
+const E=Expedition.create(CONFIG),$=id=>document.getElementById(id);
+const seals=[{finish:18,travel:36,name:"First home"},{finish:20,travel:32,name:"Balanced dispatch"},{finish:26,travel:30,name:"Fewest footsteps"}];
+let routes=E.empty(),team=0,history=[],earned=new Set();
+const stopButtons=[];
+const say=s=>{$("status").textContent=s;};
+function change(next,msg){if(!next)return false;history.push(routes);routes=next;render();say(msg);return true;}
+function choose(t){team=t;render();say(CONFIG.teams[t].name+" crew selected.");}
+function add(id){
+ const next=E.add(routes,team,id);
+ if(!next){say("That marker cannot be added to this crew.");return;}
+ change(next,CONFIG.points[id].name+" added to "+CONFIG.teams[team].name+".");
+}
+function remove(t){const name=CONFIG.points[routes[t].at(-1)]?.name;if(!change(E.remove(routes,t),"Returned "+name+" to the board."))say("This crew has no stops to remove.");}
+function undo(){if(!history.length){say("Nothing to undo.");return;}routes=history.pop();render();say("Undid the last route edit.");}
+function reset(){if(routes.flat().length)change(E.empty(),"Routes cleared. Earned seals kept.");else say("Routes already empty.");}
+function check(){
+ const m=E.metrics(routes);
+ if(!m.complete){say("Assign all seven markers, with 2–5 per crew, before checking.");return;}
+ const i=seals.findIndex(s=>s.finish===m.finish&&s.travel===m.travel);
+ if(i===-1){say("Valid dispatch: "+m.finish+" ticks, "+m.travel+" steps. Try improving one clock.");return;}
+ earned.add(i);render();
+ say(seals[i].name+" seal earned! "+earned.size+" of 3."+(earned.size===3?" All three dispatch seals collected.":""));
+}
+function setDisabled(el,b){el.setAttribute("aria-disabled",String(b));}
+const svgPoint=([x,y])=>[20+x*40,20+y*40];
+function map(){
+ let s='<rect width="400" height="400" rx="9" fill="#e8edda"/>';
+ for(let x=0;x<=9;x++){
+  let p=20+40*x;s+='<path d="M '+p+' 20 V380 M20 '+p+' H380" stroke="#c0c9ae" stroke-width="1"/>';
+ }
+ for(let t=0;t<2;t++){
+  const pts=E.path(routes[t]).map(p=>svgPoint(p).map(n=>n+(t===0?-2:2)).join(",")).join(" ");
+  s+='<polyline points="'+pts+'" fill="none" stroke="'+(t===0?'#963b23':'#17636f')+'" stroke-width="5" '+(t===1?'stroke-dasharray="8 5"':'')+' stroke-linecap="round" stroke-linejoin="round"/>';
+ }
+ for(let i=0;i<CONFIG.points.length;i++){
+  const [x,y]=svgPoint(CONFIG.points[i].xy);
+  const owner=routes.findIndex(r=>r.includes(i));
+  const fill=owner===0?'#963b23':owner===1?'#17636f':i===0?'#26382e':'#fff9ee';
+  const color=owner!==-1||i===0?'white':'#26382e';
+  if(i===0)s+='<rect x="'+(x-15)+'" y="'+(y-15)+'" width="30" height="30" rx="5" fill="'+fill+'"/>';
+  else s+='<circle cx="'+x+'" cy="'+y+'" r="13" fill="'+fill+'" stroke="#26382e" stroke-width="1.5"/>';
+  s+='<text x="'+x+'" y="'+(y+5)+'" fill="'+color+'" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="bold">'+(i===0?'C':i)+'</text>';
+ }
+ $("map").innerHTML=s;
+}
+function render(){
+ const m=E.metrics(routes);
+ $("finish").textContent=m.finish;$("travel").textContent=m.travel;
+ for(let t=0;t<2;t++){
+  $("team"+t).setAttribute("aria-pressed",String(t===team));
+  $("time"+t).textContent=m.times[t]+" ticks";
+  $("route"+t).textContent=["Camp",...routes[t].map(i=>CONFIG.points[i].name),"Camp"].join(" → ");
+  setDisabled($("back"+t),!routes[t].length);
+ }
+ for(let i=1;i<CONFIG.points.length;i++){
+  const p=CONFIG.points[i],owner=routes.findIndex(r=>r.includes(i));
+  const detail=owner!==-1?"Assigned to "+CONFIG.teams[owner].name:
+   p.tag==="either"?"Either crew":(i===1?"Ridge only":"Reed only");
+  stopButtons[i].innerHTML='<span class="number">'+i+'</span><span>'+p.name+'<small>'+detail+' • ('+p.xy.join(", ")+')</small></span>';
+  setDisabled(stopButtons[i],!E.add(routes,team,i));
+ }
+ setDisabled($("undo"),!history.length);
+ $("badges").innerHTML=seals.map((s,i)=>'<div class="badge'+(earned.has(i)?' earned':'')+'"><strong>'+
+ (earned.has(i)?'✓ Earned: ':'○ ')+s.name+'</strong>'+s.finish+' ticks · '+s.travel+' steps</div>').join("");
+ map();
+}
+for(let i=1;i<CONFIG.points.length;i++){
+ let b=document.createElement("button");
+ b.className="stop";b.type="button";b.addEventListener("click",()=>add(i));
+ stopButtons[i]=b;$("stops").appendChild(b);
+}
+for(let t=0;t<2;t++){$("team"+t).addEventListener("click",()=>choose(t));$("back"+t).addEventListener("click",()=>remove(t));}
+$("undo").addEventListener("click",undo);$("reset").addEventListener("click",reset);$("check").addEventListener("click",check);
+render();
+})();
+</script></body></html>

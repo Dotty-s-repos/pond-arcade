@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Ruler After the Wrong Turn</title>
+<style>
+:root{color-scheme:light;--ink:#1b302d;--paper:#f7f4e8;--accent:#166d60}*{box-sizing:border-box}body{margin:0;background:#dde9df;color:var(--ink);font:1rem system-ui,sans-serif;line-height:1.5}main{max-width:900px;margin:auto;padding:1rem}header{padding:1rem 0}h1{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;margin:.25em 0}small{letter-spacing:.12em;text-transform:uppercase}.panel{background:var(--paper);border:2px solid #a1b9ab;border-radius:12px;padding:1rem;margin-bottom:1rem}.controls,.metrics,.movegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem}button,select{font:inherit;padding:.6rem;border:2px solid #47766a;border-radius:7px;background:white;color:var(--ink);min-height:44px}button:focus-visible,select:focus-visible{outline:3px solid #9d3d12;outline-offset:3px}button:disabled{opacity:.45}button.good{background:#d8f1cd;border-color:#28743f}button.bad{background:#fae1d1}button.flat{background:#f8edbf} .metrics div{background:#e3ede3;border-radius:6px;padding:.5rem}.metrics strong{display:block;font-size:1.8rem}#pegs{width:100%;height:auto;background:#faf8ee;border-radius:8px}.pegtext{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;overflow-wrap:anywhere}#event{min-height:3em;margin-top:.75rem}h2{margin:.2rem 0 .8rem;font-size:1.3rem}p{margin:.5em 0}.reference{border-left:5px solid #bb8653;padding-left:.8rem}#history{max-height:10rem;overflow:auto;padding-left:2rem}
+</style>
+<main><header><small>Workshop field study · Hanoi</small><h1>The ruler after<br>the wrong turn</h1><p>Every legal move changes the route. The binary ruler only remembers the ideal one.</p></header>
+<section class="panel"><div class="controls"><label>Number of discs<br><select id="size"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><button id="fresh">Fresh tower</button><button id="demo">Try a wrong first turn</button></div>
+<svg id="pegs" viewBox="0 0 630 250" role="img" aria-label="Tower positions"></svg><div class="pegtext" id="stacks"></div>
+<div class="metrics"><div>Played<strong id="played">0</strong></div><div>Optimal remaining<strong id="left">15</strong></div><div>Best possible total<strong id="total">15</strong></div><div>Extra over par<strong id="extra">0</strong></div></div></section>
+<section class="panel"><h2>Two different predictions</h2><p class="reference" id="ruler"></p><p id="actual"></p><p id="event" role="status" aria-live="polite"></p><div class="movegrid" id="movegrid">
+<button id="m01">A → B</button><button id="m02">A → C</button><button id="m10">B → A</button><button id="m12">B → C</button><button id="m20">C → A</button><button id="m21">C → B</button></div><div class="controls" style="margin-top:.75rem"><button id="hint">Take shortest move</button><button id="undo">Undo</button></div><p>Green decreases remaining distance by 1; yellow leaves it unchanged; peach increases it by 1. Illegal moves are disabled.</p><details><summary>Actual route history</summary><ol id="history"></ol></details></section>
+<section class="panel"><h2>Why neutral moves matter</h2><p>A shortest move costs one turn but removes one remaining turn. A neutral move costs a turn without reducing the distance. A move away costs one and adds another to the remaining distance.</p><p>Independent breadth-first checks: all 29,523 positions from one through nine discs, all three goals. Each non-goal position had exactly one shortest next move.</p></section>
+</main><script>// Positions by increasing disc size, in {0,1,2}.
+'use strict';
+const Hanoi=(()=>{
+  const corner=(n,p=0)=>Array(n).fill(p);
+  const distance=(s,t=2)=>{
+    let d=0;
+    for(let i=s.length-1;i>=0;i--){
+      if(s[i]!==t){d+=2**i;t=3-s[i]-t;}
+    }
+    return d;
+  };
+  function moves(s,t=2){
+    const tops=[-1,-1,-1];
+    s.forEach((p,i)=>{if(tops[p]===-1)tops[p]=i});
+    const out=[];
+    for(let a=0;a<3;a++)for(let b=0;b<3;b++){
+      const i=tops[a];
+      if(a!==b&&i>=0&&(tops[b]<0||tops[b]>i)){
+        const next=s.slice();next[i]=b;
+        out.push({from:a,to:b,disc:i+1,next,left:distance(next,t)});
+      }
+    }
+    return out;
+  }
+  const hint=(s,t=2)=>moves(s,t).find(m=>m.left===distance(s,t)-1)||null;
+  const ruler=(n,step)=>{
+    if(!Number.isInteger(step)||step<1||step>=2**n)return null;
+    let disc=1;while(step%2===0){step/=2;disc++}return disc;
+  };
+  function path(s,t=2){
+    const out=[];
+    while(distance(s,t)){const m=hint(s,t);if(!m)throw Error('no hint');out.push(m);s=m.next}
+    return out;
+  }
+  return {corner,distance,moves,hint,ruler,path};
+})();
+if(typeof module!=='undefined')module.exports=Hanoi;
+</script><script>'use strict';
+const $=id=>document.getElementById(id), peg=['A','B','C'], names=['#287e6b','#e0a444','#5287ac','#b65e55','#67924b','#8074ac','#c57537','#498c8a','#9c5a77'];
+let n=4,s=Hanoi.corner(n),history=[],notice='Move a disc to begin.';
+const edges=[[0,1],[0,2],[1,0],[1,2],[2,0],[2,1]];
+function label(m){return peg[m.from]+' → '+peg[m.to]+', disc '+m.disc}
+function reset(size){n=size;s=Hanoi.corner(n);history=[];notice='Fresh tower.'}
+function apply(a,b){
+  const m=Hanoi.moves(s).find(x=>x.from===a&&x.to===b);
+  if(!m)return;
+  const before=Hanoi.distance(s);
+  history.push({state:s,m});s=m.next;
+  const diff=m.left-before;
+  notice=label(m)+': '+(diff<0?'one fewer turn remaining':diff>0?'one more turn remaining':'remaining distance unchanged')+'.';
+}
+function render(){
+  const d=Hanoi.distance(s), turn=history.length, par=2**n-1, r=Hanoi.ruler(n,turn+1), h=Hanoi.hint(s);
+  $('played').textContent=turn;$('left').textContent=d;$('total').textContent=turn+d;$('extra').textContent=turn+d-par;
+  $('ruler').textContent=r?'Canonical move '+(turn+1)+' (from the untouched A-to-C shortest route): disc '+r+'.':'The canonical '+par+'-move route has ended.';
+  $('actual').textContent=h?'Shortest move from here: '+label(h)+'.'+(r&&r!==h.disc?' The ruler and current best move differ.':''):'All discs delivered to C.';
+  $('event').textContent=notice;
+  let drawing='<path d="M15 225H615" stroke="#587971" stroke-width="5"/>';let parts=[];
+  for(let p=0;p<3;p++){
+    const x=105+p*210;
+    drawing+='<rect x="'+(x-5)+'" y="35" width="10" height="190" rx="5" fill="#708c80"/><text x="'+x+'" y="245" text-anchor="middle" fill="#223d36">'+peg[p]+'</text>';
+    const discs=s.map((p2,i)=>p2===p?i+1:0).filter(Boolean).reverse();
+    discs.forEach((disc,j)=>{
+      const w=40+140*(disc/n), y=222-(j+1)*20;
+      drawing+='<rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="19" rx="5" fill="'+names[disc-1]+'" stroke="#283c35" stroke-width="1"/><text x="'+x+'" y="'+(y+14)+'" font-size="12" font-weight="bold" text-anchor="middle" fill="white" stroke="#18352d" stroke-width=".3">'+disc+'</text>';
+    });
+    parts.push(peg[p]+': '+(discs.length?discs.slice().reverse().join(', ')+' (top first)':'empty'));
+  }
+  $('pegs').innerHTML=drawing;$('pegs').setAttribute('aria-label',parts.join('; '));$('stacks').innerHTML=parts.map(x=>'<div>'+x+'</div>').join('');
+  const moves=Hanoi.moves(s);
+  for(const [a,b] of edges){
+    const btn=$('m'+a+b), m=moves.find(x=>x.from===a&&x.to===b);
+    btn.disabled=!m||d===0;btn.className='';
+    if(m&&d){const diff=m.left-d;btn.textContent=label(m)+' · '+(diff===0?'0':diff===1?'+1':'−1');btn.className=diff===0?'flat':diff===1?'bad':'good'}
+    else btn.textContent=peg[a]+' → '+peg[b]+' · '+(d===0?'complete':'illegal');
+  }
+  $('hint').disabled=!h;$('undo').disabled=!history.length;
+  $('history').innerHTML=history.map(({m})=>'<li>'+label(m)+' / '+m.left+' left</li>').join('');
+}
+function move(a,b,button){
+  apply(a,b);render();if(button.disabled){($('hint').disabled?$('undo'):$('hint')).focus()}
+}
+$('size').addEventListener('change',()=>{reset(Number($('size').value));render()});
+$('fresh').addEventListener('click',()=>{reset(n);render()});
+$('demo').addEventListener('click',()=>{reset(n);const wrong=Hanoi.moves(s).find(m=>m.left===Hanoi.distance(s));apply(wrong.from,wrong.to);render()});
+$('hint').addEventListener('click',()=>{const h=Hanoi.hint(s);if(h)move(h.from,h.to,$('hint'))});
+$('undo').addEventListener('click',()=>{if(history.length){s=history.pop().state;notice='Undid the last move.';render();if($('undo').disabled)$('fresh').focus()}});
+for(const [a,b] of edges){const btn=$('m'+a+b);btn.addEventListener('click',()=>move(a,b,btn))}
+render();
+</script></html>
