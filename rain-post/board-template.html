@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Rain Post</title>
+<style>
+:root{color-scheme:light;--ink:#213744;--muted:#445b61;--paper:#f8f4e7;--panel:#fffdf5;--line:#abb6ab;--accent:#325a46}
+*{box-sizing:border-box} body{margin:0;background:#dfebe6;color:var(--ink);font:1rem/1.45 system-ui,sans-serif}
+main{max-width:37rem;margin:auto;padding:1.25rem .8rem 2rem} header{margin-bottom:1rem} h1{font:700 clamp(2.2rem,8vw,3.2rem)/1.05 Georgia,serif;margin:.15em 0}.kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.75rem;font-weight:750;color:var(--accent)} p{margin:.5em 0}
+.game{background:var(--paper);padding:clamp(.5rem,3vw,1rem);border:1px solid var(--line);border-radius:1rem;box-shadow:0 .3rem 1.1rem #31493c15}
+.forecast{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.5rem}.readout{background:var(--panel);border:1px solid var(--line);border-radius:.5rem;padding:.35rem .55rem}.readout small{display:block;color:var(--muted)} .readout strong{font-size:1.15rem}
+.board{display:grid;grid-template-columns:repeat(var(--columns,5),minmax(0,1fr));gap:3px}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.75rem}.routes button{border:1px solid var(--line);border-radius:.5rem;background:var(--panel);text-align:left;padding:.3rem .5rem;font-weight:700}.routes button small{display:block;font-size:.77rem;font-weight:500;color:var(--muted)}.routes button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#e1ecda}
+button{font:inherit;color:inherit;cursor:pointer;min-height:2.75rem} button:focus-visible,#board:focus-visible{outline:3px solid #184d81;outline-offset:1px;z-index:1}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;aspect-ratio:1.16;border:1px solid var(--line);border-radius:.45rem;background:var(--panel);font-size:clamp(.67rem,3vw,.88rem);font-weight:650;line-height:1.1;padding:.15em 0}
+.tile b{font-size:1.12rem;line-height:1.2}.tile.wall{background:#d8d4ca;color:#4c4c44}.tile.rain{background:#d8eaf4}.tile.fog{background:#ede4f3}.tile.sun{background:#fff0c8}.tile.roof{background:#e1ecda}
+.tile.current{box-shadow:inset 0 0 0 3px var(--accent);border-color:var(--accent)}.tile.current::after{content:"●";position:absolute;top:.12em;right:.26em;color:var(--accent);font-size:.85em}
+.tile.open{outline:2px dashed var(--accent);outline-offset:-4px}.tile:focus-visible{outline:3px solid #184d81;outline-offset:-3px}
+.controls{margin:.6rem 0 .2rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.controls button,.extras button{border:1px solid #596f66;border-radius:.45rem;background:#fffdf5;font-weight:700;padding:.2em;font-size:clamp(.75rem,3vw,.95rem)} .controls button[aria-label*="blocked"]{background:#eee8df} .extras{display:flex;gap:.4rem;margin:.5rem 0}.extras button{padding:.25rem .65rem} .extras button:disabled{opacity:.55;cursor:default}
+.status{min-height:3.25rem;margin:.5rem 0;background:var(--panel);border-left:3px solid var(--accent);padding:.37rem .6rem}.status strong{display:block}.progress{font-size:.92rem;color:var(--muted)} details{margin:.85rem .15rem} summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<header><div class="kicker">Mill lane / packet no. 15</div><h1>The Rain Post</h1><p>Fetch a packet from the fog box and bring it to the post office in sunshine. Choose a route below.</p></header>
+<section class="game" aria-label="Rain Post board">
+ <div class="routes" role="group" aria-label="Choose a route">
+  <button type="button" id="main-route" aria-pressed="true">Mill Lane<small>5 × 5 · 15 turns</small></button>
+  <button type="button" id="shelter-route" aria-pressed="false">Second Shelter<small>4 × 4 · 9 turns</small></button>
+ </div>
+ <div class="forecast"><div class="readout"><small>Weather here</small><strong id="here"></strong></div><div class="readout"><small>Weather on your next turn</small><strong id="next"></strong></div></div>
+ <div id="board" class="board" role="group" aria-label="Map" aria-describedby="map-keys" tabindex="0"></div>
+ <p class="progress" id="progress"></p>
+ <p id="map-keys">Tab to the map for arrow keys and Space to wait, or use the move buttons.</p>
+ <div class="controls" aria-label="Move controls">
+  <button type="button" id="U">↑ Up</button><button type="button" id="L">← Left</button><button type="button" id="D">↓ Down</button><button type="button" id="R">→ Right</button><button type="button" id="W">Wait</button>
+ </div>
+ <div class="status" role="status" aria-live="polite" aria-atomic="true"><strong id="status-head">Ready at the gate.</strong><span id="status-detail">Dashed tiles are reachable in the arrival weather.</span></div>
+ <div class="extras"><button type="button" id="undo">Undo</button><button type="button" id="reset">Reset</button></div>
+</section>
+<details><summary>How to deliver the packet</summary><p>Every step changes the weather: Sun → Rain → Fog → Sun. Check the <strong>next</strong> weather before moving. Tap an adjacent tile or use the move buttons. Arrow keys work on the map or its tiles. Wait works only on a roof and advances the weather without moving you. Space waits when the map itself has focus; on a tile, Space activates that tile. Blocked actions cost nothing.</p>
+<p>Rain and fog tiles open only in the named weather. The fog box opens in fog and the post office in sun. Dots, roofs and the gate can be entered in any weather. A wall cannot be entered.</p></details>
+</main>
+<script>
+/* RULES */
+/* SHELTER */
+const TYPES = {
+  ".": ["·","Path",""], "#": ["×","Wall","wall"],
+  S: ["⌂","Gate",""], H: ["⌂","Roof","roof"],
+  r: ["☂","Rain","rain"], f: ["≋","Fog","fog"],
+  F: ["▣","Fog box","fog"], P: ["▣","Sun post","sun"]
+};
+const names = {U:"Up",D:"Down",L:"Left",R:"Right",W:"Wait"};
+const symbols = ["☀","☂","≋"];
+const $ = id => document.getElementById(id);
+const board = $("board"), tiles = [];
+const routes = {
+  "main-route": {name:"Mill Lane", map:BOARD, par:15},
+  "shelter-route": {name:"Second Shelter", map:SHELTER, par:9},
+};
+const ready = ["Ready at the gate.", "Dashed tiles are reachable in the arrival weather."];
+for (const route of Object.values(routes)) {
+  route.state = initial(route.map);
+  route.turns = [];
+  route.status = ready;
+}
+let route;
+function coord(pos) {
+  const width = route.map[0].length;
+  return "ABCDE"[pos % width] + (1 + Math.floor(pos / width));
+}
+function actionAt(pos) {
+  const {map, state} = route, width = map[0].length;
+  return Object.keys(DELTAS).find(key => {
+    if (key === "W") return pos === state.pos;
+    const [dy, dx] = DELTAS[key];
+    return Math.floor(pos / width) - Math.floor(state.pos / width) === dy && pos % width - state.pos % width === dx;
+  });
+}
+function explanation(result) {
+  if (result.required === undefined) return result.error;
+  return "It needs " + WEATHER[result.required].toLowerCase() + "; your next weather is " + WEATHER[(route.state.phase+1)%3].toLowerCase() + ".";
+}
+function say(head, detail) { route.status = [head, detail]; $("status-head").textContent = head; $("status-detail").textContent = detail; }
+function render() {
+  const {map, par, state, turns} = route, width = map[0].length;
+  const ended = winner(map, state);
+  const next = (state.phase + 1) % 3;
+  $("here").textContent = symbols[state.phase] + " " + WEATHER[state.phase];
+  $("next").textContent = symbols[next] + " " + WEATHER[next];
+  $("progress").textContent = "Turn " + turns.length + " / target " + par + " · " + (ended ? "Packet delivered" : state.note ? "Carrying the packet" : "No packet yet");
+  for (const [pos, button] of tiles.entries()) {
+    const code = map[Math.floor(pos/width)][pos%width], [,title,cls] = TYPES[code], action = actionAt(pos);
+    const open = !ended && action && action !== "W" && !move(map, state, action).error;
+    button.className = ["tile", cls, open ? "open" : "", pos === state.pos ? "current" : ""].filter(Boolean).join(" ");
+    const condition = code === "P" ? ", sun only" : code === "F" ? ", fog only" : "";
+    button.setAttribute("aria-label", coord(pos) + " " + title + condition + (pos === state.pos ? ", you are here" : open ? ", reachable next turn" : ""));
+  }
+  for (const key of Object.keys(names)) {
+    const result = move(map, state, key);
+    $(key).setAttribute("aria-label", names[key] + (result.error ? " blocked: " + explanation(result) : ""));
+    $(key).disabled = ended;
+  }
+  $("undo").disabled = !turns.length;
+}
+function attempt(key) {
+  const {map, par, state:before, turns} = route;
+  if (winner(map, before)) { say("Packet delivered.", "Undo or reset to try another route."); return; }
+  if (!key) { say("That square is not next to you.", "Move one square at a time."); return; }
+  const result = move(map, before, key);
+  if (result.error) { say(names[key] + " is blocked.", explanation(result) + " No turn spent."); return; }
+  turns.push(before); route.state = result;
+  const state = result;
+  render();
+  if (winner(map, state)) say("Packet delivered in " + turns.length + " turns.", turns.length === par ? "You found the shortest route." : "Can you get it there in " + par + "?");
+  else if (state.note && !before.note) say("Packet collected.", "Deliver it to the post office in sunshine.");
+  else if (map.join("")[state.pos] === "P") say("The office is open.", "You’re still missing the packet from the fog box.");
+  else if (key === "W") say("Waited under the roof.", "The weather is now " + WEATHER[state.phase].toLowerCase() + ".");
+  else say("Walked to " + coord(state.pos) + ".", "The weather is now " + WEATHER[state.phase].toLowerCase() + ".");
+}
+function switchRoute(id) {
+  if (routes[id] === route) return;
+  route = routes[id];
+  const {map, name} = route, width = map[0].length;
+  for (const key of Object.keys(routes)) $(key).setAttribute("aria-pressed", String(id === key));
+  board.setAttribute("aria-label", name + ", " + width + " columns by " + map.length + " rows");
+  board.style.setProperty("--columns", String(width));
+  tiles.length = 0;
+  board.replaceChildren();
+  for (const [pos, code] of [...map.join("")].entries()) {
+    const button = document.createElement("button"), icon = document.createElement("b"), label = document.createElement("span");
+    button.type = "button"; icon.textContent = TYPES[code][0]; icon.setAttribute("aria-hidden","true"); label.textContent = TYPES[code][1];
+    button.append(icon,label); button.addEventListener("click", () => attempt(actionAt(pos)));
+    tiles.push(button); board.append(button);
+  }
+  render();
+  say(...route.status);
+}
+for (const id of Object.keys(routes)) $(id).addEventListener("click", () => switchRoute(id));
+for (const key of Object.keys(names)) $(key).addEventListener("click", () => attempt(key));
+$("undo").addEventListener("click", () => {
+  if (route.turns.length) {
+    route.state = route.turns.pop();
+    render(); say("Last turn undone.","Weather and packet restored.");
+  }
+});
+$("reset").addEventListener("click", () => {
+  route.state = initial(route.map); route.turns.length = 0;
+  render(); say("Back at the gate.","Start in sunshine.");
+});
+const shortcuts = {ArrowUp:"U",ArrowDown:"D",ArrowLeft:"L",ArrowRight:"R"," ":"W"};
+board.addEventListener("keydown", e => {
+  if (!Object.hasOwn(shortcuts,e.key) || e.defaultPrevented || e.isComposing ||
+      e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+  const key = shortcuts[e.key];
+  if (e.target !== board && (key === "W" || !tiles.includes(e.target))) return;
+  e.preventDefault(); if (!e.repeat) attempt(key);
+});
+switchRoute("main-route");
+</script>
+</body>
+</html>
